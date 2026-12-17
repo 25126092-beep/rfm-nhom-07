@@ -90,10 +90,10 @@ SEG_ICONS = {
 st.markdown(
     """
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
 
     html, body, [class*="css"] {
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+        font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif !important;
         -webkit-font-smoothing: antialiased;
     }
 
@@ -476,56 +476,251 @@ STRATEGIES = {
 
 
 # ==============================================================================
-# XỬ LÝ DỮ LIỆU & TÍNH TOÁN RFM
+# XỬ LÝ DỮ LIỆU, CHỐNG LỖI TOÀN DIỆN & TÍNH TOÁN RFM
 # ==============================================================================
+REQUIRED_BASE_COLS = {"InvoiceNo", "InvoiceDate", "Quantity", "UnitPrice", "CustomerID"}
+
+
+def _safe_read_csv_bytes(raw_bytes: bytes) -> pd.DataFrame:
+    if not raw_bytes:
+        raise ValueError("File CSV rỗng (0 byte), vui lòng kiểm tra lại file.")
+    for enc in ("utf-8", "utf-8-sig", "cp1252", "latin1"):
+        try:
+            df = pd.read_csv(io.BytesIO(raw_bytes), encoding=enc, low_memory=False)
+            if df is not None and not df.empty:
+                return df
+        except UnicodeDecodeError:
+            continue
+        except pd.errors.EmptyDataError as exc:
+            raise ValueError("File CSV không có dữ liệu hoặc thiếu dòng tiêu đề cột.") from exc
+    raise ValueError("Không thể giải mã bảng mã ký tự của file CSV (đã thử UTF-8, CP1252, Latin1).")
+
+
+def _safe_read_excel_bytes(raw_bytes: bytes) -> pd.DataFrame:
+    if not raw_bytes:
+        raise ValueError("File Excel rỗng (0 byte).")
+    try:
+        sheets = pd.read_excel(io.BytesIO(raw_bytes), sheet_name=None)
+    except Exception as exc:
+        raise ValueError(f"Không thể đọc file Excel (có thể file hỏng hoặc sai định dạng): {exc}") from exc
+    frames = [s for s in (sheets or {}).values() if isinstance(s, pd.DataFrame) and not s.empty]
+    if not frames:
+        raise ValueError("File Excel không chứa sheet nào có dữ liệu.")
+    return pd.concat(frames, ignore_index=True)
+
+
 def _read_table_from_bytes(file_bytes: bytes, filename: str) -> pd.DataFrame:
-    name = filename.lower()
+    if file_bytes is None or len(file_bytes) == 0:
+        raise ValueError("Dữ liệu file tải lên bị rỗng.")
+    name = (filename or "uploaded_file").strip().lower()
     if name.endswith(".zip"):
-        with zipfile.ZipFile(io.BytesIO(file_bytes)) as zf:
-            valid = [f for f in zf.namelist() if not f.startswith("__MACOSX") and f.lower().endswith((".csv", ".xlsx", ".xls"))]
-            if not valid:
-                raise ValueError("File ZIP không chứa file .csv hoặc .xlsx.")
-            with zf.open(valid[0]) as inner_f:
-                b = inner_f.read()
-                if valid[0].lower().endswith((".xlsx", ".xls")):
-                    return pd.concat(pd.read_excel(io.BytesIO(b), sheet_name=None).values(), ignore_index=True)
-                return pd.read_csv(io.BytesIO(b))
+        try:
+            with zipfile.ZipFile(io.BytesIO(file_bytes)) as zf:
+                bad_item = zf.testzip()
+                if bad_item is not None:
+                    raise ValueError(f"File nén ZIP bị lỗi dữ liệu tại thành phần: {bad_item}.")
+                valid = [
+                    f for f in zf.namelist()
+                    if not f.startswith("__MACOSX")
+                    and not f.endswith("/")
+                    and f.lower().endswith((".csv", ".xlsx", ".xls"))
+                ]
+                if not valid:
+                    raise ValueError("File ZIP không chứa file .csv, .xlsx hoặc .xls hợp lệ.")
+                inner_name = valid[0]
+                with zf.open(inner_name) as inner_f:
+                    b = inner_f.read()
+                if inner_name.lower().endswith((".xlsx", ".xls")):
+                    return _safe_read_excel_bytes(b)
+                return _safe_read_csv_bytes(b)
+        except zipfile.BadZipFile as exc:
+            raise ValueError("File tải lên không phải là file nén ZIP hợp lệ.") from exc
     elif name.endswith((".xlsx", ".xls")):
-        return pd.concat(pd.read_excel(io.BytesIO(file_bytes), sheet_name=None).values(), ignore_index=True)
-    return pd.read_csv(io.BytesIO(file_bytes))
+        return _safe_read_excel_bytes(file_bytes)
+    elif name.endswith(".csv"):
+        return _safe_read_csv_bytes(file_bytes)
+    else:
+        raise ValueError(f"Định dạng file '{filename}' chưa được hỗ trợ. Chỉ nhận .csv, .xlsx, .xls hoặc .zip.")
 
 
-@st.cache_data(show_spinner="Đang đọc và làm sạch dữ liệu (6 bước)...")
+def _normalize_and_validate_df(df: pd.DataFrame) -> pd.DataFrame:
+    if not isinstance(df, pd.DataFrame) or df.empty:
+        raise ValueError("Bảng dữ liệu đầu vào rỗng, không có dòng nào để xử lý.")
+
+    out = df.copy()
+    out.columns = [str(c).strip() for c in out.columns]
+
+    rename_map = {
+        "Invoice": "InvoiceNo",
+        "invoice_no": "InvoiceNo",
+        "invoice": "InvoiceNo",
+        "Price": "UnitPrice",
+        "price": "UnitPrice",
+        "unit_price": "UnitPrice",
+        "Customer ID": "CustomerID",
+        "Customer Id": "CustomerID",
+        "customer_id": "CustomerID",
+        "customer id": "CustomerID",
+        "Invoice Date": "InvoiceDate",
+        "invoice_date": "InvoiceDate",
+        "Stock Code": "StockCode",
+        "stock_code": "StockCode",
+        "quantity": "Quantity",
+        "description": "Description",
+        "country": "Country",
+    }
+    actual_renames = {k: v for k, v in rename_map.items() if k in out.columns and v not in out.columns}
+    if actual_renames:
+        out = out.rename(columns=actual_renames)
+
+    missing_cols = sorted(REQUIRED_BASE_COLS - set(out.columns))
+    if missing_cols:
+        raise ValueError(
+            f"File thiếu các cột bắt buộc cho mô hình RFM: {', '.join(missing_cols)}. "
+            f"Các cột hiện có: {', '.join(list(out.columns)[:10])}."
+        )
+
+    out["InvoiceDate"] = pd.to_datetime(out["InvoiceDate"], errors="coerce")
+    valid_date_mask = out["InvoiceDate"].notna()
+    if not valid_date_mask.any():
+        raise ValueError("Không có dòng nào có cột InvoiceDate hợp lệ sau khi chuyển đổi ngày tháng.")
+    out = out[valid_date_mask].copy()
+
+    out["Quantity"] = pd.to_numeric(out["Quantity"], errors="coerce")
+    out["UnitPrice"] = pd.to_numeric(out["UnitPrice"], errors="coerce")
+    out["InvoiceNo"] = out["InvoiceNo"].astype(str).str.strip()
+    if "StockCode" in out.columns:
+        out["StockCode"] = out["StockCode"].astype(str).str.strip()
+    else:
+        out["StockCode"] = "UNKNOWN"
+    if "Description" not in out.columns:
+        out["Description"] = ""
+    if "Country" not in out.columns:
+        out["Country"] = "Unknown"
+
+    if "TotalPrice" not in out.columns:
+        out["TotalPrice"] = out["Quantity"] * out["UnitPrice"]
+    else:
+        out["TotalPrice"] = pd.to_numeric(out["TotalPrice"], errors="coerce").fillna(out["Quantity"] * out["UnitPrice"])
+
+    return out
+
+
+def _run_clean_safely(df_norm: pd.DataFrame, raw_len: int):
+    try:
+        res = clean(df_norm)
+    except Exception as exc:
+        raise RuntimeError(f"Lỗi trong hàm clean() của module data_cleaning.py: {exc}") from exc
+
+    if isinstance(res, tuple) and len(res) >= 2:
+        df_c, log_d = res[0], res[1]
+    elif isinstance(res, pd.DataFrame):
+        df_c = res
+        log_d = pd.DataFrame([
+            {"Bước": "Dữ liệu gốc", "Số dòng còn lại": raw_len},
+            {"Bước": "Sau làm sạch", "Số dòng còn lại": len(df_c)},
+        ])
+    else:
+        raise RuntimeError("Hàm clean() trả về định dạng không hợp lệ (cần DataFrame hoặc (df_clean, log_df)).")
+
+    if not isinstance(df_c, pd.DataFrame) or df_c.empty:
+        raise ValueError("Sau khi chạy làm sạch, không còn dòng dữ liệu hợp lệ nào (0 dòng).")
+
+    df_c = df_c.copy()
+    if "TotalPrice" not in df_c.columns and {"Quantity", "UnitPrice"}.issubset(df_c.columns):
+        df_c["TotalPrice"] = pd.to_numeric(df_c["Quantity"], errors="coerce") * pd.to_numeric(df_c["UnitPrice"], errors="coerce")
+    if "InvoiceDate" in df_c.columns:
+        df_c["InvoiceDate"] = pd.to_datetime(df_c["InvoiceDate"], errors="coerce")
+        df_c = df_c[df_c["InvoiceDate"].notna()].copy()
+    if df_c.empty:
+        raise ValueError("Tất cả dòng sau làm sạch đều có ngày giao dịch không hợp lệ.")
+
+    if not isinstance(log_d, pd.DataFrame) or log_d.empty or not {"Bước", "Số dòng còn lại"}.issubset(log_d.columns):
+        log_d = pd.DataFrame([
+            {"Bước": "Dữ liệu gốc", "Số dòng còn lại": raw_len},
+            {"Bước": "Sau làm sạch", "Số dòng còn lại": len(df_c)},
+        ])
+    else:
+        log_d = log_d.copy()
+        log_d["Số dòng còn lại"] = pd.to_numeric(log_d["Số dòng còn lại"], errors="coerce").fillna(len(df_c)).astype(int)
+
+    denom = max(raw_len, 1)
+    log_d["% còn lại"] = (log_d["Số dòng còn lại"] / denom * 100).round(2)
+    return df_c, log_d
+
+
+@st.cache_data(show_spinner="Đang đọc, kiểm tra an toàn và làm sạch dữ liệu (6 bước)...")
 def load_and_clean_from_bytes(file_bytes: bytes, filename: str):
-    df = _read_table_from_bytes(file_bytes, filename)
-    df = df.rename(columns={"Invoice": "InvoiceNo", "Price": "UnitPrice", "Customer ID": "CustomerID"})
-    df["InvoiceDate"] = pd.to_datetime(df["InvoiceDate"])
-    df["InvoiceNo"] = df["InvoiceNo"].astype(str)
-    df["StockCode"] = df["StockCode"].astype(str)
-    df_clean, log_df = clean(df)
-    log_df["% còn lại"] = (log_df["Số dòng còn lại"] / len(df) * 100).round(2)
-    return len(df), df_clean, log_df
+    raw_df = _read_table_from_bytes(file_bytes, filename)
+    raw_rows = max(len(raw_df), 1)
+    norm_df = _normalize_and_validate_df(raw_df)
+    df_clean, log_df = _run_clean_safely(norm_df, raw_rows)
+    return raw_rows, df_clean, log_df
+
+
+def _score_quintile(series: pd.Series, ascending: bool = True) -> pd.Series:
+    """Chấm điểm 1..5 an toàn, tự động fallback khi dữ liệu ít giá trị phân biệt hoặc lệch phân phối."""
+    s = pd.to_numeric(series, errors="coerce").fillna(0.0)
+    if len(s) == 0:
+        return pd.Series(dtype=int)
+    if s.nunique() <= 1:
+        return pd.Series([3] * len(s), index=s.index, dtype=int)
+
+    ranked = s.rank(method="first", ascending=ascending)
+    labels = [1, 2, 3, 4, 5]
+    try:
+        scored = pd.qcut(ranked, q=5, labels=labels)
+        return scored.astype(int)
+    except Exception:
+        try:
+            bins = pd.cut(ranked, bins=5, labels=labels, include_lowest=True)
+            return bins.fillna(3).astype(int)
+        except Exception:
+            pct = ranked.rank(pct=True)
+            return np.clip(np.ceil(pct * 5), 1, 5).astype(int)
 
 
 @st.cache_data(show_spinner="Đang tính toán chỉ số RFM và kiểm chứng Năm 2...")
 def compute_rfm_and_validation(df_clean: pd.DataFrame):
+    if df_clean is None or df_clean.empty:
+        raise ValueError("Không có dữ liệu sạch để tính toán RFM.")
+
     y1 = df_clean[(df_clean["InvoiceDate"] >= "2009-12-01") & (df_clean["InvoiceDate"] <= "2010-11-30")]
     y2 = df_clean[(df_clean["InvoiceDate"] >= "2010-12-01") & (df_clean["InvoiceDate"] <= "2011-11-30")]
+
+    # Chống lỗi khi người dùng tải file ngoài khung 2009-2011 hoặc thiếu Năm 1/Năm 2
+    if y1.empty:
+        sorted_df = df_clean.sort_values("InvoiceDate")
+        cut_idx = max(1, int(len(sorted_df) * 0.7))
+        y1 = sorted_df.iloc[:cut_idx]
+        if y2.empty and cut_idx < len(sorted_df):
+            y2 = sorted_df.iloc[cut_idx:]
+
+    if y1.empty:
+        y1 = df_clean
+
     snapshot_date = y1["InvoiceDate"].max() + pd.Timedelta(days=1)
 
-    rfm = y1.groupby("CustomerID").agg(
-        Recency=("InvoiceDate", lambda x: (snapshot_date - x.max()).days),
+    rfm = y1.groupby("CustomerID", as_index=False).agg(
+        Recency=("InvoiceDate", lambda x: max(0, int((snapshot_date - x.max()).days))),
         Frequency=("InvoiceNo", "nunique"),
         Monetary=("TotalPrice", "sum"),
-    ).reset_index()
+    )
 
-    rfm["R_Score"] = pd.qcut(rfm["Recency"], 5, labels=[5, 4, 3, 2, 1]).astype(int)
-    rfm["F_Score"] = pd.qcut(rfm["Frequency"].rank(method="first"), 5, labels=[1, 2, 3, 4, 5]).astype(int)
-    rfm["M_Score"] = pd.qcut(rfm["Monetary"].rank(method="first"), 5, labels=[1, 2, 3, 4, 5]).astype(int)
+    if rfm.empty:
+        raise ValueError("Không thể nhóm khách hàng (CustomerID) từ tập dữ liệu.")
+
+    rfm["Frequency"] = pd.to_numeric(rfm["Frequency"], errors="coerce").fillna(1).astype(int)
+    rfm["Monetary"] = pd.to_numeric(rfm["Monetary"], errors="coerce").fillna(0.0)
+
+    # Recency càng nhỏ càng tốt -> điểm R cao hơn (5 là gần nhất)
+    rfm["R_Score"] = _score_quintile(rfm["Recency"], ascending=False)
+    rfm["F_Score"] = _score_quintile(rfm["Frequency"], ascending=True)
+    rfm["M_Score"] = _score_quintile(rfm["Monetary"], ascending=True)
     rfm["RFM_Score"] = rfm["R_Score"].astype(str) + rfm["F_Score"].astype(str) + rfm["M_Score"].astype(str)
 
     def assign_segment(row):
-        r, f = row["R_Score"], row["F_Score"]
+        r, f = int(row["R_Score"]), int(row["F_Score"])
         if r >= 4 and f >= 4:
             return "Champions"
         elif f >= 4 and r == 3:
@@ -540,85 +735,191 @@ def compute_rfm_and_validation(df_clean: pd.DataFrame):
 
     rfm["Segment"] = rfm.apply(assign_segment, axis=1)
 
-    y2_cust = y2.groupby("CustomerID").agg(Y2_Monetary=("TotalPrice", "sum")).reset_index()
-    y2_cust["Returned_Y2"] = 1
-    val = rfm.merge(y2_cust, on="CustomerID", how="left")
-    val["Y2_Monetary"] = val["Y2_Monetary"].fillna(0.0)
-    val["Returned_Y2"] = val["Returned_Y2"].fillna(0).astype(int)
+    if not y2.empty:
+        y2_cust = y2.groupby("CustomerID", as_index=False).agg(Y2_Monetary=("TotalPrice", "sum"))
+        y2_cust["Returned_Y2"] = 1
+        val = rfm.merge(y2_cust, on="CustomerID", how="left")
+        val["Y2_Monetary"] = pd.to_numeric(val["Y2_Monetary"], errors="coerce").fillna(0.0)
+        val["Returned_Y2"] = pd.to_numeric(val["Returned_Y2"], errors="coerce").fillna(0).astype(int)
+    else:
+        val = rfm.copy()
+        val["Y2_Monetary"] = 0.0
+        val["Returned_Y2"] = 0
+
     return rfm, val
 
+
+def _safe_summary_5_segments(rfm_df: pd.DataFrame) -> pd.DataFrame:
+    base_cols = ["Segment", "So_KH", "Recency_TB", "Frequency_TB", "Monetary_TB", "Tong_Doanh_Thu", "Ty_Trong_KH", "Ty_Trong_DT"]
+    if rfm_df is None or rfm_df.empty:
+        return pd.DataFrame({
+            "Segment": SEG_ORDER,
+            "So_KH": [0] * 5,
+            "Recency_TB": [0.0] * 5,
+            "Frequency_TB": [0.0] * 5,
+            "Monetary_TB": [0.0] * 5,
+            "Tong_Doanh_Thu": [0.0] * 5,
+            "Ty_Trong_KH": [0.0] * 5,
+            "Ty_Trong_DT": [0.0] * 5,
+        })[base_cols]
+
+    rfm_5 = rfm_df[rfm_df["Segment"].isin(SEG_ORDER)]
+    total_kh = max(len(rfm_df), 1)
+    total_dt = float(pd.to_numeric(rfm_df["Monetary"], errors="coerce").sum())
+
+    if rfm_5.empty:
+        return pd.DataFrame({
+            "Segment": SEG_ORDER,
+            "So_KH": [0] * 5,
+            "Recency_TB": [0.0] * 5,
+            "Frequency_TB": [0.0] * 5,
+            "Monetary_TB": [0.0] * 5,
+            "Tong_Doanh_Thu": [0.0] * 5,
+            "Ty_Trong_KH": [0.0] * 5,
+            "Ty_Trong_DT": [0.0] * 5,
+        })[base_cols]
+
+    summary = (
+        rfm_5.groupby("Segment", as_index=False)
+        .agg(
+            So_KH=("CustomerID", "count"),
+            Recency_TB=("Recency", "mean"),
+            Frequency_TB=("Frequency", "mean"),
+            Monetary_TB=("Monetary", "mean"),
+            Tong_Doanh_Thu=("Monetary", "sum"),
+        )
+        .set_index("Segment")
+        .reindex(SEG_ORDER)
+        .reset_index()
+    )
+    summary["So_KH"] = summary["So_KH"].fillna(0).astype(int)
+    for c in ("Recency_TB", "Frequency_TB", "Monetary_TB", "Tong_Doanh_Thu"):
+        summary[c] = pd.to_numeric(summary[c], errors="coerce").fillna(0.0)
+
+    summary["Ty_Trong_KH"] = (summary["So_KH"] / total_kh * 100).round(1)
+    summary["Ty_Trong_DT"] = ((summary["Tong_Doanh_Thu"] / total_dt * 100) if total_dt > 0 else 0.0)
+    summary["Ty_Trong_DT"] = pd.to_numeric(summary["Ty_Trong_DT"], errors="coerce").fillna(0.0).round(1)
+    return summary[base_cols]
+
+
+def _safe_validation_5_segments(val_df: pd.DataFrame) -> pd.DataFrame:
+    cols = ["Segment", "So_KH_Y1", "Ty_Le_Mua_Lai", "Doanh_Thu_Y2", "Pct_DT_Y2"]
+    if val_df is None or val_df.empty:
+        return pd.DataFrame({
+            "Segment": SEG_ORDER,
+            "So_KH_Y1": [0] * 5,
+            "Ty_Le_Mua_Lai": [0.0] * 5,
+            "Doanh_Thu_Y2": [0.0] * 5,
+            "Pct_DT_Y2": [0.0] * 5,
+        })[cols]
+
+    val_5 = val_df[val_df["Segment"].isin(SEG_ORDER)]
+    total_y2_rev = float(pd.to_numeric(val_df["Y2_Monetary"], errors="coerce").sum())
+
+    if val_5.empty:
+        return pd.DataFrame({
+            "Segment": SEG_ORDER,
+            "So_KH_Y1": [0] * 5,
+            "Ty_Le_Mua_Lai": [0.0] * 5,
+            "Doanh_Thu_Y2": [0.0] * 5,
+            "Pct_DT_Y2": [0.0] * 5,
+        })[cols]
+
+    val_sum = (
+        val_5.groupby("Segment", as_index=False)
+        .agg(
+            So_KH_Y1=("CustomerID", "count"),
+            Ty_Le_Mua_Lai=("Returned_Y2", lambda x: round(float(pd.to_numeric(x, errors="coerce").fillna(0).mean()) * 100, 1)),
+            Doanh_Thu_Y2=("Y2_Monetary", "sum"),
+        )
+        .set_index("Segment")
+        .reindex(SEG_ORDER)
+        .reset_index()
+    )
+    val_sum["So_KH_Y1"] = val_sum["So_KH_Y1"].fillna(0).astype(int)
+    val_sum["Ty_Le_Mua_Lai"] = pd.to_numeric(val_sum["Ty_Le_Mua_Lai"], errors="coerce").fillna(0.0)
+    val_sum["Doanh_Thu_Y2"] = pd.to_numeric(val_sum["Doanh_Thu_Y2"], errors="coerce").fillna(0.0)
+    val_sum["Pct_DT_Y2"] = ((val_sum["Doanh_Thu_Y2"] / total_y2_rev * 100) if total_y2_rev > 0 else 0.0)
+    val_sum["Pct_DT_Y2"] = pd.to_numeric(val_sum["Pct_DT_Y2"], errors="coerce").fillna(0.0).round(1)
+    return val_sum[cols]
 
 
 @st.cache_data(show_spinner=False)
 def build_excel_report(raw_rows: int, df_clean: pd.DataFrame, log_df: pd.DataFrame, rfm_df: pd.DataFrame, val_df: pd.DataFrame) -> bytes:
     output = io.BytesIO()
+    safe_raw = max(int(raw_rows or 0), 1)
+    clean_len = len(df_clean) if df_clean is not None else 0
+    uniq_kh = int(df_clean["CustomerID"].nunique()) if (df_clean is not None and "CustomerID" in df_clean.columns) else 0
+    uniq_inv = int(df_clean["InvoiceNo"].nunique()) if (df_clean is not None and "InvoiceNo" in df_clean.columns) else 0
+    tot_rev = float(pd.to_numeric(df_clean["TotalPrice"], errors="coerce").sum()) if (df_clean is not None and "TotalPrice" in df_clean.columns) else 0.0
+    uniq_ctry = int(df_clean["Country"].nunique()) if (df_clean is not None and "Country" in df_clean.columns) else 0
 
-    # 1. Tổng quan KPI
     kpi_df = pd.DataFrame([
-        {"Chỉ số": "Tổng dòng dữ liệu gốc", "Giá trị": f"{raw_rows:,}"},
-        {"Chỉ số": "Dòng dữ liệu sạch sau 6 bước", "Giá trị": f"{len(df_clean):,} ({len(df_clean)/raw_rows*100:.1f}%)"},
-        {"Chỉ số": "Số khách hàng định danh", "Giá trị": f"{df_clean['CustomerID'].nunique():,}"},
-        {"Chỉ số": "Số hóa đơn hợp lệ", "Giá trị": f"{df_clean['InvoiceNo'].nunique():,}"},
-        {"Chỉ số": "Tổng doanh thu sạch (£)", "Giá trị": f"£{df_clean['TotalPrice'].sum():,.2f}"},
-        {"Chỉ số": "Số quốc gia", "Giá trị": f"{df_clean['Country'].nunique()}"},
+        {"Chỉ số": "Tổng dòng dữ liệu gốc", "Giá trị": f"{safe_raw:,}"},
+        {"Chỉ số": "Dòng dữ liệu sạch sau 6 bước", "Giá trị": f"{clean_len:,} ({clean_len/safe_raw*100:.1f}%)"},
+        {"Chỉ số": "Số khách hàng định danh", "Giá trị": f"{uniq_kh:,}"},
+        {"Chỉ số": "Số hóa đơn hợp lệ", "Giá trị": f"{uniq_inv:,}"},
+        {"Chỉ số": "Tổng doanh thu sạch (£)", "Giá trị": f"£{tot_rev:,.2f}"},
+        {"Chỉ số": "Số quốc gia", "Giá trị": f"{uniq_ctry}"},
     ])
 
-    # 2. Thống kê 5 phân khúc RFM (Năm 1)
-    rfm_5 = rfm_df[rfm_df["Segment"].isin(SEG_ORDER)]
-    seg_df = rfm_5.groupby("Segment").agg(
-        So_KH=("CustomerID", "count"),
-        Recency_TB=("Recency", "mean"),
-        Frequency_TB=("Frequency", "mean"),
-        Monetary_TB=("Monetary", "mean"),
-        Tong_Doanh_Thu=("Monetary", "sum"),
-    ).reindex(SEG_ORDER).reset_index()
-    seg_df["% Khách hàng"] = (seg_df["So_KH"] / len(rfm_df) * 100).round(1)
-    seg_df["% Doanh thu"] = (seg_df["Tong_Doanh_Thu"] / rfm_df["Monetary"].sum() * 100).round(1)
-    seg_df = seg_df.rename(columns={
+    seg_raw = _safe_summary_5_segments(rfm_df)
+    seg_df = seg_raw.rename(columns={
         "Segment": "Phân khúc",
         "So_KH": "Số KH",
+        "Ty_Trong_KH": "% Khách hàng",
         "Recency_TB": "Recency TB (ngày)",
         "Frequency_TB": "Frequency TB (đơn)",
         "Monetary_TB": "Monetary TB (£)",
         "Tong_Doanh_Thu": "Tổng doanh thu (£)",
-    })[["Phân khúc", "Số KH", "% Khách hàng", "Recency TB (ngày)", "Frequency TB (đơn)", "Monetary TB (£)", "Tổng doanh thu (£)", "% Doanh thu"]]
+        "Ty_Trong_DT": "% Doanh thu",
+    })
 
-    # 3. Kiểm chứng Năm 2 & Chiến lược Marketing
-    val_5 = val_df[val_df["Segment"].isin(SEG_ORDER)]
-    total_y2 = val_df["Y2_Monetary"].sum()
-    val_out = val_5.groupby("Segment").agg(
-        So_KH_Y1=("CustomerID", "count"),
-        Ty_Le_Mua_Lai=("Returned_Y2", lambda x: round(x.mean() * 100, 1)),
-        Doanh_Thu_Y2=("Y2_Monetary", "sum"),
-    ).reindex(SEG_ORDER).reset_index()
-    val_out["% Doanh thu Năm 2"] = (val_out["Doanh_Thu_Y2"] / total_y2 * 100).round(1)
+    val_raw = _safe_validation_5_segments(val_df)
+    val_out = val_raw.copy()
     val_out["Chiến lược Marketing đề xuất"] = val_out["Segment"].map(STRATEGIES)
     val_out = val_out.rename(columns={
         "Segment": "Phân khúc",
         "So_KH_Y1": "Số KH Năm 1",
         "Ty_Le_Mua_Lai": "Tỷ lệ mua lại Năm 2 (%)",
         "Doanh_Thu_Y2": "Doanh thu Năm 2 (£)",
+        "Pct_DT_Y2": "% Doanh thu Năm 2",
     })
 
-    # 4. Danh sách chi tiết khách hàng RFM
-    cust_out = val_df.sort_values("Monetary", ascending=False).rename(columns={
-        "CustomerID": "Mã KH",
-        "Recency": "Recency (ngày)",
-        "Frequency": "Frequency (đơn)",
-        "Monetary": "Monetary Năm 1 (£)",
-        "Segment": "Phân khúc",
-        "Returned_Y2": "Quay lại Năm 2 (1=Có)",
-        "Y2_Monetary": "Doanh thu Năm 2 (£)",
-    })
+    cust_out = (
+        val_df.sort_values("Monetary", ascending=False).head(50000).rename(columns={
+            "CustomerID": "Mã KH",
+            "Recency": "Recency (ngày)",
+            "Frequency": "Frequency (đơn)",
+            "Monetary": "Monetary Năm 1 (£)",
+            "Segment": "Phân khúc",
+            "Returned_Y2": "Quay lại Năm 2 (1=Có)",
+            "Y2_Monetary": "Doanh thu Năm 2 (£)",
+        })
+        if (val_df is not None and not val_df.empty)
+        else pd.DataFrame(columns=["Mã KH", "Recency (ngày)", "Frequency (đơn)", "Monetary Năm 1 (£)", "Phân khúc", "Quay lại Năm 2 (1=Có)", "Doanh thu Năm 2 (£)"])
+    )
 
-    with pd.ExcelWriter(output, engine="openpyxl") as writer:
-        kpi_df.to_excel(writer, sheet_name="1_Tong_Quan", index=False, startrow=0)
-        log_df.to_excel(writer, sheet_name="1_Tong_Quan", index=False, startrow=len(kpi_df) + 3)
-        seg_df.to_excel(writer, sheet_name="2_Phan_Khuc_RFM", index=False)
-        val_out.to_excel(writer, sheet_name="3_Kiem_Chung_Chien_Luoc", index=False)
-        cust_out.to_excel(writer, sheet_name="4_Danh_Sach_KH_RFM", index=False)
+    safe_log = log_df if (isinstance(log_df, pd.DataFrame) and not log_df.empty) else pd.DataFrame([{"Bước": "Dữ liệu sạch", "Số dòng còn lại": clean_len}])
 
-    return output.getvalue()
+    try:
+        with pd.ExcelWriter(output, engine="openpyxl") as writer:
+            kpi_df.to_excel(writer, sheet_name="1_Tong_Quan", index=False, startrow=0)
+            safe_log.to_excel(writer, sheet_name="1_Tong_Quan", index=False, startrow=len(kpi_df) + 3)
+            seg_df.to_excel(writer, sheet_name="2_Phan_Khuc_RFM", index=False)
+            val_out.to_excel(writer, sheet_name="3_Kiem_Chung_Chien_Luoc", index=False)
+            cust_out.to_excel(writer, sheet_name="4_Danh_Sach_KH_RFM", index=False)
+        return output.getvalue()
+    except Exception:
+        # Fallback CSV gộp nếu môi trường thiếu openpyxl hoặc gặp lỗi ghi workbook
+        fallback = io.StringIO()
+        fallback.write("=== TONG QUAN ===\n")
+        kpi_df.to_csv(fallback, index=False)
+        fallback.write("=== TONG QUAN ===\n")
+        seg_df.to_csv(fallback, index=False)
+        fallback.write("=== TONG QUAN ===\n")
+        val_out.to_csv(fallback, index=False)
+        return fallback.getvalue().encode("utf-8-sig")
 
 
 def style_dark_chart(fig, height=320, show_ygrid=True):
@@ -626,7 +927,7 @@ def style_dark_chart(fig, height=320, show_ygrid=True):
         template="plotly_dark",
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="Inter, sans-serif", color="#CBD5E1", size=12),
+        font=dict(family="Montserrat, sans-serif", color="#CBD5E1", size=12),
         height=height,
         margin=dict(l=10, r=16, t=12, b=10),
         xaxis=dict(showgrid=False, zeroline=False, linecolor="#1E293B"),
@@ -666,81 +967,56 @@ if "custom_file_bytes" not in st.session_state:
     st.session_state["custom_file_bytes"] = None
     st.session_state["custom_file_name"] = None
 
-raw_rows = df_clean = log_df = active_source = None
-if st.session_state["custom_file_bytes"] is not None:
-    raw_rows, df_clean, log_df = load_and_clean_from_bytes(
-        st.session_state["custom_file_bytes"], st.session_state["custom_file_name"]
-    )
-    active_source = st.session_state["custom_file_name"]
-else:
-    for candidate in ["online_retail_II.csv.zip", "online_retail_II.zip", "online_retail_II.csv", "online_retail_II.xlsx"]:
-        if os.path.exists(candidate):
-            with open(candidate, "rb") as fp:
-                raw_rows, df_clean, log_df = load_and_clean_from_bytes(fp.read(), candidate)
-            active_source = candidate
-            break
+raw_rows = df_clean = log_df = active_source = load_error = None
+try:
+    if st.session_state["custom_file_bytes"] is not None:
+        raw_rows, df_clean, log_df = load_and_clean_from_bytes(
+            st.session_state["custom_file_bytes"], st.session_state["custom_file_name"]
+        )
+        active_source = st.session_state["custom_file_name"]
+    else:
+        for candidate in ["online_retail_II.csv.zip", "online_retail_II.zip", "online_retail_II.csv", "online_retail_II.xlsx"]:
+            if os.path.exists(candidate) and os.path.getsize(candidate) > 0:
+                with open(candidate, "rb") as fp:
+                    raw_rows, df_clean, log_df = load_and_clean_from_bytes(fp.read(), candidate)
+                active_source = candidate
+                break
+except Exception as exc:
+    load_error = str(exc)
 
-# ==============================================================================
-# HEADER BAR + NAVBAR CHUẨN DOANH NGHIỆP (NỀN TỐI)
-# ==============================================================================
-status_txt = f"Đã đồng bộ {len(df_clean):,} dòng sạch" if df_clean is not None else "Chờ nạp dữ liệu"
-st.markdown(
-    f'<div class="misa-topbar">'
-    f'<div class="misa-brand">'
-    f'<div class="misa-logo">R7</div>'
-    f'<div><div class="misa-title">RFM Enterprise CRM</div>'
-    f'<div class="misa-sub">Nền tảng Phân tích &amp; Phân khúc Khách hàng Tự động • Nhóm 07</div></div>'
-    f'</div>'
-    f'<div class="misa-badges">'
-    f'<span class="misa-pill misa-pill-live"><span class="misa-dot"></span>{status_txt}</span>'
-    f'<span class="misa-pill">GVHD: TS. Trần Vũ Hoàng</span>'
-    f'</div>'
-    f'</div>',
-    unsafe_allow_html=True,
-)
-
-selected_page = option_menu(
-    menu_title=None,
-    options=["Tổng quan", "Phân khúc RFM", "Kiểm chứng & Chiến lược", "Tra cứu khách hàng", "Quản lý dữ liệu"],
-    icons=["grid-1x2-fill", "pie-chart-fill", "graph-up-arrow", "person-vcard-fill", "database-fill-up"],
-    orientation="horizontal",
-    styles={
-        "container": {
-            "padding": "5px",
-            "background-color": "#111827",
-            "border": "1px solid #1E293B",
-            "border-radius": "14px",
-            "margin-bottom": "18px",
-        },
-        "icon": {"color": "#94A3B8", "font-size": "14px"},
-        "nav-link": {
-            "font-size": "13.5px",
-            "font-weight": "600",
-            "color": "#94A3B8",
-            "text-align": "center",
-            "border-radius": "10px",
-            "padding": "9px 10px",
-            "--hover-color": "#1E293B",
-        },
-        "nav-link-selected": {
-            "background-color": "#2563EB",
-            "color": "#FFFFFF",
-        },
-    },
-)
-
-if df_clean is None and selected_page != "Quản lý dữ liệu":
+if load_error is not None:
     with st.container(border=True):
-        card_header("Khởi tạo nguồn dữ liệu", "Kéo thả file online_retail_II.csv.zip (hoặc .csv / .xlsx) để hệ thống tự động làm sạch 6 bước và phân khúc RFM")
-        uploaded = st.file_uploader("Chọn file dữ liệu:", type=["csv", "xlsx", "xls", "zip"], key="auto_up")
-        if uploaded is None:
-            st.stop()
+        card_header("Phát hiện lỗi khi xử lý dữ liệu", "Hệ thống đã chặn lỗi an toàn để không sập trang")
+        st.error(load_error)
+        if st.session_state["custom_file_bytes"] is not None:
+            if st.button("Gỡ file lỗi & thử lại", key="err_reset_btn"):
+                st.session_state["custom_file_bytes"] = None
+                st.session_state["custom_file_name"] = None
+                st.cache_data.clear()
+                st.rerun()
+    if selected_page != "Dữ liệu":
+        st.stop()
+
+if df_clean is None and load_error is None and selected_page != "Dữ liệu":
+    st.info("Chưa tìm thấy file dữ liệu trên server. Hãy kéo thả **`online_retail_II.csv.zip`** (hoặc `.csv` / `.xlsx`) ngay bên dưới:")
+    uploaded = st.file_uploader("Chọn file dữ liệu:", type=["csv", "xlsx", "xls", "zip"], key="auto_up")
+    if uploaded is None:
+        st.stop()
+    try:
         st.session_state["custom_file_bytes"] = uploaded.getvalue()
         st.session_state["custom_file_name"] = uploaded.name
         st.rerun()
+    except Exception as exc:
+        st.error(f"Không thể đọc file vừa tải lên: {exc}")
+        st.stop()
 
-if df_clean is not None:
-    rfm_df, val_df = compute_rfm_and_validation(df_clean)
+rfm_df = val_df = None
+if df_clean is not None and load_error is None:
+    try:
+        rfm_df, val_df = compute_rfm_and_validation(df_clean)
+    except Exception as exc:
+        st.error(f"Lỗi khi tính toán phân khúc RFM: {exc}")
+        st.stop()
 
 
 # ==============================================================================
@@ -765,9 +1041,9 @@ if selected_page == "Tổng quan":
     )
 
     c1, c2, c3, c4 = st.columns(4)
-    c1.markdown(misa_kpi_html("Dòng dữ liệu sạch", f"{len(df_clean):,}", f"Giữ lại <b>{len(df_clean)/raw_rows*100:.1f}%</b> từ {raw_rows:,} gốc", "data", "#60A5FA", "rgba(59,130,246,0.18)"), unsafe_allow_html=True)
+    c1.markdown(misa_kpi_html("Dòng dữ liệu sạch", f"{len(df_clean):,}", f"Giữ lại <b>{len(df_clean)/max(raw_rows,1)*100:.1f}%</b> từ {max(raw_rows,1):,} gốc", "data", "#60A5FA", "rgba(59,130,246,0.18)"), unsafe_allow_html=True)
     c2.markdown(misa_kpi_html("Khách hàng định danh", f"{df_clean['CustomerID'].nunique():,}", f"Trên <b>{df_clean['InvoiceNo'].nunique():,}</b> hóa đơn sạch", "users", "#38BDF8", "rgba(56,189,248,0.18)"), unsafe_allow_html=True)
-    c3.markdown(misa_kpi_html("Tổng doanh thu sạch", f"£{df_clean['TotalPrice'].sum()/1e6:,.2f}M", f"Trung bình <b>£{df_clean.groupby('InvoiceNo')['TotalPrice'].sum().mean():,.0f}</b> / đơn", "revenue", "#34D399", "rgba(16,185,129,0.18)"), unsafe_allow_html=True)
+    c3.markdown(misa_kpi_html("Tổng doanh thu sạch", f"£{df_clean['TotalPrice'].sum()/1e6:,.2f}M", f"Trung bình <b>£{(df_clean.groupby('InvoiceNo')['TotalPrice'].sum().mean() if df_clean['InvoiceNo'].nunique() > 0 else 0.0):,.0f}</b> / đơn", "revenue", "#34D399", "rgba(16,185,129,0.18)"), unsafe_allow_html=True)
     c4.markdown(misa_kpi_html("Phạm vi thị trường", f"{df_clean['Country'].nunique()} quốc gia", "Giai đoạn <b>12/2009 – 12/2011</b>", "globe", "#FBBF24", "rgba(245,158,11,0.18)"), unsafe_allow_html=True)
 
     st.write("")
@@ -845,22 +1121,16 @@ if selected_page == "Tổng quan":
 # TAB 2: PHÂN KHÚC RFM (HEATMAP + SO SÁNH R/F/M + BẢNG PROGRESS BAR + CSV)
 # ==============================================================================
 elif selected_page == "Phân khúc RFM":
-    rfm_5 = rfm_df[rfm_df["Segment"].isin(SEG_ORDER)]
-    summary = rfm_5.groupby("Segment").agg(
-        So_KH=("CustomerID", "count"),
-        Recency_TB=("Recency", "mean"),
-        Frequency_TB=("Frequency", "mean"),
-        Monetary_TB=("Monetary", "mean"),
-        Tong_Doanh_Thu=("Monetary", "sum"),
-    ).reindex(SEG_ORDER).reset_index()
-    summary["Ty_Trong_KH"] = (summary["So_KH"] / len(rfm_df) * 100).round(1)
-    summary["Ty_Trong_DT"] = (summary["Tong_Doanh_Thu"] / rfm_df["Monetary"].sum() * 100).round(1)
+    summary = _safe_summary_5_segments(rfm_df)
 
     b_left, b_right = st.columns([1.15, 1])
     with b_left:
         with st.container(border=True):
             card_header("Ma trận phân bố khách hàng (R × F)", "Mật độ khách hàng theo điểm Recency (trục dọc) và Frequency (trục ngang)")
-            heat = rfm_df.pivot_table(index="R_Score", columns="F_Score", values="CustomerID", aggfunc="count", fill_value=0).sort_index(ascending=False)
+            if rfm_df is not None and not rfm_df.empty:
+                heat = rfm_df.pivot_table(index="R_Score", columns="F_Score", values="CustomerID", aggfunc="count", fill_value=0).sort_index(ascending=False)
+            else:
+                heat = pd.DataFrame(0, index=[5, 4, 3, 2, 1], columns=[1, 2, 3, 4, 5])
             fig_heat = px.imshow(
                 heat, text_auto=True,
                 color_continuous_scale=["#0F172A", "#1E3A8A", "#2563EB", "#38BDF8"],
@@ -926,31 +1196,27 @@ elif selected_page == "Phân khúc RFM":
         c_sel, c_btn = st.columns([1.4, 1])
         with c_sel:
             selected_seg = st.selectbox("Xuất danh sách khách hàng theo phân khúc (CSV):", SEG_ORDER)
-        filtered = rfm_df[rfm_df["Segment"] == selected_seg].sort_values("Monetary", ascending=False)
+        filtered = rfm_df[rfm_df["Segment"] == selected_seg].sort_values("Monetary", ascending=False) if (rfm_df is not None and not rfm_df.empty) else pd.DataFrame()
         with c_btn:
             st.write("")
-            csv_bytes = filtered.to_csv(index=False, encoding="utf-8-sig").encode("utf-8-sig")
-            st.download_button(
-                f"Tải danh sách {selected_seg} ({len(filtered):,} KH)",
-                data=csv_bytes,
-                file_name=f"rfm_{selected_seg.lower().replace(' ', '_')}.csv",
-                mime="text/csv",
-                use_container_width=True,
-            )
+            if filtered.empty:
+                st.caption(f"Không có khách hàng nào thuộc nhóm {selected_seg} trong dữ liệu hiện tại.")
+            else:
+                csv_bytes = filtered.to_csv(index=False, encoding="utf-8-sig").encode("utf-8-sig")
+                st.download_button(
+                    f"Tải danh sách {selected_seg} ({len(filtered):,} KH)",
+                    data=csv_bytes,
+                    file_name=f"rfm_{selected_seg.lower().replace(' ', '_')}.csv",
+                    mime="text/csv",
+                    use_container_width=True,
+                )
 
 
 # ==============================================================================
 # TAB 3: KIỂM CHỨNG NĂM 2, MÔ PHỎNG NGÂN SÁCH & CHIẾN LƯỢC MARKETING
 # ==============================================================================
 elif selected_page == "Kiểm chứng & Chiến lược":
-    val_5 = val_df[val_df["Segment"].isin(SEG_ORDER)]
-    total_y2_rev = val_df["Y2_Monetary"].sum()
-    val_sum = val_5.groupby("Segment").agg(
-        So_KH_Y1=("CustomerID", "count"),
-        Ty_Le_Mua_Lai=("Returned_Y2", lambda x: round(x.mean() * 100, 1)),
-        Doanh_Thu_Y2=("Y2_Monetary", "sum"),
-    ).reindex(SEG_ORDER).reset_index()
-    val_sum["Pct_DT_Y2"] = (val_sum["Doanh_Thu_Y2"] / total_y2_rev * 100).round(1)
+    val_sum = _safe_validation_5_segments(val_df)
 
     c1, c2 = st.columns(2)
     with c1:
@@ -1001,7 +1267,7 @@ elif selected_page == "Kiểm chứng & Chiến lược":
             sim_df.columns = ["Phân khúc", "Số KH"]
             sim_df["Tỷ trọng"] = sim_df["Phân khúc"].map(lambda s: round(w[s] * 100))
             sim_df["Ngân sách (£)"] = sim_df["Phân khúc"].map(lambda s: round(budget * w[s], 0))
-            sim_df["Chi phí / KH (£)"] = (sim_df["Ngân sách (£)"] / sim_df["Số KH"]).round(2)
+            sim_df["Chi phí / KH (£)"] = np.where(sim_df["Số KH"] > 0, (sim_df["Ngân sách (£)"] / sim_df["Số KH"].replace(0, np.nan)).fillna(0.0), 0.0).round(2)
 
             st.dataframe(
                 sim_df,
@@ -1066,8 +1332,12 @@ elif selected_page == "Tra cứu khách hàng":
         with c_f2:
             selected_cid = st.selectbox("Chọn hoặc gõ mã CustomerID:", cust_list)
 
+    if not cust_list:
+        st.warning("Không có khách hàng nào khớp với bộ lọc phân khúc hiện tại.")
+        st.stop()
     crow = rfm_df[rfm_df["CustomerID"] == selected_cid].iloc[0]
-    y2_row = val_df[val_df["CustomerID"] == selected_cid].iloc[0]
+    y2_matches = val_df[val_df["CustomerID"] == selected_cid]
+    y2_row = y2_matches.iloc[0] if not y2_matches.empty else pd.Series({"Returned_Y2": 0, "Y2_Monetary": 0.0})
     scolor = SEG_COLORS.get(crow["Segment"], "#3B82F6")
 
     st.write("")
@@ -1131,9 +1401,14 @@ else:
         new_up = st.file_uploader("Tải lên file mới (CSV / XLSX / ZIP):", type=["csv", "xlsx", "xls", "zip"], key="tab5_up")
         col_b1, col_b2 = st.columns([1, 3])
         if new_up is not None and col_b1.button("Áp dụng dữ liệu mới"):
-            st.session_state["custom_file_bytes"] = new_up.getvalue()
-            st.session_state["custom_file_name"] = new_up.name
-            st.rerun()
+            try:
+                b_val = new_up.getvalue()
+                _ = load_and_clean_from_bytes(b_val, new_up.name)
+                st.session_state["custom_file_bytes"] = b_val
+                st.session_state["custom_file_name"] = new_up.name
+                st.rerun()
+            except Exception as exc:
+                st.error(f"File không hợp lệ, chưa áp dụng: {exc}")
         if st.session_state["custom_file_bytes"] is not None and col_b2.button("Khôi phục dữ liệu mặc định"):
             st.session_state["custom_file_bytes"] = None
             st.session_state["custom_file_name"] = None
