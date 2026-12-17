@@ -42,9 +42,9 @@ st.markdown(
     }
 
     .block-container {
-        padding-top: 1.6rem !important;
+        padding-top: 1.5rem !important;
         padding-bottom: 2.5rem !important;
-        max-width: 1280px !important;
+        max-width: 1320px !important;
     }
 
     /* Header Top Bar */
@@ -69,7 +69,7 @@ st.markdown(
         box-shadow: 0 0 12px #8B5CF6;
     }
     .brand-name {
-        font-size: 1.12rem;
+        font-size: 1.15rem;
         font-weight: 800;
         letter-spacing: -0.02em;
         color: #FAFAFA;
@@ -89,7 +89,7 @@ st.markdown(
         background: #111115;
         border: 1px solid rgba(255, 255, 255, 0.08);
         border-radius: 16px;
-        padding: 20px 22px;
+        padding: 18px 20px;
         height: 100%;
         transition: border-color 0.2s ease, transform 0.2s ease;
     }
@@ -98,13 +98,13 @@ st.markdown(
         transform: translateY(-2px);
     }
     .bento-label {
-        font-size: 0.78rem;
+        font-size: 0.76rem;
         font-weight: 500;
         color: #A1A1AA;
         margin-bottom: 8px;
     }
     .bento-value {
-        font-size: 1.85rem;
+        font-size: 1.75rem;
         font-weight: 700;
         color: #FAFAFA;
         letter-spacing: -0.03em;
@@ -114,13 +114,44 @@ st.markdown(
     .bento-delta {
         display: inline-block;
         margin-top: 10px;
-        font-size: 0.76rem;
+        font-size: 0.74rem;
         font-weight: 600;
         color: #38BDF8;
         background: rgba(56, 189, 248, 0.1);
         border: 1px solid rgba(56, 189, 248, 0.2);
         padding: 2px 9px;
         border-radius: 999px;
+    }
+
+    /* Profile Card (Tra cứu khách hàng) */
+    .profile-card {
+        background: #111115;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-left: 4px solid #8B5CF6;
+        border-radius: 16px;
+        padding: 20px 24px;
+        margin-bottom: 16px;
+    }
+    .profile-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 10px;
+    }
+    .profile-id {
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: #FAFAFA;
+        font-variant-numeric: tabular-nums;
+    }
+    .seg-pill {
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 4px 12px;
+        border-radius: 999px;
+        color: #09090B;
     }
 
     /* Strategy Bento Card */
@@ -142,7 +173,7 @@ st.markdown(
         margin-bottom: 6px;
     }
     .strat-title {
-        font-size: 0.96rem;
+        font-size: 0.95rem;
         font-weight: 700;
         color: #FAFAFA;
         display: flex;
@@ -166,7 +197,7 @@ st.markdown(
         font-variant-numeric: tabular-nums;
     }
     .strat-desc {
-        font-size: 0.86rem;
+        font-size: 0.85rem;
         color: #A1A1AA;
         line-height: 1.5;
     }
@@ -178,7 +209,7 @@ st.markdown(
         border: none;
         border-radius: 10px;
         font-weight: 600;
-        font-size: 0.86rem;
+        font-size: 0.85rem;
         padding: 0.55rem 1.2rem;
     }
     .stDownloadButton > button:hover {
@@ -234,7 +265,7 @@ def _read_table_from_bytes(file_bytes: bytes, filename: str) -> pd.DataFrame:
     return pd.read_csv(io.BytesIO(file_bytes))
 
 
-@st.cache_data(show_spinner="Đang đọc và làm sạch dữ liệu...")
+@st.cache_data(show_spinner="Đang đọc và làm sạch dữ liệu (6 bước)...")
 def load_and_clean_from_bytes(file_bytes: bytes, filename: str):
     df = _read_table_from_bytes(file_bytes, filename)
     df = df.rename(columns={"Invoice": "InvoiceNo", "Price": "UnitPrice", "Customer ID": "CustomerID"})
@@ -261,6 +292,7 @@ def compute_rfm_and_validation(df_clean: pd.DataFrame):
     rfm["R_Score"] = pd.qcut(rfm["Recency"], 5, labels=[5, 4, 3, 2, 1]).astype(int)
     rfm["F_Score"] = pd.qcut(rfm["Frequency"].rank(method="first"), 5, labels=[1, 2, 3, 4, 5]).astype(int)
     rfm["M_Score"] = pd.qcut(rfm["Monetary"].rank(method="first"), 5, labels=[1, 2, 3, 4, 5]).astype(int)
+    rfm["RFM_Score"] = rfm["R_Score"].astype(str) + rfm["F_Score"].astype(str) + rfm["M_Score"].astype(str)
 
     def assign_segment(row):
         r, f = row["R_Score"], row["F_Score"]
@@ -313,7 +345,7 @@ def kpi_card(label, value, delta):
 
 
 # ==============================================================================
-# TOP BAR + NAVBAR NGANG
+# TOP BAR + NAVBAR NGANG (5 TAB CHUYÊN NGHIỆP)
 # ==============================================================================
 st.markdown(
     """
@@ -331,8 +363,8 @@ st.markdown(
 
 selected_page = option_menu(
     menu_title=None,
-    options=["Tổng quan", "Phân khúc RFM", "Kiểm chứng & Chiến lược"],
-    icons=["grid-1x2", "layers", "graph-up-arrow"],
+    options=["Tổng quan", "Phân khúc RFM", "Kiểm chứng & Chiến lược", "Tra cứu khách hàng", "Dữ liệu"],
+    icons=["grid-1x2", "layers", "graph-up-arrow", "person-badge", "cloud-arrow-up"],
     orientation="horizontal",
     styles={
         "container": {
@@ -342,14 +374,14 @@ selected_page = option_menu(
             "border-radius": "14px",
             "margin-bottom": "20px",
         },
-        "icon": {"color": "#A1A1AA", "font-size": "15px"},
+        "icon": {"color": "#A1A1AA", "font-size": "14px"},
         "nav-link": {
-            "font-size": "13.5px",
+            "font-size": "13px",
             "font-weight": "600",
             "color": "#A1A1AA",
             "text-align": "center",
             "border-radius": "10px",
-            "padding": "8px 14px",
+            "padding": "8px 10px",
             "--hover-color": "#18181B",
         },
         "nav-link-selected": {
@@ -359,27 +391,41 @@ selected_page = option_menu(
     },
 )
 
-# Tự động nạp dữ liệu có sẵn trên GitHub; nếu chưa có thì hiện uploader ngay trên trang
-raw_rows = df_clean = log_df = None
-for candidate in ["online_retail_II.csv.zip", "online_retail_II.zip", "online_retail_II.csv", "online_retail_II.xlsx"]:
-    if os.path.exists(candidate):
-        with open(candidate, "rb") as fp:
-            raw_rows, df_clean, log_df = load_and_clean_from_bytes(fp.read(), candidate)
-        break
+# Quản lý nguồn dữ liệu (hỗ trợ cả file có sẵn trên GitHub lẫn file mới tải lên ở Tab Dữ liệu)
+if "custom_file_bytes" not in st.session_state:
+    st.session_state["custom_file_bytes"] = None
+    st.session_state["custom_file_name"] = None
 
-if df_clean is None:
-    uploaded = st.file_uploader(
-        "Chưa tìm thấy file dữ liệu trên server — kéo thả `online_retail_II.csv.zip` (hoặc `.csv` / `.xlsx`) vào đây:",
-        type=["csv", "xlsx", "xls", "zip"],
+raw_rows = df_clean = log_df = active_source = None
+if st.session_state["custom_file_bytes"] is not None:
+    raw_rows, df_clean, log_df = load_and_clean_from_bytes(
+        st.session_state["custom_file_bytes"], st.session_state["custom_file_name"]
     )
+    active_source = st.session_state["custom_file_name"]
+else:
+    for candidate in ["online_retail_II.csv.zip", "online_retail_II.zip", "online_retail_II.csv", "online_retail_II.xlsx"]:
+        if os.path.exists(candidate):
+            with open(candidate, "rb") as fp:
+                raw_rows, df_clean, log_df = load_and_clean_from_bytes(fp.read(), candidate)
+            active_source = candidate
+            break
+
+# Nếu chưa có dữ liệu ở bất kỳ tab nào (trừ Tab Dữ liệu)
+if df_clean is None and selected_page != "Dữ liệu":
+    st.info("Chưa tìm thấy file dữ liệu trên server. Hãy kéo thả **`online_retail_II.csv.zip`** (hoặc `.csv` / `.xlsx`) ngay bên dưới:")
+    uploaded = st.file_uploader("Chọn file dữ liệu:", type=["csv", "xlsx", "xls", "zip"], key="auto_up")
     if uploaded is None:
         st.stop()
-    raw_rows, df_clean, log_df = load_and_clean_from_bytes(uploaded.getvalue(), uploaded.name)
+    st.session_state["custom_file_bytes"] = uploaded.getvalue()
+    st.session_state["custom_file_name"] = uploaded.name
+    st.rerun()
 
-rfm_df, val_df = compute_rfm_and_validation(df_clean)
+if df_clean is not None:
+    rfm_df, val_df = compute_rfm_and_validation(df_clean)
+
 
 # ==============================================================================
-# TRANG 1: TỔNG QUAN (BENTO GRID)
+# TAB 1: TỔNG QUAN (BENTO GRID + DOANH THU THEO THÁNG)
 # ==============================================================================
 if selected_page == "Tổng quan":
     c1, c2, c3, c4 = st.columns(4)
@@ -401,7 +447,7 @@ if selected_page == "Tổng quan":
             )
         )
         fig_funnel.update_layout(title="Phễu làm sạch dữ liệu 6 bước")
-        st.plotly_chart(style_chart(fig_funnel, height=370), use_container_width=True)
+        st.plotly_chart(style_chart(fig_funnel, height=360), use_container_width=True)
 
     with right:
         rfm_5_cnt = rfm_df[rfm_df["Segment"].isin(SEG_ORDER)]["Segment"].value_counts().reindex(SEG_ORDER).reset_index()
@@ -417,17 +463,22 @@ if selected_page == "Tổng quan":
             legend=dict(orientation="h", y=-0.12, font=dict(size=10)),
             annotations=[dict(text=f"<b>{rfm_5_cnt['Count'].sum():,}</b><br>khách", x=0.5, y=0.5, font_size=14, showarrow=False, font_color="#FAFAFA")],
         )
-        st.plotly_chart(style_chart(fig_donut, height=370), use_container_width=True)
+        st.plotly_chart(style_chart(fig_donut, height=360), use_container_width=True)
 
-    with st.expander("Xem nhật ký kiểm toán & 10 dòng dữ liệu sạch đầu tiên"):
-        t1, t2 = st.tabs(["Nhật ký làm sạch", "Dữ liệu mẫu"])
-        with t1:
-            st.dataframe(log_df, use_container_width=True, hide_index=True)
-        with t2:
-            st.dataframe(df_clean.head(10), use_container_width=True, hide_index=True)
+    # Biểu đồ doanh thu theo tháng
+    monthly = df_clean.set_index("InvoiceDate").resample("ME")["TotalPrice"].sum().reset_index()
+    monthly["Month"] = monthly["InvoiceDate"].dt.strftime("%Y-%m")
+    fig_rev_m = px.area(
+        monthly, x="Month", y="TotalPrice",
+        title="Xu hướng doanh thu theo tháng (Online Retail II)",
+        labels=dict(Month="", TotalPrice="Doanh thu (£)"),
+    )
+    fig_rev_m.update_traces(line_color="#8B5CF6", fillcolor="rgba(139, 92, 246, 0.18)")
+    st.plotly_chart(style_chart(fig_rev_m, height=300), use_container_width=True)
+
 
 # ==============================================================================
-# TRANG 2: PHÂN KHÚC RFM + HEATMAP R x F
+# TAB 2: PHÂN KHÚC RFM + HEATMAP R x F + SO SÁNH R/F/M + XUẤT CSV
 # ==============================================================================
 elif selected_page == "Phân khúc RFM":
     rfm_5 = rfm_df[rfm_df["Segment"].isin(SEG_ORDER)]
@@ -444,36 +495,47 @@ elif selected_page == "Phân khúc RFM":
     summary["Monetary_TB"] = summary["Monetary_TB"].round(1)
     summary["Tong_Doanh_Thu"] = summary["Tong_Doanh_Thu"].round(1)
 
-    b_left, b_right = st.columns([1.25, 1])
+    b_left, b_right = st.columns([1.2, 1])
     with b_left:
         heat = rfm_df.pivot_table(index="R_Score", columns="F_Score", values="CustomerID", aggfunc="count", fill_value=0)
         heat = heat.sort_index(ascending=False)
         fig_heat = px.imshow(
-            heat,
-            text_auto=True,
+            heat, text_auto=True,
             color_continuous_scale=["#18181B", "#4C1D95", "#8B5CF6", "#38BDF8"],
             labels=dict(x="Điểm Frequency (F)", y="Điểm Recency (R)", color="Số KH"),
             title="Ma trận phân bố khách hàng (R × F)",
         )
         fig_heat.update_layout(coloraxis_showscale=False)
-        st.plotly_chart(style_chart(fig_heat, height=360), use_container_width=True)
+        st.plotly_chart(style_chart(fig_heat, height=350), use_container_width=True)
 
     with b_right:
-        fig_bar = px.bar(
-            summary, x="Segment", y="So_KH", color="Segment",
-            color_discrete_map=SEG_COLORS, text="So_KH",
-            title="Số lượng khách hàng theo 5 phân khúc",
+        metric_choice = st.radio(
+            "Chỉ số so sánh theo phân khúc:",
+            ["Số lượng KH", "Recency TB (ngày)", "Frequency TB (đơn)", "Monetary TB (£)"],
+            horizontal=True,
         )
-        fig_bar.update_traces(texttemplate="%{text:,}", textposition="outside")
+        col_map = {
+            "Số lượng KH": "So_KH",
+            "Recency TB (ngày)": "Recency_TB",
+            "Frequency TB (đơn)": "Frequency_TB",
+            "Monetary TB (£)": "Monetary_TB",
+        }
+        y_col = col_map[metric_choice]
+        fig_bar = px.bar(
+            summary, x="Segment", y=y_col, color="Segment",
+            color_discrete_map=SEG_COLORS, text=y_col,
+            title=f"{metric_choice} theo 5 phân khúc",
+        )
+        fig_bar.update_traces(texttemplate="%{text:,.1f}" if y_col != "So_KH" else "%{text:,}", textposition="outside")
         fig_bar.update_layout(showlegend=False, xaxis_title="", yaxis_title="")
-        st.plotly_chart(style_chart(fig_bar, height=360), use_container_width=True)
+        st.plotly_chart(style_chart(fig_bar, height=300), use_container_width=True)
 
     st.dataframe(summary, use_container_width=True, hide_index=True)
 
     st.write("")
-    c_sel, c_btn = st.columns([1, 1])
+    c_sel, c_btn = st.columns([1.2, 1])
     with c_sel:
-        selected_seg = st.selectbox("Chọn phân khúc muốn xuất danh sách CSV:", SEG_ORDER)
+        selected_seg = st.selectbox("Chọn phân khúc muốn lọc & xuất danh sách CSV:", SEG_ORDER)
     filtered = rfm_df[rfm_df["Segment"] == selected_seg].sort_values("Monetary", ascending=False)
     with c_btn:
         st.write("")
@@ -485,10 +547,11 @@ elif selected_page == "Phân khúc RFM":
             mime="text/csv",
         )
 
+
 # ==============================================================================
-# TRANG 3: KIỂM CHỨNG NĂM 2 & CHIẾN LƯỢC MARKETING
+# TAB 3: KIỂM CHỨNG NĂM 2, CHIẾN LƯỢC & MÔ PHỎNG NGÂN SÁCH MARKETING
 # ==============================================================================
-else:
+elif selected_page == "Kiểm chứng & Chiến lược":
     val_5 = val_df[val_df["Segment"].isin(SEG_ORDER)]
     total_y2_rev = val_df["Y2_Monetary"].sum()
     val_sum = val_5.groupby("Segment").agg(
@@ -507,7 +570,7 @@ else:
         )
         fig_ret.update_traces(texttemplate="%{text:.1f}%", textposition="outside")
         fig_ret.update_layout(showlegend=False, xaxis_title="", yaxis_title="", xaxis_range=[0, 110])
-        st.plotly_chart(style_chart(fig_ret, height=340), use_container_width=True)
+        st.plotly_chart(style_chart(fig_ret, height=330), use_container_width=True)
 
     with c2:
         fig_rev = px.bar(
@@ -517,7 +580,28 @@ else:
         )
         fig_rev.update_traces(texttemplate="%{text:.1f}%", textposition="outside")
         fig_rev.update_layout(showlegend=False, xaxis_title="", yaxis_title="", yaxis_range=[0, 88])
-        st.plotly_chart(style_chart(fig_rev, height=340), use_container_width=True)
+        st.plotly_chart(style_chart(fig_rev, height=330), use_container_width=True)
+
+    st.markdown("#### Bộ mô phỏng phân bổ ngân sách Marketing")
+    b1, b2, b3 = st.columns([1.2, 1, 1])
+    with b1:
+        budget = st.number_input("Tổng ngân sách chiến dịch (£):", min_value=1000, max_value=500000, value=10000, step=1000)
+    with b2:
+        focus = st.selectbox("Mục tiêu ưu tiên:", ["Cân bằng", "Giữ chân VIP (Champions/Loyal)", "Cứu khách rời bỏ (At Risk)"])
+    weights_map = {
+        "Cân bằng": {"Champions": 0.30, "Loyal Customers": 0.25, "Potential Loyalists": 0.20, "At Risk": 0.20, "Lost Customers": 0.05},
+        "Giữ chân VIP (Champions/Loyal)": {"Champions": 0.45, "Loyal Customers": 0.30, "Potential Loyalists": 0.15, "At Risk": 0.08, "Lost Customers": 0.02},
+        "Cứu khách rời bỏ (At Risk)": {"Champions": 0.20, "Loyal Customers": 0.15, "Potential Loyalists": 0.15, "At Risk": 0.40, "Lost Customers": 0.10},
+    }
+    w = weights_map[focus]
+    sim_df = val_sum[["Segment", "So_KH_Y1", "Ty_Le_Mua_Lai"]].copy()
+    sim_df["Tỷ trọng (%)"] = sim_df["Segment"].map(lambda s: round(w[s] * 100))
+    sim_df["Ngân sách (£)"] = sim_df["Segment"].map(lambda s: round(budget * w[s], 0))
+    sim_df["Chi phí / KH (£)"] = (sim_df["Ngân sách (£)"] / sim_df["So_KH_Y1"]).round(2)
+    with b3:
+        st.markdown(kpi_card("Chi phí TB / khách", f"£{budget / sim_df['So_KH_Y1'].sum():,.2f}", f"Tổng {sim_df['So_KH_Y1'].sum():,} KH"), unsafe_allow_html=True)
+
+    st.dataframe(sim_df, use_container_width=True, hide_index=True)
 
     st.markdown("#### Chiến lược Marketing đề xuất theo từng phân khúc")
     for row in val_sum.itertuples():
@@ -534,6 +618,81 @@ else:
             """,
             unsafe_allow_html=True,
         )
+
+
+# ==============================================================================
+# TAB 4: TRA CỨU HỒ SƠ KHÁCH HÀNG (CUSTOMER 360)
+# ==============================================================================
+elif selected_page == "Tra cứu khách hàng":
+    c_f1, c_f2 = st.columns([1, 1.5])
+    with c_f1:
+        seg_filter = st.selectbox("Lọc theo phân khúc:", ["Tất cả"] + SEG_ORDER)
+    pool = rfm_df if seg_filter == "Tất cả" else rfm_df[rfm_df["Segment"] == seg_filter]
+    cust_list = pool.sort_values("Monetary", ascending=False)["CustomerID"].tolist()
+
+    with c_f2:
+        selected_cid = st.selectbox("Chọn hoặc gõ mã CustomerID:", cust_list)
+
+    crow = rfm_df[rfm_df["CustomerID"] == selected_cid].iloc[0]
+    scolor = SEG_COLORS.get(crow["Segment"], "#8B5CF6")
+
+    st.markdown(
+        f"""
+        <div class="profile-card" style="border-left-color:{scolor};">
+            <div class="profile-header">
+                <span class="profile-id">Khách hàng #{selected_cid}</span>
+                <span class="seg-pill" style="background:{scolor};">{crow['Segment']} · RFM {crow['RFM_Score']}</span>
+            </div>
+            <div class="strat-desc">Chiến lược đề xuất: <b style="color:#FAFAFA;">{STRATEGIES.get(crow['Segment'], 'Theo dõi thêm chu kỳ mua hàng.')}</b></div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    k1, k2, k3, k4 = st.columns(4)
+    k1.markdown(kpi_card("Recency (Gần nhất)", f"{int(crow['Recency'])} ngày", f"Điểm R: {int(crow['R_Score'])}/5"), unsafe_allow_html=True)
+    k2.markdown(kpi_card("Frequency (Tần suất)", f"{int(crow['Frequency'])} đơn", f"Điểm F: {int(crow['F_Score'])}/5"), unsafe_allow_html=True)
+    k3.markdown(kpi_card("Monetary (Chi tiêu)", f"£{crow['Monetary']:,.0f}", f"Điểm M: {int(crow['M_Score'])}/5"), unsafe_allow_html=True)
+    y2_row = val_df[val_df["CustomerID"] == selected_cid].iloc[0]
+    k4.markdown(kpi_card("Trạng thái Năm 2", "Đã quay lại" if y2_row["Returned_Y2"] == 1 else "Chưa quay lại", f"DT Năm 2: £{y2_row['Y2_Monetary']:,.0f}"), unsafe_allow_html=True)
+
+    st.write("")
+    st.markdown("#### Lịch sử giao dịch gần nhất")
+    hist = (
+        df_clean[df_clean["CustomerID"] == selected_cid]
+        .sort_values("InvoiceDate", ascending=False)[["InvoiceNo", "InvoiceDate", "StockCode", "Description", "Quantity", "UnitPrice", "TotalPrice"]]
+        .head(20)
+    )
+    st.dataframe(hist, use_container_width=True, hide_index=True)
+
+
+# ==============================================================================
+# TAB 5: QUẢN LÝ DỮ LIỆU & KIỂM TOÁN
+# ==============================================================================
+else:
+    st.markdown("#### Quản lý nguồn dữ liệu")
+    if active_source:
+        st.success(f"Đang sử dụng file: **`{active_source}`** ({len(df_clean):,} dòng sạch / {raw_rows:,} dòng gốc)")
+
+    new_up = st.file_uploader("Tải lên file dữ liệu mới (CSV / XLSX / ZIP):", type=["csv", "xlsx", "xls", "zip"], key="tab5_up")
+    col_b1, col_b2 = st.columns([1, 4])
+    if new_up is not None:
+        if col_b1.button("Áp dụng dữ liệu mới"):
+            st.session_state["custom_file_bytes"] = new_up.getvalue()
+            st.session_state["custom_file_name"] = new_up.name
+            st.rerun()
+    if st.session_state["custom_file_bytes"] is not None:
+        if col_b2.button("Khôi phục dữ liệu mặc định trên server"):
+            st.session_state["custom_file_bytes"] = None
+            st.session_state["custom_file_name"] = None
+            st.rerun()
+
+    if df_clean is not None:
+        t1, t2 = st.tabs(["Nhật ký làm sạch 6 bước", "Xem trước 20 dòng dữ liệu sạch"])
+        with t1:
+            st.dataframe(log_df, use_container_width=True, hide_index=True)
+        with t2:
+            st.dataframe(df_clean.head(20), use_container_width=True, hide_index=True)
 
 st.markdown(
     """
