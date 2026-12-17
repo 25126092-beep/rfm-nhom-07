@@ -10,7 +10,7 @@ from streamlit_option_menu import option_menu
 from data_cleaning import clean
 
 # ==============================================================================
-# CẤU HÌNH TRANG WEB (MISA ENTERPRISE LIGHT EDITION — NHÓM 07)
+# CẤU HÌNH TRANG WEB (MISA ENTERPRISE DARK EDITION — NHÓM 07)
 # ==============================================================================
 st.set_page_config(
     page_title="RFM Enterprise • Nhóm 07",
@@ -20,52 +20,49 @@ st.set_page_config(
 )
 
 # ==============================================================================
-# BỘ ICON & ĐỒ HỌA VECTOR SVG (CHUẨN PHONG CÁCH DOANH NGHIỆP MISA AMIS)
+# BỘ ICON & ĐỒ HỌA VECTOR SVG (CHUẨN DOANH NGHIỆP — TỐI ƯU NỀN TỐI)
 # ==============================================================================
 HERO_SVG = (
     '<svg viewBox="0 0 360 210" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:340px;height:auto;">'
     '<defs>'
-    '<linearGradient id="bgGlow" x1="0" y1="0" x2="360" y2="210" gradientUnits="userSpaceOnUse">'
-    '<stop stop-color="#E0F2FE" stop-opacity="0.9"/><stop offset="1" stop-color="#DBEAFE" stop-opacity="0.35"/>'
+    '<linearGradient id="bgGlowDark" x1="0" y1="0" x2="360" y2="210" gradientUnits="userSpaceOnUse">'
+    '<stop stop-color="#1E3A8A" stop-opacity="0.45"/><stop offset="1" stop-color="#0F172A" stop-opacity="0.8"/>'
     '</linearGradient>'
     '<linearGradient id="barGrad1" x1="0" y1="0" x2="0" y2="1">'
-    '<stop stop-color="#2563EB"/><stop offset="1" stop-color="#60A5FA"/>'
+    '<stop stop-color="#3B82F6"/><stop offset="1" stop-color="#1D4ED8"/>'
     '</linearGradient>'
     '<linearGradient id="barGrad2" x1="0" y1="0" x2="0" y2="1">'
-    '<stop stop-color="#0EA5E9"/><stop offset="1" stop-color="#7DD3FC"/>'
-    '</linearGradient>'
-    '<linearGradient id="cardShadow" x1="0" y1="0" x2="0" y2="1">'
-    '<stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#F8FAFC"/>'
+    '<stop stop-color="#38BDF8"/><stop offset="1" stop-color="#0284C7"/>'
     '</linearGradient>'
     '</defs>'
-    '<rect x="14" y="14" width="332" height="182" rx="22" fill="url(#bgGlow)"/>'
-    '<circle cx="315" cy="42" r="24" fill="#BFDBFE" fill-opacity="0.55"/>'
-    '<circle cx="48" cy="170" r="18" fill="#BAE6FD" fill-opacity="0.6"/>'
-    '<rect x="34" y="34" width="218" height="142" rx="16" fill="url(#cardShadow)" stroke="#CBD5E1" stroke-width="1.2"/>'
-    '<circle cx="52" cy="50" r="4" fill="#F87171"/><circle cx="66" cy="50" r="4" fill="#FBBF24"/><circle cx="80" cy="50" r="4" fill="#34D399"/>'
-    '<rect x="102" y="46" width="84" height="8" rx="4" fill="#E2E8F0"/>'
-    '<line x1="50" y1="146" x2="234" y2="146" stroke="#E2E8F0" stroke-width="1.5"/>'
+    '<rect x="14" y="14" width="332" height="182" rx="22" fill="url(#bgGlowDark)" stroke="#1E293B" stroke-width="1.2"/>'
+    '<circle cx="315" cy="42" r="24" fill="#3B82F6" fill-opacity="0.18"/>'
+    '<circle cx="48" cy="170" r="18" fill="#38BDF8" fill-opacity="0.15"/>'
+    '<rect x="34" y="34" width="218" height="142" rx="16" fill="#0F172A" stroke="#334155" stroke-width="1.2"/>'
+    '<circle cx="52" cy="50" r="4" fill="#EF4444"/><circle cx="66" cy="50" r="4" fill="#F59E0B"/><circle cx="80" cy="50" r="4" fill="#10B981"/>'
+    '<rect x="102" y="46" width="84" height="8" rx="4" fill="#1E293B"/>'
+    '<line x1="50" y1="146" x2="234" y2="146" stroke="#1E293B" stroke-width="1.5"/>'
     '<rect x="58" y="114" width="22" height="32" rx="6" fill="url(#barGrad2)"/>'
     '<rect x="92" y="96" width="22" height="50" rx="6" fill="url(#barGrad1)"/>'
     '<rect x="126" y="106" width="22" height="40" rx="6" fill="url(#barGrad2)"/>'
     '<rect x="160" y="76" width="22" height="70" rx="6" fill="url(#barGrad1)"/>'
     '<rect x="194" y="64" width="22" height="82" rx="6" fill="#10B981"/>'
-    '<path d="M68 104 L103 84 L137 92 L171 64 L205 52" stroke="#1D4ED8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'
-    '<circle cx="68" cy="104" r="4" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.2"/>'
-    '<circle cx="103" cy="84" r="4" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.2"/>'
-    '<circle cx="137" cy="92" r="4" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.2"/>'
-    '<circle cx="171" cy="64" r="4" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.2"/>'
-    '<circle cx="205" cy="52" r="4.5" fill="#10B981" stroke="#FFFFFF" stroke-width="2"/>'
-    '<rect x="226" y="54" width="114" height="62" rx="14" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1.5"/>'
-    '<circle cx="248" cy="76" r="11" fill="#DBEAFE"/>'
-    '<path d="M243 76 L246.5 79.5 L253.5 72.5" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
-    '<rect x="266" y="68" width="58" height="7" rx="3.5" fill="#1E293B"/>'
-    '<rect x="266" y="81" width="42" height="6" rx="3" fill="#94A3B8"/>'
-    '<rect x="238" y="98" width="90" height="7" rx="3.5" fill="#EFF6FF"/>'
-    '<rect x="238" y="98" width="66" height="7" rx="3.5" fill="#2563EB"/>'
-    '<rect x="234" y="128" width="102" height="48" rx="14" fill="#0F2958"/>'
-    '<text x="248" y="149" fill="#93C5FD" font-size="9.5" font-family="Inter,sans-serif" font-weight="600">RFM SCORE</text>'
-    '<text x="248" y="166" fill="#FFFFFF" font-size="14" font-family="Inter,sans-serif" font-weight="800">5 NHÓM MỤC TIÊU</text>'
+    '<path d="M68 104 L103 84 L137 92 L171 64 L205 52" stroke="#60A5FA" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'
+    '<circle cx="68" cy="104" r="4" fill="#0F172A" stroke="#60A5FA" stroke-width="2.2"/>'
+    '<circle cx="103" cy="84" r="4" fill="#0F172A" stroke="#60A5FA" stroke-width="2.2"/>'
+    '<circle cx="137" cy="92" r="4" fill="#0F172A" stroke="#60A5FA" stroke-width="2.2"/>'
+    '<circle cx="171" cy="64" r="4" fill="#0F172A" stroke="#60A5FA" stroke-width="2.2"/>'
+    '<circle cx="205" cy="52" r="4.5" fill="#10B981" stroke="#0F172A" stroke-width="2"/>'
+    '<rect x="226" y="54" width="114" height="62" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1.4"/>'
+    '<circle cx="248" cy="76" r="11" fill="#1E3A8A"/>'
+    '<path d="M243 76 L246.5 79.5 L253.5 72.5" stroke="#60A5FA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
+    '<rect x="266" y="68" width="58" height="7" rx="3.5" fill="#F8FAFC"/>'
+    '<rect x="266" y="81" width="42" height="6" rx="3" fill="#64748B"/>'
+    '<rect x="238" y="98" width="90" height="7" rx="3.5" fill="#0F172A"/>'
+    '<rect x="238" y="98" width="66" height="7" rx="3.5" fill="#3B82F6"/>'
+    '<rect x="234" y="128" width="102" height="48" rx="14" fill="#2563EB"/>'
+    '<text x="246" y="149" fill="#DBEAFE" font-size="9.5" font-family="Inter,sans-serif" font-weight="600">RFM SCORE</text>'
+    '<text x="246" y="166" fill="#FFFFFF" font-size="13.5" font-family="Inter,sans-serif" font-weight="800">5 NHÓM MỤC TIÊU</text>'
     '</svg>'
 )
 
@@ -88,7 +85,7 @@ SEG_ICONS = {
 }
 
 # ==============================================================================
-# CSS CHUẨN DOANH NGHIỆP MISA AMIS (NỀN SÁNG XANH NHẠT, CARD TRẮNG, XANH CORPORATE)
+# CSS DOANH NGHIỆP NỀN TỐI (DEEP NAVY #0B1120 + CARD #111827 + XANH CORPORATE)
 # ==============================================================================
 st.markdown(
     """
@@ -101,8 +98,8 @@ st.markdown(
     }
 
     .stApp {
-        background-color: #F3F6FB !important;
-        color: #0F172A !important;
+        background-color: #0B1120 !important;
+        color: #F8FAFC !important;
     }
 
     /* Ẩn Sidebar & chrome mặc định của Streamlit */
@@ -119,19 +116,19 @@ st.markdown(
         max-width: 1340px !important;
     }
 
-    /* Card trắng chuẩn MISA AMIS */
+    /* Card tối chuẩn doanh nghiệp */
     div[data-testid="stVerticalBlockBorderWrapper"] {
-        background-color: #FFFFFF !important;
-        border: 1px solid #E2E8F0 !important;
+        background-color: #111827 !important;
+        border: 1px solid #1E293B !important;
         border-radius: 16px !important;
         padding: 20px 22px !important;
-        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04) !important;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35) !important;
     }
 
-    /* Top Header Bar kiểu MISA */
+    /* Top Header Bar */
     .misa-topbar {
-        background: #FFFFFF;
-        border: 1px solid #E2E8F0;
+        background: #111827;
+        border: 1px solid #1E293B;
         border-radius: 16px;
         padding: 12px 20px;
         display: flex;
@@ -140,7 +137,7 @@ st.markdown(
         flex-wrap: wrap;
         gap: 12px;
         margin-bottom: 14px;
-        box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
     }
     .misa-brand {
         display: flex;
@@ -151,25 +148,25 @@ st.markdown(
         width: 38px;
         height: 38px;
         border-radius: 11px;
-        background: linear-gradient(135deg, #0073E6 0%, #1D4ED8 100%);
+        background: linear-gradient(135deg, #2563EB 0%, #38BDF8 100%);
         display: flex;
         align-items: center;
         justify-content: center;
         color: #FFFFFF;
         font-weight: 800;
         font-size: 1rem;
-        box-shadow: 0 4px 12px rgba(0, 115, 230, 0.3);
+        box-shadow: 0 4px 16px rgba(37, 99, 235, 0.45);
     }
     .misa-title {
         font-size: 1.12rem;
         font-weight: 800;
-        color: #0F2958;
+        color: #F8FAFC;
         letter-spacing: -0.02em;
         line-height: 1.15;
     }
     .misa-sub {
         font-size: 0.76rem;
-        color: #64748B;
+        color: #94A3B8;
         font-weight: 500;
     }
     .misa-badges {
@@ -182,30 +179,31 @@ st.markdown(
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        background: #F1F5F9;
-        color: #334155;
-        border: 1px solid #E2E8F0;
+        background: #1E293B;
+        color: #CBD5E1;
+        border: 1px solid #334155;
         border-radius: 999px;
         padding: 5px 12px;
         font-size: 0.76rem;
         font-weight: 600;
     }
     .misa-pill-live {
-        background: #ECFDF5;
-        color: #047857;
-        border-color: #A7F3D0;
+        background: rgba(16, 185, 129, 0.14);
+        color: #34D399;
+        border-color: rgba(16, 185, 129, 0.35);
     }
     .misa-dot {
         width: 7px;
         height: 7px;
         border-radius: 50%;
         background: #10B981;
+        box-shadow: 0 0 8px #10B981;
     }
 
-    /* Hero Banner có đồ họa minh họa kiểu trang chủ MISA AMIS */
+    /* Hero Banner nền tối có đồ họa SVG */
     .misa-hero {
-        background: linear-gradient(135deg, #FFFFFF 0%, #EFF6FF 60%, #E0F2FE 100%);
-        border: 1px solid #BFDBFE;
+        background: linear-gradient(135deg, #111827 0%, #172554 65%, #0F172A 100%);
+        border: 1px solid #1E3A8A;
         border-radius: 20px;
         padding: 24px 30px;
         margin-bottom: 18px;
@@ -214,7 +212,7 @@ st.markdown(
         align-items: center;
         gap: 24px;
         flex-wrap: wrap;
-        box-shadow: 0 8px 28px rgba(37, 99, 235, 0.08);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
     }
     .hero-left {
         flex: 1.3;
@@ -230,8 +228,9 @@ st.markdown(
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        background: #DBEAFE;
-        color: #1D4ED8;
+        background: rgba(59, 130, 246, 0.2);
+        color: #93C5FD;
+        border: 1px solid rgba(59, 130, 246, 0.35);
         font-size: 0.74rem;
         font-weight: 700;
         padding: 4px 12px;
@@ -243,14 +242,14 @@ st.markdown(
     .hero-h1 {
         font-size: 1.8rem;
         font-weight: 800;
-        color: #0F2958;
+        color: #FFFFFF;
         margin: 0 0 8px 0;
         line-height: 1.2;
         letter-spacing: -0.02em;
     }
     .hero-p {
         font-size: 0.92rem;
-        color: #475569;
+        color: #CBD5E1;
         margin: 0 0 14px 0;
         line-height: 1.55;
     }
@@ -260,28 +259,28 @@ st.markdown(
         flex-wrap: wrap;
     }
     .hero-tag-item {
-        background: #FFFFFF;
-        border: 1px solid #CBD5E1;
-        color: #1E293B;
+        background: rgba(15, 23, 42, 0.75);
+        border: 1px solid #334155;
+        color: #E2E8F0;
         font-size: 0.76rem;
         font-weight: 600;
         padding: 5px 12px;
         border-radius: 10px;
     }
 
-    /* KPI Card có Icon Vector pastel kiểu MISA */
+    /* KPI Card có Icon Vector trên nền tối */
     .misa-kpi {
-        background: #FFFFFF;
-        border: 1px solid #E2E8F0;
+        background: #111827;
+        border: 1px solid #1E293B;
         border-radius: 16px;
         padding: 18px 20px;
-        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .misa-kpi:hover {
         transform: translateY(-3px);
-        border-color: #93C5FD;
-        box-shadow: 0 10px 26px rgba(37, 99, 235, 0.1);
+        border-color: #3B82F6;
+        box-shadow: 0 10px 28px rgba(37, 99, 235, 0.2);
     }
     .kpi-row {
         display: flex;
@@ -301,13 +300,13 @@ st.markdown(
     .kpi-label {
         font-size: 0.78rem;
         font-weight: 600;
-        color: #64748B;
+        color: #94A3B8;
         margin-bottom: 6px;
     }
     .kpi-val {
         font-size: 1.72rem;
         font-weight: 800;
-        color: #0F2958;
+        color: #F8FAFC;
         letter-spacing: -0.03em;
         font-variant-numeric: tabular-nums;
         line-height: 1.1;
@@ -315,11 +314,11 @@ st.markdown(
     .kpi-meta {
         margin-top: 10px;
         font-size: 0.76rem;
-        color: #64748B;
+        color: #94A3B8;
         font-weight: 500;
     }
     .kpi-meta b {
-        color: #0F172A;
+        color: #E2E8F0;
         font-weight: 700;
     }
 
@@ -327,19 +326,19 @@ st.markdown(
     .card-title {
         font-size: 1rem;
         font-weight: 700;
-        color: #0F2958;
+        color: #F8FAFC;
         margin: 0 0 2px 0;
     }
     .card-sub {
         font-size: 0.8rem;
-        color: #64748B;
+        color: #94A3B8;
         margin: 0 0 12px 0;
     }
 
-    /* Thẻ Chiến lược Marketing có Icon SVG từng phân khúc */
+    /* Thẻ Chiến lược Marketing */
     .strat-card {
-        background: #F8FAFC;
-        border: 1px solid #E2E8F0;
+        background: #0F172A;
+        border: 1px solid #1E293B;
         border-radius: 14px;
         padding: 14px 16px;
         margin-bottom: 10px;
@@ -349,8 +348,8 @@ st.markdown(
         transition: border-color 0.2s ease, background 0.2s ease;
     }
     .strat-card:hover {
-        background: #FFFFFF;
-        border-color: #93C5FD;
+        background: #162033;
+        border-color: #3B82F6;
     }
     .strat-icon {
         width: 38px;
@@ -374,29 +373,29 @@ st.markdown(
     .strat-name {
         font-size: 0.92rem;
         font-weight: 700;
-        color: #0F2958;
+        color: #F8FAFC;
     }
     .strat-badge {
         font-size: 0.72rem;
         font-weight: 700;
         padding: 2px 10px;
         border-radius: 999px;
-        background: #EFF6FF;
-        color: #1D4ED8;
-        border: 1px solid #BFDBFE;
+        background: rgba(59, 130, 246, 0.16);
+        color: #93C5FD;
+        border: 1px solid rgba(59, 130, 246, 0.3);
         font-variant-numeric: tabular-nums;
     }
     .strat-desc {
         font-size: 0.83rem;
-        color: #475569;
+        color: #94A3B8;
         line-height: 1.5;
     }
 
     /* Profile Box (Tab Tra cứu khách hàng) */
     .profile-box {
-        background: linear-gradient(135deg, #FFFFFF 0%, #F0F7FF 100%);
-        border: 1px solid #BFDBFE;
-        border-left: 5px solid #0073E6;
+        background: linear-gradient(135deg, #111827 0%, #172554 100%);
+        border: 1px solid #1E3A8A;
+        border-left: 5px solid #3B82F6;
         border-radius: 16px;
         padding: 18px 22px;
         margin-bottom: 16px;
@@ -412,7 +411,7 @@ st.markdown(
     .profile-id {
         font-size: 1.25rem;
         font-weight: 800;
-        color: #0F2958;
+        color: #FFFFFF;
         font-variant-numeric: tabular-nums;
     }
     .seg-badge {
@@ -423,25 +422,25 @@ st.markdown(
         color: #FFFFFF;
     }
 
-    /* Nút bấm chuẩn xanh MISA */
+    /* Nút bấm chuẩn xanh dương */
     .stDownloadButton > button, .stButton > button {
-        background: linear-gradient(135deg, #0073E6 0%, #1D4ED8 100%) !important;
+        background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%) !important;
         color: #FFFFFF !important;
         border: none !important;
         border-radius: 10px !important;
         font-weight: 600 !important;
         font-size: 0.85rem !important;
         padding: 0.55rem 1.2rem !important;
-        box-shadow: 0 4px 12px rgba(0, 115, 230, 0.25) !important;
+        box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35) !important;
     }
     .stDownloadButton > button:hover, .stButton > button:hover {
-        filter: brightness(1.06);
+        filter: brightness(1.1);
     }
 
     .misa-footer {
         margin-top: 2rem;
         padding-top: 1rem;
-        border-top: 1px solid #E2E8F0;
+        border-top: 1px solid #1E293B;
         display: flex;
         justify-content: space-between;
         color: #64748B;
@@ -454,18 +453,18 @@ st.markdown(
 
 SEG_ORDER = ["Champions", "Loyal Customers", "Potential Loyalists", "At Risk", "Lost Customers"]
 SEG_COLORS = {
-    "Champions": "#0073E6",            # MISA Blue
-    "Loyal Customers": "#0EA5E9",      # Sky Blue
+    "Champions": "#3B82F6",            # Bright Blue
+    "Loyal Customers": "#38BDF8",      # Sky Cyan
     "Potential Loyalists": "#10B981",  # Emerald
     "At Risk": "#F59E0B",              # Amber
-    "Lost Customers": "#EF4444",       # Coral Red
+    "Lost Customers": "#F43F5E",       # Rose Red
 }
 SEG_BG = {
-    "Champions": "#DBEAFE",
-    "Loyal Customers": "#E0F2FE",
-    "Potential Loyalists": "#D1FAE5",
-    "At Risk": "#FEF3C7",
-    "Lost Customers": "#FEE2E2",
+    "Champions": "rgba(59, 130, 246, 0.18)",
+    "Loyal Customers": "rgba(56, 189, 248, 0.18)",
+    "Potential Loyalists": "rgba(16, 185, 129, 0.18)",
+    "At Risk": "rgba(245, 158, 11, 0.18)",
+    "Lost Customers": "rgba(244, 63, 94, 0.18)",
 }
 STRATEGIES = {
     "Champions": "Giữ chân VIP, ưu tiên tiếp cận hàng mới, quà tri ân độc quyền — hạn chế giảm giá sâu làm giảm biên lợi nhuận.",
@@ -549,22 +548,23 @@ def compute_rfm_and_validation(df_clean: pd.DataFrame):
     return rfm, val
 
 
-def style_light_chart(fig, height=320, show_ygrid=True):
+def style_dark_chart(fig, height=320, show_ygrid=True):
     fig.update_layout(
-        template="plotly_white",
-        paper_bgcolor="#FFFFFF",
-        plot_bgcolor="#FFFFFF",
-        font=dict(family="Inter, sans-serif", color="#334155", size=12),
+        template="plotly_dark",
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(family="Inter, sans-serif", color="#CBD5E1", size=12),
         height=height,
         margin=dict(l=10, r=16, t=12, b=10),
-        xaxis=dict(showgrid=False, zeroline=False, linecolor="#E2E8F0"),
+        xaxis=dict(showgrid=False, zeroline=False, linecolor="#1E293B"),
         yaxis=dict(
             showgrid=show_ygrid,
-            gridcolor="#F1F5F9",
+            gridcolor="rgba(148, 163, 184, 0.12)",
+            griddash="dot",
             zeroline=False,
-            linecolor="#E2E8F0",
+            linecolor="#1E293B",
         ),
-        hoverlabel=dict(bgcolor="#0F2958", bordercolor="#0073E6", font_color="#FFFFFF", font_size=12),
+        hoverlabel=dict(bgcolor="#0F172A", bordercolor="#3B82F6", font_color="#F8FAFC", font_size=12),
     )
     return fig
 
@@ -608,7 +608,7 @@ else:
             break
 
 # ==============================================================================
-# HEADER BAR + NAVBAR CHUẨN MISA AMIS
+# HEADER BAR + NAVBAR CHUẨN DOANH NGHIỆP (NỀN TỐI)
 # ==============================================================================
 status_txt = f"Đã đồng bộ {len(df_clean):,} dòng sạch" if df_clean is not None else "Chờ nạp dữ liệu"
 st.markdown(
@@ -634,24 +634,23 @@ selected_page = option_menu(
     styles={
         "container": {
             "padding": "5px",
-            "background-color": "#FFFFFF",
-            "border": "1px solid #E2E8F0",
+            "background-color": "#111827",
+            "border": "1px solid #1E293B",
             "border-radius": "14px",
             "margin-bottom": "18px",
-            "box-shadow": "0 2px 10px rgba(15, 23, 42, 0.03)",
         },
-        "icon": {"color": "#64748B", "font-size": "14px"},
+        "icon": {"color": "#94A3B8", "font-size": "14px"},
         "nav-link": {
             "font-size": "13.5px",
             "font-weight": "600",
-            "color": "#475569",
+            "color": "#94A3B8",
             "text-align": "center",
             "border-radius": "10px",
             "padding": "9px 10px",
-            "--hover-color": "#F1F5F9",
+            "--hover-color": "#1E293B",
         },
         "nav-link-selected": {
-            "background-color": "#0073E6",
+            "background-color": "#2563EB",
             "color": "#FFFFFF",
         },
     },
@@ -672,7 +671,7 @@ if df_clean is not None:
 
 
 # ==============================================================================
-# TAB 1: TỔNG QUAN (HERO BANNER CÓ ĐỒ HỌA + KPI VECTOR + BIỂU ĐỒ SÁNG)
+# TAB 1: TỔNG QUAN (HERO BANNER CÓ ĐỒ HỌA + KPI VECTOR + BIỂU ĐỒ TỐI)
 # ==============================================================================
 if selected_page == "Tổng quan":
     st.markdown(
@@ -693,10 +692,10 @@ if selected_page == "Tổng quan":
     )
 
     c1, c2, c3, c4 = st.columns(4)
-    c1.markdown(misa_kpi_html("Dòng dữ liệu sạch", f"{len(df_clean):,}", f"Giữ lại <b>{len(df_clean)/raw_rows*100:.1f}%</b> từ {raw_rows:,} gốc", "data", "#0073E6", "#DBEAFE"), unsafe_allow_html=True)
-    c2.markdown(misa_kpi_html("Khách hàng định danh", f"{df_clean['CustomerID'].nunique():,}", f"Trên <b>{df_clean['InvoiceNo'].nunique():,}</b> hóa đơn sạch", "users", "#0284C7", "#E0F2FE"), unsafe_allow_html=True)
-    c3.markdown(misa_kpi_html("Tổng doanh thu sạch", f"£{df_clean['TotalPrice'].sum()/1e6:,.2f}M", f"Trung bình <b>£{df_clean.groupby('InvoiceNo')['TotalPrice'].sum().mean():,.0f}</b> / đơn", "revenue", "#059669", "#D1FAE5"), unsafe_allow_html=True)
-    c4.markdown(misa_kpi_html("Phạm vi thị trường", f"{df_clean['Country'].nunique()} quốc gia", "Giai đoạn <b>12/2009 – 12/2011</b>", "globe", "#D97706", "#FEF3C7"), unsafe_allow_html=True)
+    c1.markdown(misa_kpi_html("Dòng dữ liệu sạch", f"{len(df_clean):,}", f"Giữ lại <b>{len(df_clean)/raw_rows*100:.1f}%</b> từ {raw_rows:,} gốc", "data", "#60A5FA", "rgba(59,130,246,0.18)"), unsafe_allow_html=True)
+    c2.markdown(misa_kpi_html("Khách hàng định danh", f"{df_clean['CustomerID'].nunique():,}", f"Trên <b>{df_clean['InvoiceNo'].nunique():,}</b> hóa đơn sạch", "users", "#38BDF8", "rgba(56,189,248,0.18)"), unsafe_allow_html=True)
+    c3.markdown(misa_kpi_html("Tổng doanh thu sạch", f"£{df_clean['TotalPrice'].sum()/1e6:,.2f}M", f"Trung bình <b>£{df_clean.groupby('InvoiceNo')['TotalPrice'].sum().mean():,.0f}</b> / đơn", "revenue", "#34D399", "rgba(16,185,129,0.18)"), unsafe_allow_html=True)
+    c4.markdown(misa_kpi_html("Phạm vi thị trường", f"{df_clean['Country'].nunique()} quốc gia", "Giai đoạn <b>12/2009 – 12/2011</b>", "globe", "#FBBF24", "rgba(245,158,11,0.18)"), unsafe_allow_html=True)
 
     st.write("")
     left, right = st.columns([1.4, 1])
@@ -710,11 +709,11 @@ if selected_page == "Tổng quan":
                     textposition="inside",
                     textinfo="value+percent initial",
                     textfont=dict(color="#FFFFFF", size=12),
-                    marker=dict(color=["#0F2958", "#1D4ED8", "#0073E6", "#0284C7", "#0EA5E9", "#14B8A6", "#10B981"][:len(log_df)]),
+                    marker=dict(color=["#1E40AF", "#2563EB", "#3B82F6", "#0284C7", "#0EA5E9", "#14B8A6", "#10B981"][:len(log_df)]),
                     hovertemplate="<b>%{y}</b><br>Còn lại: %{x:,.0f} dòng<extra></extra>",
                 )
             )
-            st.plotly_chart(style_light_chart(fig_funnel, height=345, show_ygrid=False), use_container_width=True)
+            st.plotly_chart(style_dark_chart(fig_funnel, height=345, show_ygrid=False), use_container_width=True)
 
     with right:
         with st.container(border=True):
@@ -732,9 +731,9 @@ if selected_page == "Tổng quan":
             fig_donut.update_layout(
                 showlegend=True,
                 legend=dict(orientation="h", y=-0.16, x=0.5, xanchor="center", font=dict(size=10.5)),
-                annotations=[dict(text=f"<b>{rfm_5_cnt['Số KH'].sum():,}</b><br><span style='font-size:11px;color:#64748B'>khách hàng</span>", x=0.5, y=0.5, font_size=16, showarrow=False, font_color="#0F2958")],
+                annotations=[dict(text=f"<b>{rfm_5_cnt['Số KH'].sum():,}</b><br><span style='font-size:11px;color:#94A3B8'>khách hàng</span>", x=0.5, y=0.5, font_size=16, showarrow=False, font_color="#F8FAFC")],
             )
-            st.plotly_chart(style_light_chart(fig_donut, height=345, show_ygrid=False), use_container_width=True)
+            st.plotly_chart(style_dark_chart(fig_donut, height=345, show_ygrid=False), use_container_width=True)
 
     st.write("")
     with st.container(border=True):
@@ -742,12 +741,12 @@ if selected_page == "Tổng quan":
         monthly = df_clean.assign(Thang=df_clean["InvoiceDate"].dt.to_period("M").astype(str)).groupby("Thang", as_index=False)["TotalPrice"].sum()
         fig_rev_m = px.area(monthly, x="Thang", y="TotalPrice")
         fig_rev_m.update_traces(
-            line=dict(color="#0073E6", width=2.4),
-            fillcolor="rgba(0, 115, 230, 0.12)",
+            line=dict(color="#3B82F6", width=2.4),
+            fillcolor="rgba(59, 130, 246, 0.18)",
             hovertemplate="<b>Tháng %{x}</b><br>Doanh thu: £%{y:,.0f}<extra></extra>",
         )
         fig_rev_m.update_layout(xaxis_title="", yaxis_title="")
-        st.plotly_chart(style_light_chart(fig_rev_m, height=265), use_container_width=True)
+        st.plotly_chart(style_dark_chart(fig_rev_m, height=265), use_container_width=True)
 
 
 # ==============================================================================
@@ -772,12 +771,12 @@ elif selected_page == "Phân khúc RFM":
             heat = rfm_df.pivot_table(index="R_Score", columns="F_Score", values="CustomerID", aggfunc="count", fill_value=0).sort_index(ascending=False)
             fig_heat = px.imshow(
                 heat, text_auto=True,
-                color_continuous_scale=["#EFF6FF", "#93C5FD", "#2563EB", "#0F2958"],
+                color_continuous_scale=["#0F172A", "#1E3A8A", "#2563EB", "#38BDF8"],
                 labels=dict(x="Điểm Frequency (F)", y="Điểm Recency (R)", color="Số KH"),
             )
             fig_heat.update_traces(hovertemplate="R=%{y} · F=%{x}<br>Số lượng: <b>%{z:,} KH</b><extra></extra>")
             fig_heat.update_layout(coloraxis_showscale=False)
-            st.plotly_chart(style_light_chart(fig_heat, height=345, show_ygrid=False), use_container_width=True)
+            st.plotly_chart(style_dark_chart(fig_heat, height=345, show_ygrid=False), use_container_width=True)
 
     with b_right:
         with st.container(border=True):
@@ -801,7 +800,7 @@ elif selected_page == "Phân khúc RFM":
                 hovertemplate=f"<b>%{{x}}</b><br>{hov_fmt}<extra></extra>",
             )
             fig_bar.update_layout(showlegend=False, xaxis_title="", yaxis_title="")
-            st.plotly_chart(style_light_chart(fig_bar, height=300), use_container_width=True)
+            st.plotly_chart(style_dark_chart(fig_bar, height=300), use_container_width=True)
 
     st.write("")
     with st.container(border=True):
@@ -874,7 +873,7 @@ elif selected_page == "Kiểm chứng & Chiến lược":
                 hovertemplate="<b>%{y}</b><br>Tỷ lệ mua lại: %{x:.1f}%<extra></extra>",
             )
             fig_ret.update_layout(showlegend=False, xaxis_title="", yaxis_title="", xaxis_range=[0, 112])
-            st.plotly_chart(style_light_chart(fig_ret, height=310, show_ygrid=False), use_container_width=True)
+            st.plotly_chart(style_dark_chart(fig_ret, height=310, show_ygrid=False), use_container_width=True)
 
     with c2:
         with st.container(border=True):
@@ -888,7 +887,7 @@ elif selected_page == "Kiểm chứng & Chiến lược":
                 hovertemplate="<b>%{x}</b><br>Đóng góp DT Năm 2: %{y:.1f}%<extra></extra>",
             )
             fig_rev.update_layout(showlegend=False, xaxis_title="", yaxis_title="", yaxis_range=[0, 88])
-            st.plotly_chart(style_light_chart(fig_rev, height=310), use_container_width=True)
+            st.plotly_chart(style_dark_chart(fig_rev, height=310), use_container_width=True)
 
     st.write("")
     s_left, s_right = st.columns([1.08, 1])
@@ -927,8 +926,8 @@ elif selected_page == "Kiểm chứng & Chiến lược":
         with st.container(border=True):
             card_header("Chiến lược Marketing đề xuất", "Hành động khuyến nghị tương ứng với kết quả kiểm chứng Năm 2")
             for row in val_sum.itertuples():
-                fg = SEG_COLORS.get(row.Segment, "#0073E6")
-                bg = SEG_BG.get(row.Segment, "#DBEAFE")
+                fg = SEG_COLORS.get(row.Segment, "#3B82F6")
+                bg = SEG_BG.get(row.Segment, "rgba(59,130,246,0.18)")
                 ico = SEG_ICONS.get(row.Segment, "")
                 st.markdown(
                     f'<div class="strat-card">'
@@ -958,7 +957,7 @@ elif selected_page == "Tra cứu khách hàng":
 
     crow = rfm_df[rfm_df["CustomerID"] == selected_cid].iloc[0]
     y2_row = val_df[val_df["CustomerID"] == selected_cid].iloc[0]
-    scolor = SEG_COLORS.get(crow["Segment"], "#0073E6")
+    scolor = SEG_COLORS.get(crow["Segment"], "#3B82F6")
 
     st.write("")
     st.markdown(
@@ -967,18 +966,18 @@ elif selected_page == "Tra cứu khách hàng":
         f'<span class="profile-id">Khách hàng #{selected_cid}</span>'
         f'<span class="seg-badge" style="background:{scolor};">{crow["Segment"]} · RFM {crow["RFM_Score"]}</span>'
         f'</div>'
-        f'<div class="strat-desc">Chiến lược chăm sóc: <b style="color:#0F2958;">{STRATEGIES.get(crow["Segment"], "Theo dõi thêm chu kỳ mua hàng.")}</b></div>'
+        f'<div class="strat-desc">Chiến lược chăm sóc: <b style="color:#F8FAFC;">{STRATEGIES.get(crow["Segment"], "Theo dõi thêm chu kỳ mua hàng.")}</b></div>'
         f'</div>',
         unsafe_allow_html=True,
     )
 
     k1, k2, k3, k4 = st.columns(4)
-    k1.markdown(misa_kpi_html("Recency (Gần nhất)", f"{int(crow['Recency'])} ngày", f"Điểm thành phần: <b>R = {int(crow['R_Score'])}/5</b>", "clock", "#0073E6", "#DBEAFE"), unsafe_allow_html=True)
-    k2.markdown(misa_kpi_html("Frequency (Tần suất)", f"{int(crow['Frequency'])} đơn", f"Điểm thành phần: <b>F = {int(crow['F_Score'])}/5</b>", "bag", "#0284C7", "#E0F2FE"), unsafe_allow_html=True)
-    k3.markdown(misa_kpi_html("Monetary (Chi tiêu)", f"£{crow['Monetary']:,.0f}", f"Điểm thành phần: <b>M = {int(crow['M_Score'])}/5</b>", "revenue", "#059669", "#D1FAE5"), unsafe_allow_html=True)
+    k1.markdown(misa_kpi_html("Recency (Gần nhất)", f"{int(crow['Recency'])} ngày", f"Điểm thành phần: <b>R = {int(crow['R_Score'])}/5</b>", "clock", "#60A5FA", "rgba(59,130,246,0.18)"), unsafe_allow_html=True)
+    k2.markdown(misa_kpi_html("Frequency (Tần suất)", f"{int(crow['Frequency'])} đơn", f"Điểm thành phần: <b>F = {int(crow['F_Score'])}/5</b>", "bag", "#38BDF8", "rgba(56,189,248,0.18)"), unsafe_allow_html=True)
+    k3.markdown(misa_kpi_html("Monetary (Chi tiêu)", f"£{crow['Monetary']:,.0f}", f"Điểm thành phần: <b>M = {int(crow['M_Score'])}/5</b>", "revenue", "#34D399", "rgba(16,185,129,0.18)"), unsafe_allow_html=True)
     ret_lbl = "Đã quay lại" if y2_row["Returned_Y2"] == 1 else "Chưa quay lại"
-    ret_fg = "#059669" if y2_row["Returned_Y2"] == 1 else "#DC2626"
-    ret_bg = "#D1FAE5" if y2_row["Returned_Y2"] == 1 else "#FEE2E2"
+    ret_fg = "#34D399" if y2_row["Returned_Y2"] == 1 else "#FB7185"
+    ret_bg = "rgba(16,185,129,0.18)" if y2_row["Returned_Y2"] == 1 else "rgba(244,63,94,0.18)"
     k4.markdown(misa_kpi_html("Trạng thái Năm 2", ret_lbl, f"Doanh thu Năm 2: <b>£{y2_row['Y2_Monetary']:,.0f}</b>", "check", ret_fg, ret_bg), unsafe_allow_html=True)
 
     st.write("")
