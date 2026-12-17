@@ -446,7 +446,6 @@ elif selected_page == "Phân khúc RFM":
 
     b_left, b_right = st.columns([1.25, 1])
     with b_left:
-        # Heatmap ma trận điểm R x F
         heat = rfm_df.pivot_table(index="R_Score", columns="F_Score", values="CustomerID", aggfunc="count", fill_value=0)
         heat = heat.sort_index(ascending=False)
         fig_heat = px.imshow(
@@ -536,7 +535,6 @@ else:
             unsafe_allow_html=True,
         )
 
-# Footer tối giản
 st.markdown(
     """
     <div class="app-footer">
