@@ -548,6 +548,79 @@ def compute_rfm_and_validation(df_clean: pd.DataFrame):
     return rfm, val
 
 
+
+@st.cache_data(show_spinner=False)
+def build_excel_report(raw_rows: int, df_clean: pd.DataFrame, log_df: pd.DataFrame, rfm_df: pd.DataFrame, val_df: pd.DataFrame) -> bytes:
+    output = io.BytesIO()
+
+    # 1. Tổng quan KPI
+    kpi_df = pd.DataFrame([
+        {"Chỉ số": "Tổng dòng dữ liệu gốc", "Giá trị": f"{raw_rows:,}"},
+        {"Chỉ số": "Dòng dữ liệu sạch sau 6 bước", "Giá trị": f"{len(df_clean):,} ({len(df_clean)/raw_rows*100:.1f}%)"},
+        {"Chỉ số": "Số khách hàng định danh", "Giá trị": f"{df_clean['CustomerID'].nunique():,}"},
+        {"Chỉ số": "Số hóa đơn hợp lệ", "Giá trị": f"{df_clean['InvoiceNo'].nunique():,}"},
+        {"Chỉ số": "Tổng doanh thu sạch (£)", "Giá trị": f"£{df_clean['TotalPrice'].sum():,.2f}"},
+        {"Chỉ số": "Số quốc gia", "Giá trị": f"{df_clean['Country'].nunique()}"},
+    ])
+
+    # 2. Thống kê 5 phân khúc RFM (Năm 1)
+    rfm_5 = rfm_df[rfm_df["Segment"].isin(SEG_ORDER)]
+    seg_df = rfm_5.groupby("Segment").agg(
+        So_KH=("CustomerID", "count"),
+        Recency_TB=("Recency", "mean"),
+        Frequency_TB=("Frequency", "mean"),
+        Monetary_TB=("Monetary", "mean"),
+        Tong_Doanh_Thu=("Monetary", "sum"),
+    ).reindex(SEG_ORDER).reset_index()
+    seg_df["% Khách hàng"] = (seg_df["So_KH"] / len(rfm_df) * 100).round(1)
+    seg_df["% Doanh thu"] = (seg_df["Tong_Doanh_Thu"] / rfm_df["Monetary"].sum() * 100).round(1)
+    seg_df = seg_df.rename(columns={
+        "Segment": "Phân khúc",
+        "So_KH": "Số KH",
+        "Recency_TB": "Recency TB (ngày)",
+        "Frequency_TB": "Frequency TB (đơn)",
+        "Monetary_TB": "Monetary TB (£)",
+        "Tong_Doanh_Thu": "Tổng doanh thu (£)",
+    })[["Phân khúc", "Số KH", "% Khách hàng", "Recency TB (ngày)", "Frequency TB (đơn)", "Monetary TB (£)", "Tổng doanh thu (£)", "% Doanh thu"]]
+
+    # 3. Kiểm chứng Năm 2 & Chiến lược Marketing
+    val_5 = val_df[val_df["Segment"].isin(SEG_ORDER)]
+    total_y2 = val_df["Y2_Monetary"].sum()
+    val_out = val_5.groupby("Segment").agg(
+        So_KH_Y1=("CustomerID", "count"),
+        Ty_Le_Mua_Lai=("Returned_Y2", lambda x: round(x.mean() * 100, 1)),
+        Doanh_Thu_Y2=("Y2_Monetary", "sum"),
+    ).reindex(SEG_ORDER).reset_index()
+    val_out["% Doanh thu Năm 2"] = (val_out["Doanh_Thu_Y2"] / total_y2 * 100).round(1)
+    val_out["Chiến lược Marketing đề xuất"] = val_out["Segment"].map(STRATEGIES)
+    val_out = val_out.rename(columns={
+        "Segment": "Phân khúc",
+        "So_KH_Y1": "Số KH Năm 1",
+        "Ty_Le_Mua_Lai": "Tỷ lệ mua lại Năm 2 (%)",
+        "Doanh_Thu_Y2": "Doanh thu Năm 2 (£)",
+    })
+
+    # 4. Danh sách chi tiết khách hàng RFM
+    cust_out = val_df.sort_values("Monetary", ascending=False).rename(columns={
+        "CustomerID": "Mã KH",
+        "Recency": "Recency (ngày)",
+        "Frequency": "Frequency (đơn)",
+        "Monetary": "Monetary Năm 1 (£)",
+        "Segment": "Phân khúc",
+        "Returned_Y2": "Quay lại Năm 2 (1=Có)",
+        "Y2_Monetary": "Doanh thu Năm 2 (£)",
+    })
+
+    with pd.ExcelWriter(output, engine="openpyxl") as writer:
+        kpi_df.to_excel(writer, sheet_name="1_Tong_Quan", index=False, startrow=0)
+        log_df.to_excel(writer, sheet_name="1_Tong_Quan", index=False, startrow=len(kpi_df) + 3)
+        seg_df.to_excel(writer, sheet_name="2_Phan_Khuc_RFM", index=False)
+        val_out.to_excel(writer, sheet_name="3_Kiem_Chung_Chien_Luoc", index=False)
+        cust_out.to_excel(writer, sheet_name="4_Danh_Sach_KH_RFM", index=False)
+
+    return output.getvalue()
+
+
 def style_dark_chart(fig, height=320, show_ygrid=True):
     fig.update_layout(
         template="plotly_dark",
@@ -749,6 +822,25 @@ if selected_page == "Tổng quan":
         st.plotly_chart(style_dark_chart(fig_rev_m, height=265), use_container_width=True)
 
 
+
+    st.write("")
+    with st.container(border=True):
+        ex_l, ex_r = st.columns([2.2, 1])
+        with ex_l:
+            card_header("Xuất báo cáo tổng hợp (Excel)", "Tải trọn bộ 4 sheet: Tổng quan & Làm sạch, Thống kê 5 phân khúc RFM, Kiểm chứng Năm 2 & Chiến lược, và Danh sách khách hàng")
+        with ex_r:
+            st.write("")
+            excel_bytes = build_excel_report(raw_rows, df_clean, log_df, rfm_df, val_df)
+            st.download_button(
+                "Tải Báo cáo Tổng hợp (.xlsx)",
+                data=excel_bytes,
+                file_name="Bao_Cao_Tong_Hop_RFM_Nhom07.xlsx",
+                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                use_container_width=True,
+                key="dl_report_tab1",
+            )
+
+
 # ==============================================================================
 # TAB 2: PHÂN KHÚC RFM (HEATMAP + SO SÁNH R/F/M + BẢNG PROGRESS BAR + CSV)
 # ==============================================================================
@@ -939,6 +1031,25 @@ elif selected_page == "Kiểm chứng & Chiến lược":
                     f'</div></div>',
                     unsafe_allow_html=True,
                 )
+
+
+
+    st.write("")
+    with st.container(border=True):
+        ex3_l, ex3_r = st.columns([2.2, 1])
+        with ex3_l:
+            card_header("Xuất báo cáo tổng hợp cho buổi thuyết trình", "Bao gồm toàn bộ số liệu kiểm chứng Năm 2, đề xuất chiến lược Marketing và danh sách khách hàng RFM")
+        with ex3_r:
+            st.write("")
+            excel_bytes_3 = build_excel_report(raw_rows, df_clean, log_df, rfm_df, val_df)
+            st.download_button(
+                "Tải Báo cáo Tổng hợp (.xlsx)",
+                data=excel_bytes_3,
+                file_name="Bao_Cao_Tong_Hop_RFM_Nhom07.xlsx",
+                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                use_container_width=True,
+                key="dl_report_tab3",
+            )
 
 
 # ==============================================================================
