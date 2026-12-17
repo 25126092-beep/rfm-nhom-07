@@ -1,13 +1,12 @@
+import io
 import os
+import zipfile
 import streamlit as st
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
-from data_cleaning import load_raw, clean
+from data_cleaning import clean
 
-# ==============================================================================
-# CẤU HÌNH TRANG WEB STREAMLIT (NHÓM 07 - PYTHON & RFM)
-# ==============================================================================
 st.set_page_config(
     page_title="Dashboard RFM - Nhóm 07",
     page_icon="📊",
@@ -15,20 +14,48 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# ==============================================================================
-# HÀM XỬ LÝ & LƯU BỘ NHỚ ĐỆM (CACHE) ĐỂ WEB CHẠY MƯỢT
-# ==============================================================================
+
+def _read_table_from_bytes(file_bytes: bytes, filename: str) -> pd.DataFrame:
+    name = filename.lower()
+    if name.endswith(".zip"):
+        with zipfile.ZipFile(io.BytesIO(file_bytes)) as zf:
+            valid_files = [
+                f for f in zf.namelist()
+                if not f.startswith("__MACOSX") and f.lower().endswith((".csv", ".xlsx", ".xls"))
+            ]
+            if not valid_files:
+                raise ValueError("File ZIP không chứa file .csv hoặc .xlsx nào bên trong.")
+            inner_name = valid_files[0]
+            with zf.open(inner_name) as inner_f:
+                inner_bytes = inner_f.read()
+                if inner_name.lower().endswith((".xlsx", ".xls")):
+                    return pd.concat(pd.read_excel(io.BytesIO(inner_bytes), sheet_name=None).values(), ignore_index=True)
+                return pd.read_csv(io.BytesIO(inner_bytes))
+    elif name.endswith((".xlsx", ".xls")):
+        return pd.concat(pd.read_excel(io.BytesIO(file_bytes), sheet_name=None).values(), ignore_index=True)
+    else:
+        return pd.read_csv(io.BytesIO(file_bytes))
+
+
 @st.cache_data(show_spinner="Đang đọc và làm sạch dữ liệu Online Retail II (6 bước)...")
-def load_and_clean_data(filepath):
-    raw = load_raw(filepath)
-    df_clean, log_df = clean(raw)
-    log_df["% so với gốc"] = (log_df["Số dòng còn lại"] / len(raw) * 100).round(2)
-    return len(raw), df_clean, log_df
+def load_and_clean_from_bytes(file_bytes: bytes, filename: str):
+    df = _read_table_from_bytes(file_bytes, filename)
+    df = df.rename(columns={
+        "Invoice": "InvoiceNo",
+        "Price": "UnitPrice",
+        "Customer ID": "CustomerID",
+    })
+    df["InvoiceDate"] = pd.to_datetime(df["InvoiceDate"])
+    df["InvoiceNo"] = df["InvoiceNo"].astype(str)
+    df["StockCode"] = df["StockCode"].astype(str)
+
+    df_clean, log_df = clean(df)
+    log_df["% so với gốc"] = (log_df["Số dòng còn lại"] / len(df) * 100).round(2)
+    return len(df), df_clean, log_df
 
 
 @st.cache_data(show_spinner="Đang tính toán chỉ số RFM và kiểm chứng Năm 1 -> Năm 2...")
-def compute_rfm_and_validation(df_clean):
-    # Tách Năm 1 (12/2009 - 11/2010) và Năm 2 (12/2010 - 11/2011)
+def compute_rfm_and_validation(df_clean: pd.DataFrame):
     y1 = df_clean[(df_clean["InvoiceDate"] >= "2009-12-01") & (df_clean["InvoiceDate"] <= "2010-11-30")]
     y2 = df_clean[(df_clean["InvoiceDate"] >= "2010-12-01") & (df_clean["InvoiceDate"] <= "2011-11-30")]
 
@@ -40,12 +67,10 @@ def compute_rfm_and_validation(df_clean):
         Monetary=("TotalPrice", "sum"),
     ).reset_index()
 
-    # Chấm điểm phân vị 1-5
     rfm["R_Score"] = pd.qcut(rfm["Recency"], 5, labels=[5, 4, 3, 2, 1]).astype(int)
     rfm["F_Score"] = pd.qcut(rfm["Frequency"].rank(method="first"), 5, labels=[1, 2, 3, 4, 5]).astype(int)
     rfm["M_Score"] = pd.qcut(rfm["Monetary"].rank(method="first"), 5, labels=[1, 2, 3, 4, 5]).astype(int)
 
-    # Gán nhãn 5 phân khúc trọng tâm
     def assign_segment(row):
         r, f = row["R_Score"], row["F_Score"]
         if r >= 4 and f >= 4:
@@ -63,14 +88,12 @@ def compute_rfm_and_validation(df_clean):
 
     rfm["Segment"] = rfm.apply(assign_segment, axis=1)
 
-    # Kiểm chứng Năm 2
     y2_cust = y2.groupby("CustomerID").agg(Y2_Monetary=("TotalPrice", "sum")).reset_index()
     y2_cust["Returned_Y2"] = 1
 
     val = rfm.merge(y2_cust, on="CustomerID", how="left")
     val["Y2_Monetary"] = val["Y2_Monetary"].fillna(0.0)
     val["Returned_Y2"] = val["Returned_Y2"].fillna(0).astype(int)
-
     return rfm, val
 
 
@@ -90,21 +113,38 @@ page = st.sidebar.radio(
 )
 
 st.sidebar.divider()
-st.sidebar.subheader("Nguồn dữ liệu")
-default_file = "online_retail_II.csv"
-if not os.path.exists(default_file) and os.path.exists("online_retail_II.xlsx"):
-    default_file = "online_retail_II.xlsx"
+st.sidebar.subheader("📂 Nguồn dữ liệu")
 
-data_path = st.sidebar.text_input("Tên file dữ liệu (cùng thư mục):", value=default_file)
+uploaded_file = st.sidebar.file_uploader(
+    "Tải lên file khác (nếu muốn đổi):",
+    type=["csv", "xlsx", "xls", "zip"],
+)
 
-if not os.path.exists(data_path):
-    st.error(
-        f"Không tìm thấy file `{data_path}` trong thư mục hiện tại (`{os.getcwd()}`). "
-        "Hãy đặt file `online_retail_II.csv` (hoặc `.xlsx`) chung thư mục với `app.py` và `data_cleaning.py`."
+raw_rows = df_clean = log_df = None
+if uploaded_file is not None:
+    raw_rows, df_clean, log_df = load_and_clean_from_bytes(uploaded_file.getvalue(), uploaded_file.name)
+    st.sidebar.caption(f"Đang dùng file tải lên: `{uploaded_file.name}`")
+else:
+    local_candidates = [
+        "online_retail_II.csv.zip",
+        "online_retail_II.zip",
+        "online_retail_II.csv",
+        "online_retail_II.xlsx",
+    ]
+    found_local = next((f for f in local_candidates if os.path.exists(f)), None)
+    if found_local:
+        with open(found_local, "rb") as fp:
+            raw_rows, df_clean, log_df = load_and_clean_from_bytes(fp.read(), found_local)
+        st.sidebar.caption(f"Đang dùng file có sẵn: `{found_local}`")
+
+if df_clean is None:
+    st.title("📊 Dashboard Phân khúc Khách hàng RFM — Nhóm 07")
+    st.info(
+        "Chưa tìm thấy file dữ liệu tự động trên server. "
+        "Hãy kéo thả file `online_retail_II.csv.zip` (hoặc `.csv` / `.xlsx`) vào ô bên trái để chạy."
     )
     st.stop()
 
-raw_rows, df_clean, log_df = load_and_clean_data(data_path)
 rfm_df, val_df = compute_rfm_and_validation(df_clean)
 
 st.sidebar.success(
@@ -120,7 +160,6 @@ if page == "1. Tổng quan & Làm sạch dữ liệu":
     st.title("Tổng quan Hệ thống & Tiền xử lý Dữ liệu")
     st.caption("Bộ dữ liệu Online Retail II (UCI) — Quy trình lọc sạch 6 bước bằng Pandas (data_cleaning.py)")
 
-    # 4 thẻ KPI
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Dòng dữ liệu sạch", f"{len(df_clean):,}", f"{len(df_clean)/raw_rows*100:.1f}% từ {raw_rows:,} gốc")
     c2.metric("Khách hàng định danh", f"{df_clean['CustomerID'].nunique():,}", f"{df_clean['InvoiceNo'].nunique():,} hóa đơn sạch")
