@@ -4,9 +4,13 @@ import zipfile
 import streamlit as st
 import pandas as pd
 import numpy as np
-import matplotlib.pyplot as plt
+import plotly.express as px
+import plotly.graph_objects as go
 from data_cleaning import clean
 
+# ==============================================================================
+# CẤU HÌNH TRANG WEB STREAMLIT (NHÓM 07 - DARK-PURPLE PRO EDITION)
+# ==============================================================================
 st.set_page_config(
     page_title="Dashboard RFM - Nhóm 07",
     page_icon="📊",
@@ -14,7 +18,123 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
+# ==============================================================================
+# CSS TÙY CHỈNH: ĐỒNG BỘ TÔNG ĐEN – TÍM & THẺ KPI HIỆN ĐẠI
+# ==============================================================================
+st.markdown(
+    """
+    <style>
+    .stApp {
+        background: linear-gradient(135deg, #0D0B1E 0%, #161233 55%, #1E1740 100%);
+        color: #F1F5F9;
+    }
+    section[data-testid="stSidebar"] {
+        background-color: #0F0C24;
+        border-right: 1px solid rgba(168, 85, 247, 0.25);
+    }
 
+    /* Banner đầu trang */
+    .hero-banner {
+        background: linear-gradient(135deg, rgba(124, 58, 237, 0.22) 0%, rgba(56, 189, 248, 0.12) 100%);
+        border: 1px solid rgba(168, 85, 247, 0.35);
+        border-radius: 16px;
+        padding: 20px 26px;
+        margin-bottom: 18px;
+    }
+    .hero-tag {
+        color: #C084FC;
+        font-size: 0.82rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+    }
+    .hero-title {
+        background: linear-gradient(90deg, #E9D5FF, #38BDF8);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-size: 1.85rem;
+        font-weight: 800;
+        margin: 0;
+    }
+    .hero-sub {
+        color: #CBD5E1;
+        font-size: 0.92rem;
+        margin-top: 6px;
+        margin-bottom: 0;
+    }
+
+    /* 4 thẻ KPI dạng card */
+    div[data-testid="stMetric"] {
+        background: rgba(28, 23, 58, 0.78);
+        border: 1px solid rgba(168, 85, 247, 0.32);
+        border-top: 3px solid #A855F7;
+        border-radius: 14px;
+        padding: 15px 18px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+    div[data-testid="stMetricLabel"] {
+        color: #CBD5E1 !important;
+        font-size: 0.86rem !important;
+    }
+    div[data-testid="stMetricValue"] {
+        color: #FFFFFF !important;
+        font-weight: 800 !important;
+    }
+    div[data-testid="stMetricDelta"] {
+        font-size: 0.8rem !important;
+    }
+
+    /* Nút tải CSV */
+    .stDownloadButton > button {
+        background: linear-gradient(90deg, #7C3AED, #A855F7);
+        color: #FFFFFF;
+        border: none;
+        border-radius: 10px;
+        font-weight: 600;
+        padding: 0.55rem 1.25rem;
+        transition: all 0.2s ease;
+    }
+    .stDownloadButton > button:hover {
+        background: linear-gradient(90deg, #6D28D9, #9333EA);
+        transform: translateY(-1px);
+    }
+
+    /* Tab styling */
+    button[data-baseweb="tab"] {
+        color: #CBD5E1;
+        font-weight: 600;
+    }
+    button[data-baseweb="tab"][aria-selected="true"] {
+        color: #C084FC !important;
+    }
+
+    footer {visibility: hidden;}
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+# Bảng màu Dark-Purple thống nhất cho 5 phân khúc RFM
+SEG_ORDER = [
+    "Champions",
+    "Loyal Customers",
+    "Potential Loyalists",
+    "At Risk",
+    "Lost Customers",
+]
+SEG_COLORS = {
+    "Champions": "#A855F7",            # Tím neon
+    "Loyal Customers": "#38BDF8",      # Xanh dương sáng
+    "Potential Loyalists": "#2DD4BF",  # Xanh ngọc
+    "At Risk": "#F59E0B",              # Vàng cam
+    "Lost Customers": "#F43F5E",       # Đỏ hồng
+}
+
+
+# ==============================================================================
+# HÀM ĐỌC FILE (CSV / XLSX / ZIP) & CHẠY LÀM SẠCH 6 BƯỚC
+# ==============================================================================
 def _read_table_from_bytes(file_bytes: bytes, filename: str) -> pd.DataFrame:
     name = filename.lower()
     if name.endswith(".zip"):
@@ -33,8 +153,7 @@ def _read_table_from_bytes(file_bytes: bytes, filename: str) -> pd.DataFrame:
                 return pd.read_csv(io.BytesIO(inner_bytes))
     elif name.endswith((".xlsx", ".xls")):
         return pd.concat(pd.read_excel(io.BytesIO(file_bytes), sheet_name=None).values(), ignore_index=True)
-    else:
-        return pd.read_csv(io.BytesIO(file_bytes))
+    return pd.read_csv(io.BytesIO(file_bytes))
 
 
 @st.cache_data(show_spinner="Đang đọc và làm sạch dữ liệu Online Retail II (6 bước)...")
@@ -54,7 +173,7 @@ def load_and_clean_from_bytes(file_bytes: bytes, filename: str):
     return len(df), df_clean, log_df
 
 
-@st.cache_data(show_spinner="Đang tính toán chỉ số RFM và kiểm chứng Năm 1 -> Năm 2...")
+@st.cache_data(show_spinner="Đang tính toán chỉ số RFM và kiểm chứng Năm 1 → Năm 2...")
 def compute_rfm_and_validation(df_clean: pd.DataFrame):
     y1 = df_clean[(df_clean["InvoiceDate"] >= "2009-12-01") & (df_clean["InvoiceDate"] <= "2010-11-30")]
     y2 = df_clean[(df_clean["InvoiceDate"] >= "2010-12-01") & (df_clean["InvoiceDate"] <= "2011-11-30")]
@@ -97,18 +216,32 @@ def compute_rfm_and_validation(df_clean: pd.DataFrame):
     return rfm, val
 
 
+def _plotly_dark_layout(fig, height=380):
+    fig.update_layout(
+        template="plotly_dark",
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(22, 18, 51, 0.45)",
+        font=dict(color="#E2E8F0", size=12),
+        height=height,
+        margin=dict(l=20, r=20, t=42, b=24),
+        hoverlabel=dict(bgcolor="#1E1B4B", font_size=12, font_color="#FFFFFF"),
+    )
+    return fig
+
+
 # ==============================================================================
 # THANH MENU BÊN TRÁI (SIDEBAR)
 # ==============================================================================
-st.sidebar.title("📊 RFM Analytics - Nhóm 07")
-st.sidebar.caption("Đồ án Lập trình căn bản Python • HCM-UTE")
+st.sidebar.markdown("## 📊 RFM Analytics")
+st.sidebar.caption("Nhóm 07 • Lập trình căn bản Python • HCM-UTE")
+st.sidebar.divider()
 
 page = st.sidebar.radio(
-    "Chọn trang hiển thị:",
+    "Điều hướng Dashboard:",
     [
-        "1. Tổng quan & Làm sạch dữ liệu",
-        "2. Phân khúc RFM (Năm 1)",
-        "3. Kiểm chứng Năm 2 & Chiến lược",
+        "🏠 1. Tổng quan & Làm sạch",
+        "🎯 2. Phân khúc RFM (Năm 1)",
+        "🚀 3. Kiểm chứng & Chiến lược",
     ],
 )
 
@@ -116,7 +249,7 @@ st.sidebar.divider()
 st.sidebar.subheader("📂 Nguồn dữ liệu")
 
 uploaded_file = st.sidebar.file_uploader(
-    "Tải lên file khác (nếu muốn đổi):",
+    "Tải lên file dữ liệu (nếu muốn đổi):",
     type=["csv", "xlsx", "xls", "zip"],
 )
 
@@ -138,27 +271,45 @@ else:
         st.sidebar.caption(f"Đang dùng file có sẵn: `{found_local}`")
 
 if df_clean is None:
-    st.title("📊 Dashboard Phân khúc Khách hàng RFM — Nhóm 07")
+    st.markdown(
+        """
+        <div class="hero-banner">
+            <div class="hero-tag">Đồ án Level 3 • Customer Segmentation • Nhóm 07</div>
+            <p class="hero-title">Dashboard Phân khúc Khách hàng RFM</p>
+            <p class="hero-sub">GVHD: TS. Trần Vũ Hoàng • Ứng dụng Python &amp; Mô hình RFM trên bộ dữ liệu Online Retail II</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
     st.info(
         "Chưa tìm thấy file dữ liệu tự động trên server. "
-        "Hãy kéo thả file `online_retail_II.csv.zip` (hoặc `.csv` / `.xlsx`) vào ô bên trái để chạy."
+        "Hãy kéo thả file **`online_retail_II.csv.zip`** (hoặc `.csv` / `.xlsx`) vào ô bên trái để bắt đầu."
     )
     st.stop()
 
 rfm_df, val_df = compute_rfm_and_validation(df_clean)
 
 st.sidebar.success(
-    f"Đã tải xong dữ liệu sạch:\n"
+    f"Dữ liệu sạch đã sẵn sàng:\n"
     f"• {len(df_clean):,} dòng ({len(df_clean)/raw_rows*100:.1f}%)\n"
     f"• {df_clean['CustomerID'].nunique():,} khách hàng"
 )
 
+
 # ==============================================================================
 # TRANG 1: TỔNG QUAN & LÀM SẠCH DỮ LIỆU
 # ==============================================================================
-if page == "1. Tổng quan & Làm sạch dữ liệu":
-    st.title("Tổng quan Hệ thống & Tiền xử lý Dữ liệu")
-    st.caption("Bộ dữ liệu Online Retail II (UCI) — Quy trình lọc sạch 6 bước bằng Pandas (data_cleaning.py)")
+if page.startswith("🏠"):
+    st.markdown(
+        """
+        <div class="hero-banner">
+            <div class="hero-tag">Phần 1 • Online Retail II (UCI) • data_cleaning.py</div>
+            <p class="hero-title">Tổng quan Hệ thống &amp; Tiền xử lý Dữ liệu</p>
+            <p class="hero-sub">Quy trình lọc sạch tự động 6 bước bằng Pandas • GVHD: TS. Trần Vũ Hoàng • Nhóm 07</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Dòng dữ liệu sạch", f"{len(df_clean):,}", f"{len(df_clean)/raw_rows*100:.1f}% từ {raw_rows:,} gốc")
@@ -166,48 +317,56 @@ if page == "1. Tổng quan & Làm sạch dữ liệu":
     c3.metric("Tổng doanh thu", f"£{df_clean['TotalPrice'].sum()/1e6:,.2f}M", f"TB £{df_clean.groupby('InvoiceNo')['TotalPrice'].sum().mean():,.0f} / đơn")
     c4.metric("Phạm vi địa lý", f"{df_clean['Country'].nunique()} quốc gia", "12/2009 – 12/2011")
 
-    st.divider()
-    col_left, col_right = st.columns([1.2, 1])
+    st.write("")
+    tab1, tab2 = st.tabs(["📊 Phễu làm sạch 6 bước", "🗂️ Nhật ký & Dữ liệu mẫu"])
 
-    with col_left:
-        st.subheader("Phễu làm sạch dữ liệu 6 bước")
-        fig, ax = plt.subplots(figsize=(7.5, 4.0))
-        nhan = log_df["Bước"][::-1]
-        gia_tri = log_df["Số dòng còn lại"][::-1]
-        bars = ax.barh(nhan, gia_tri, color="#0F4C5C", height=0.6)
-        for bar, v in zip(bars, gia_tri):
-            ax.text(v + 12000, bar.get_y() + bar.get_height() / 2, f"{v:,.0f}", va="center", fontsize=8.5)
-        ax.set_xlim(0, gia_tri.max() * 1.18)
-        ax.spines["top"].set_visible(False)
-        ax.spines["right"].set_visible(False)
-        ax.set_xticks([])
-        plt.tight_layout()
-        st.pyplot(fig)
+    with tab1:
+        col_left, col_right = st.columns([1.25, 1])
+        with col_left:
+            fig_funnel = go.Figure(
+                go.Funnel(
+                    y=log_df["Bước"],
+                    x=log_df["Số dòng còn lại"],
+                    textposition="inside",
+                    textinfo="value+percent initial",
+                    marker=dict(color=["#7C3AED", "#8B5CF6", "#A855F7", "#6366F1", "#38BDF8", "#2DD4BF", "#10B981"][:len(log_df)]),
+                )
+            )
+            fig_funnel.update_layout(title="Biểu đồ phễu: Số dòng còn lại qua từng bước lọc")
+            st.plotly_chart(_plotly_dark_layout(fig_funnel, height=400), use_container_width=True)
 
-    with col_right:
-        st.subheader("Nhật ký kiểm toán từng bước")
-        st.dataframe(log_df, use_container_width=True, hide_index=True)
+        with col_right:
+            st.subheader("Bảng kiểm toán làm sạch")
+            st.dataframe(log_df, use_container_width=True, hide_index=True)
 
-    st.subheader("Xem trước dữ liệu sạch (10 dòng đầu)")
-    st.dataframe(df_clean.head(10), use_container_width=True, hide_index=True)
+    with tab2:
+        st.subheader("Xem trước dữ liệu sạch (15 dòng đầu)")
+        st.dataframe(df_clean.head(15), use_container_width=True, hide_index=True)
+
 
 # ==============================================================================
 # TRANG 2: PHÂN KHÚC RFM (NĂM 1)
 # ==============================================================================
-elif page == "2. Phân khúc RFM (Năm 1)":
-    st.title("Phân khúc Khách hàng theo Mô hình RFM (Năm 1)")
-    st.caption("Tập dữ liệu Năm 1 (12/2009 – 11/2010) — Chấm điểm phân vị 1–5 và chia tự động 5 nhóm mục tiêu")
+elif page.startswith("🎯"):
+    st.markdown(
+        """
+        <div class="hero-banner">
+            <div class="hero-tag">Phần 2 • Năm 1 (12/2009 – 11/2010) • rfm_segmentation.py</div>
+            <p class="hero-title">Phân khúc Khách hàng theo Mô hình RFM</p>
+            <p class="hero-sub">Chấm điểm phân vị 1–5 (R, F, M) và tự động phân loại vào 5 nhóm mục tiêu trọng tâm</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
-    seg_order = ["Champions", "Loyal Customers", "Potential Loyalists", "At Risk", "Lost Customers"]
-    rfm_5 = rfm_df[rfm_df["Segment"].isin(seg_order)]
-
+    rfm_5 = rfm_df[rfm_df["Segment"].isin(SEG_ORDER)]
     summary = rfm_5.groupby("Segment").agg(
         So_KH=("CustomerID", "count"),
         Recency_TB=("Recency", "mean"),
         Frequency_TB=("Frequency", "mean"),
         Monetary_TB=("Monetary", "mean"),
         Tong_Doanh_Thu=("Monetary", "sum"),
-    ).reindex(seg_order).reset_index()
+    ).reindex(SEG_ORDER).reset_index()
 
     summary["% KH"] = (summary["So_KH"] / len(rfm_df) * 100).round(1)
     summary["Recency_TB"] = summary["Recency_TB"].round(1)
@@ -215,81 +374,108 @@ elif page == "2. Phân khúc RFM (Năm 1)":
     summary["Monetary_TB"] = summary["Monetary_TB"].round(1)
     summary["Tong_Doanh_Thu"] = summary["Tong_Doanh_Thu"].round(1)
 
-    c1, c2 = st.columns(2)
-    with c1:
-        st.subheader("Phân bố số lượng khách hàng theo phân khúc")
-        fig1, ax1 = plt.subplots(figsize=(6.2, 3.8))
-        ax1.bar(summary["Segment"], summary["So_KH"], color=["#0F4C5C", "#1B7A8A", "#5FA8B5", "#E07A5F", "#C84B31"])
-        ax1.set_ylabel("Số khách hàng")
-        ax1.tick_params(axis="x", rotation=18, labelsize=8.5)
-        ax1.spines["top"].set_visible(False)
-        ax1.spines["right"].set_visible(False)
-        plt.tight_layout()
-        st.pyplot(fig1)
+    tab1, tab2, tab3 = st.tabs(["📈 Biểu đồ phân khúc", "📋 Bảng thống kê RFM", "⬇️ Xuất danh sách CSV"])
 
-    with c2:
-        st.subheader("Bảng thống kê 5 phân khúc RFM")
+    with tab1:
+        c1, c2 = st.columns(2)
+        with c1:
+            fig_cnt = px.bar(
+                summary,
+                x="Segment",
+                y="So_KH",
+                color="Segment",
+                color_discrete_map=SEG_COLORS,
+                text="So_KH",
+                title="Số lượng khách hàng theo 5 phân khúc",
+            )
+            fig_cnt.update_traces(texttemplate="%{text:,}", textposition="outside")
+            fig_cnt.update_layout(showlegend=False, xaxis_title="", yaxis_title="Số khách hàng")
+            st.plotly_chart(_plotly_dark_layout(fig_cnt, height=380), use_container_width=True)
+
+        with c2:
+            fig_pie = px.pie(
+                summary,
+                names="Segment",
+                values="Tong_Doanh_Thu",
+                color="Segment",
+                color_discrete_map=SEG_COLORS,
+                hole=0.48,
+                title="Tỷ trọng doanh thu đóng góp theo phân khúc",
+            )
+            fig_pie.update_traces(textposition="inside", textinfo="percent+label")
+            fig_pie.update_layout(showlegend=False)
+            st.plotly_chart(_plotly_dark_layout(fig_pie, height=380), use_container_width=True)
+
+    with tab2:
         st.dataframe(summary, use_container_width=True, hide_index=True)
 
-    st.divider()
-    st.subheader("Lọc & Tải danh sách khách hàng theo phân khúc (CSV)")
-    selected_seg = st.selectbox("Chọn phân khúc muốn xem & xuất file:", seg_order)
-    filtered = rfm_df[rfm_df["Segment"] == selected_seg].sort_values("Monetary", ascending=False)
-    st.dataframe(filtered.head(20), use_container_width=True, hide_index=True)
+    with tab3:
+        selected_seg = st.selectbox("Chọn phân khúc muốn xem & xuất file:", SEG_ORDER)
+        filtered = rfm_df[rfm_df["Segment"] == selected_seg].sort_values("Monetary", ascending=False)
+        st.dataframe(filtered.head(25), use_container_width=True, hide_index=True)
+        csv_bytes = filtered.to_csv(index=False, encoding="utf-8-sig").encode("utf-8-sig")
+        st.download_button(
+            label=f"⬇️ Tải danh sách {selected_seg} ({len(filtered):,} KH) dạng CSV",
+            data=csv_bytes,
+            file_name=f"rfm_{selected_seg.lower().replace(' ', '_')}.csv",
+            mime="text/csv",
+        )
 
-    csv_bytes = filtered.to_csv(index=False, encoding="utf-8-sig").encode("utf-8-sig")
-    st.download_button(
-        label=f"⬇️ Tải danh sách {selected_seg} ({len(filtered):,} KH) dạng CSV",
-        data=csv_bytes,
-        file_name=f"rfm_{selected_seg.lower().replace(' ', '_')}.csv",
-        mime="text/csv",
-    )
 
 # ==============================================================================
 # TRANG 3: KIỂM CHỨNG NĂM 2 & CHIẾN LƯỢC MARKETING
 # ==============================================================================
 else:
-    st.title("Kiểm chứng Thực nghiệm Năm 1 → Năm 2 & Chiến lược Marketing")
-    st.caption("Đối chiếu phân khúc Năm 1 với hành vi mua hàng thực tế ở Năm 2 (12/2010 – 11/2011)")
+    st.markdown(
+        """
+        <div class="hero-banner">
+            <div class="hero-tag">Phần 3 • Năm 2 (12/2010 – 11/2011) • validation_and_risk.py</div>
+            <p class="hero-title">Kiểm chứng Thực nghiệm &amp; Chiến lược Marketing</p>
+            <p class="hero-sub">Đối chiếu phân khúc Năm 1 với tỷ lệ mua lại và doanh thu thực tế ở Năm 2</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
-    seg_order = ["Champions", "Loyal Customers", "Potential Loyalists", "At Risk", "Lost Customers"]
-    val_5 = val_df[val_df["Segment"].isin(seg_order)]
+    val_5 = val_df[val_df["Segment"].isin(SEG_ORDER)]
     total_y2_rev = val_df["Y2_Monetary"].sum()
 
     val_sum = val_5.groupby("Segment").agg(
         So_KH_Y1=("CustomerID", "count"),
         Ty_Le_Mua_Lai=("Returned_Y2", lambda x: round(x.mean() * 100, 1)),
         Doanh_Thu_Y2=("Y2_Monetary", "sum"),
-    ).reindex(seg_order).reset_index()
+    ).reindex(SEG_ORDER).reset_index()
     val_sum["% Doanh thu Năm 2"] = (val_sum["Doanh_Thu_Y2"] / total_y2_rev * 100).round(1)
 
     c1, c2 = st.columns(2)
     with c1:
-        st.subheader("Tỷ lệ mua lại thực tế ở Năm 2 (%)")
-        fig2, ax2 = plt.subplots(figsize=(6.2, 3.8))
-        bars = ax2.barh(val_sum["Segment"][::-1], val_sum["Ty_Le_Mua_Lai"][::-1],
-                        color=["#C84B31", "#E07A5F", "#5FA8B5", "#1B7A8A", "#0F4C5C"])
-        for b, v in zip(bars, val_sum["Ty_Le_Mua_Lai"][::-1]):
-            ax2.text(v + 1.5, b.get_y() + b.get_height() / 2, f"{v:.1f}%", va="center", fontweight="bold", fontsize=9)
-        ax2.set_xlim(0, 108)
-        ax2.spines["top"].set_visible(False)
-        ax2.spines["right"].set_visible(False)
-        plt.tight_layout()
-        st.pyplot(fig2)
+        fig_ret = px.bar(
+            val_sum[::-1],
+            x="Ty_Le_Mua_Lai",
+            y="Segment",
+            orientation="h",
+            color="Segment",
+            color_discrete_map=SEG_COLORS,
+            text="Ty_Le_Mua_Lai",
+            title="Tỷ lệ mua lại thực tế ở Năm 2 (%)",
+        )
+        fig_ret.update_traces(texttemplate="%{text:.1f}%", textposition="outside")
+        fig_ret.update_layout(showlegend=False, xaxis_title="% Mua lại", yaxis_title="", xaxis_range=[0, 108])
+        st.plotly_chart(_plotly_dark_layout(fig_ret, height=380), use_container_width=True)
 
     with c2:
-        st.subheader("Đóng góp doanh thu Năm 2 (%)")
-        fig3, ax3 = plt.subplots(figsize=(6.2, 3.8))
-        colors = ["#D97706", "#0F4C5C", "#1B7A8A", "#5FA8B5", "#94A3B8"]
-        bars3 = ax3.bar(val_sum["Segment"], val_sum["% Doanh thu Năm 2"], color=colors)
-        for b, v in zip(bars3, val_sum["% Doanh thu Năm 2"]):
-            ax3.text(b.get_x() + b.get_width() / 2, v + 1.2, f"{v:.1f}%", ha="center", fontweight="bold", fontsize=9)
-        ax3.set_ylim(0, 82)
-        ax3.tick_params(axis="x", rotation=18, labelsize=8.5)
-        ax3.spines["top"].set_visible(False)
-        ax3.spines["right"].set_visible(False)
-        plt.tight_layout()
-        st.pyplot(fig3)
+        fig_rev = px.bar(
+            val_sum,
+            x="Segment",
+            y="% Doanh thu Năm 2",
+            color="Segment",
+            color_discrete_map=SEG_COLORS,
+            text="% Doanh thu Năm 2",
+            title="Đóng góp doanh thu thực tế Năm 2 (%)",
+        )
+        fig_rev.update_traces(texttemplate="%{text:.1f}%", textposition="outside")
+        fig_rev.update_layout(showlegend=False, xaxis_title="", yaxis_title="% Doanh thu", yaxis_range=[0, 88])
+        st.plotly_chart(_plotly_dark_layout(fig_rev, height=380), use_container_width=True)
 
     st.subheader("Bảng tổng hợp kiểm chứng & Đề xuất hành động")
     strategies = {
