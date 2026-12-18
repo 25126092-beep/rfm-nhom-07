@@ -736,6 +736,58 @@ def card_header(title, subtitle):
     st.markdown(f'<p class="card-title">{title}</p><p class="card-sub">{subtitle}</p>', unsafe_allow_html=True)
 
 
+
+PHONE_DB_FILE = "customers_phone.csv"
+PHONE_COLS = ["SDT", "HoTen", "Email", "CustomerID", "PhanKhuc", "GhiChu", "NgayTao"]
+
+
+def _normalize_phone(raw_phone: str) -> str:
+    if raw_phone is None:
+        return ""
+    return "".join(ch for ch in str(raw_phone).strip() if ch.isdigit())
+
+
+def _init_phone_directory(rfm_df: pd.DataFrame):
+    if "phone_directory" in st.session_state and isinstance(st.session_state["phone_directory"], pd.DataFrame):
+        return
+    if os.path.exists(PHONE_DB_FILE):
+        try:
+            df_p = pd.read_csv(PHONE_DB_FILE, dtype=str).fillna("")
+            for c in PHONE_COLS:
+                if c not in df_p.columns:
+                    df_p[c] = ""
+            st.session_state["phone_directory"] = df_p[PHONE_COLS].copy()
+            return
+        except Exception:
+            pass
+
+    # Tạo 3 dữ liệu mẫu mặc định từ tập RFM để test ngay trường hợp "Đã có khách hàng"
+    sample_rows = []
+    demo_phones = ["0901234567", "0912345678", "0987654321"]
+    demo_names = ["Nguyễn Minh Anh", "Trần Quốc Bảo", "Lê Thảo Vy"]
+    if rfm_df is not None and not rfm_df.empty:
+        top3 = rfm_df.sort_values("Monetary", ascending=False).head(3).reset_index(drop=True)
+        for i in range(min(3, len(top3))):
+            sample_rows.append({
+                "SDT": demo_phones[i],
+                "HoTen": demo_names[i],
+                "Email": f"khachhang{i+1}@example.com",
+                "CustomerID": str(top3.loc[i, "CustomerID"]),
+                "PhanKhuc": str(top3.loc[i, "Segment"]),
+                "GhiChu": "Khách hàng mẫu có sẵn trong hệ thống",
+                "NgayTao": pd.Timestamp.now().strftime("%Y-%m-%d %H:%M"),
+            })
+    st.session_state["phone_directory"] = pd.DataFrame(sample_rows, columns=PHONE_COLS)
+
+
+def _save_phone_directory(df_p: pd.DataFrame):
+    st.session_state["phone_directory"] = df_p[PHONE_COLS].copy()
+    try:
+        df_p[PHONE_COLS].to_csv(PHONE_DB_FILE, index=False, encoding="utf-8-sig")
+    except Exception:
+        pass
+
+
 # ==============================================================================
 # QUẢN LÝ NGUỒN DỮ LIỆU
 # ==============================================================================
@@ -1149,74 +1201,182 @@ elif selected_page == "Kiểm chứng & Chiến lược":
 
 
 # ==============================================================================
-# TAB 4: TRA CỨU HỒ SƠ KHÁCH HÀNG (CUSTOMER 360)
+# TAB 4: TRA CỨU HỒ SƠ KHÁCH HÀNG (CUSTOMER 360) & QUẢN LÝ SĐT KHÁCH HÀNG
 # ==============================================================================
 elif selected_page == "Tra cứu khách hàng":
-    with st.container(border=True):
-        card_header("Tra cứu hồ sơ khách hàng (Customer 360)", "Chọn phân khúc và mã CustomerID để xem điểm R-F-M, trạng thái Năm 2 và lịch sử mua hàng")
-        c_f1, c_f2 = st.columns([1, 1.5])
-        with c_f1:
-            seg_filter = st.selectbox("Lọc theo phân khúc:", ["Tất cả"] + SEG_ORDER)
-        pool = rfm_df if seg_filter == "Tất cả" else rfm_df[rfm_df["Segment"] == seg_filter]
-        cust_list = pool.sort_values("Monetary", ascending=False)["CustomerID"].tolist()
-        with c_f2:
-            selected_cid = st.selectbox("Chọn hoặc gõ mã CustomerID:", cust_list)
+    _init_phone_directory(rfm_df)
 
-    if not cust_list:
-        st.warning("Không có khách hàng nào khớp với bộ lọc phân khúc hiện tại.")
-        st.stop()
-    crow = rfm_df[rfm_df["CustomerID"] == selected_cid].iloc[0]
-    y2_matches = val_df[val_df["CustomerID"] == selected_cid]
-    y2_row = y2_matches.iloc[0] if not y2_matches.empty else pd.Series({"Returned_Y2": 0, "Y2_Monetary": 0.0})
-    scolor = SEG_COLORS.get(crow["Segment"], "#3B82F6")
+    sub_tab_phone, sub_tab_rfm = st.tabs(["📱 Kiểm tra SĐT & Thêm khách hàng", "🔍 Tra cứu RFM (Customer 360)"])
 
-    st.write("")
-    st.markdown(
-        f'<div class="profile-box" style="border-left-color:{scolor};">'
-        f'<div class="profile-top">'
-        f'<span class="profile-id">Khách hàng #{selected_cid}</span>'
-        f'<span class="seg-badge" style="background:{scolor};">{crow["Segment"]} · RFM {crow["RFM_Score"]}</span>'
-        f'</div>'
-        f'<div class="strat-desc">Chiến lược chăm sóc: <b style="color:#F8FAFC;">{STRATEGIES.get(crow["Segment"], "Theo dõi thêm chu kỳ mua hàng.")}</b></div>'
-        f'</div>',
-        unsafe_allow_html=True,
-    )
+    with sub_tab_phone:
+        with st.container(border=True):
+            card_header(
+                "Kiểm tra Số điện thoại & Đăng ký khách hàng mới",
+                "Nhập SĐT khách hàng: nếu đã có hệ thống sẽ báo ngay thông tin; nếu chưa có sẽ mở form thêm mới (SĐT mẫu có sẵn để test: 0901234567)"
+            )
+            p_col1, p_col2 = st.columns([2, 1])
+            with p_col1:
+                raw_phone_in = st.text_input(
+                    "Nhập số điện thoại khách hàng:",
+                    placeholder="Ví dụ: 0901234567 hoặc 0988 111 222",
+                    key="phone_search_input",
+                )
+            with p_col2:
+                st.write("")
+                st.write("")
+                st.caption("Tự động bỏ khoảng trắng & dấu gạch ngang")
 
-    k1, k2, k3, k4 = st.columns(4)
-    k1.markdown(misa_kpi_html("Recency (Gần nhất)", f"{int(crow['Recency'])} ngày", f"Điểm thành phần: <b>R = {int(crow['R_Score'])}/5</b>", "clock", "#60A5FA", "rgba(59,130,246,0.18)"), unsafe_allow_html=True)
-    k2.markdown(misa_kpi_html("Frequency (Tần suất)", f"{int(crow['Frequency'])} đơn", f"Điểm thành phần: <b>F = {int(crow['F_Score'])}/5</b>", "bag", "#38BDF8", "rgba(56,189,248,0.18)"), unsafe_allow_html=True)
-    k3.markdown(misa_kpi_html("Monetary (Chi tiêu)", f"£{crow['Monetary']:,.0f}", f"Điểm thành phần: <b>M = {int(crow['M_Score'])}/5</b>", "revenue", "#34D399", "rgba(16,185,129,0.18)"), unsafe_allow_html=True)
-    ret_lbl = "Đã quay lại" if y2_row["Returned_Y2"] == 1 else "Chưa quay lại"
-    ret_fg = "#34D399" if y2_row["Returned_Y2"] == 1 else "#FB7185"
-    ret_bg = "rgba(16,185,129,0.18)" if y2_row["Returned_Y2"] == 1 else "rgba(244,63,94,0.18)"
-    k4.markdown(misa_kpi_html("Trạng thái Năm 2", ret_lbl, f"Doanh thu Năm 2: <b>£{y2_row['Y2_Monetary']:,.0f}</b>", "check", ret_fg, ret_bg), unsafe_allow_html=True)
+            norm_phone = _normalize_phone(raw_phone_in)
+            phone_df = st.session_state["phone_directory"]
 
-    st.write("")
-    with st.container(border=True):
-        card_header("Lịch sử giao dịch gần nhất", f"Hiển thị tối đa 20 dòng giao dịch sạch mới nhất của khách hàng #{selected_cid}")
-        hist = (
-            df_clean[df_clean["CustomerID"] == selected_cid]
-            .sort_values("InvoiceDate", ascending=False)[["InvoiceNo", "InvoiceDate", "StockCode", "Description", "Quantity", "UnitPrice", "TotalPrice"]]
-            .head(20)
-            .rename(columns={
-                "InvoiceNo": "Mã hóa đơn",
-                "InvoiceDate": "Ngày mua",
-                "StockCode": "Mã SP",
-                "Description": "Mô tả sản phẩm",
-                "Quantity": "Số lượng",
-                "UnitPrice": "Đơn giá (£)",
-                "TotalPrice": "Thành tiền (£)",
-            })
+            if raw_phone_in.strip():
+                if len(norm_phone) < 9 or len(norm_phone) > 11:
+                    st.warning("Số điện thoại chưa hợp lệ (cần từ 9 đến 11 chữ số).")
+                else:
+                    matched = phone_df[phone_df["SDT"].astype(str) == norm_phone]
+                    if not matched.empty:
+                        row_m = matched.iloc[0]
+                        st.info(f"✅ **Đã có khách hàng trong hệ thống** với SĐT `{norm_phone}`.")
+                        st.markdown(
+                            f'<div class="profile-box" style="border-left-color:#10B981;">'
+                            f'<div class="profile-top">'
+                            f'<span class="profile-id">{row_m["HoTen"]} · {row_m["SDT"]}</span>'
+                            f'<span class="seg-badge" style="background:#10B981;">{row_m["PhanKhuc"] or "Khách hàng"}</span>'
+                            f'</div>'
+                            f'<div class="strat-desc">'
+                            f'Email: <b style="color:#F8FAFC;">{row_m["Email"] or "Chưa cập nhật"}</b> · '
+                            f'Mã RFM: <b style="color:#F8FAFC;">{row_m["CustomerID"] or "Chưa liên kết"}</b> · '
+                            f'Ngày tạo: <b style="color:#F8FAFC;">{row_m["NgayTao"]}</b><br>'
+                            f'Ghi chú: {row_m["GhiChu"] or "Không có"}'
+                            f'</div>'
+                            f'</div>',
+                            unsafe_allow_html=True,
+                        )
+                    else:
+                        st.warning(f"🆕 **Chưa có khách hàng** với SĐT `{norm_phone}`. Mời nhập thông tin bên dưới để thêm mới:")
+                        with st.form("add_customer_phone_form", clear_on_submit=True):
+                            f1, f2 = st.columns(2)
+                            with f1:
+                                new_name = st.text_input("Họ và tên khách hàng *:", placeholder="Nguyễn Văn A")
+                                new_email = st.text_input("Email:", placeholder="nguyenvana@gmail.com")
+                            with f2:
+                                new_cid = st.text_input("Mã CustomerID (nếu có):", placeholder="Để trống nếu là khách mới")
+                                new_seg = st.selectbox("Phân khúc khởi tạo:", ["Potential Loyalists", "Champions", "Loyal Customers", "At Risk", "Lost Customers"])
+                            new_note = st.text_input("Ghi chú:", placeholder="Nguồn khách / Nhu cầu quan tâm...")
+                            submitted = st.form_submit_button("Lưu thông tin khách hàng mới", use_container_width=True)
+
+                            if submitted:
+                                if not new_name.strip():
+                                    st.error("Vui lòng nhập Họ và tên khách hàng trước khi lưu.")
+                                else:
+                                    new_row = pd.DataFrame([{
+                                        "SDT": norm_phone,
+                                        "HoTen": new_name.strip(),
+                                        "Email": new_email.strip(),
+                                        "CustomerID": new_cid.strip(),
+                                        "PhanKhuc": new_seg,
+                                        "GhiChu": new_note.strip(),
+                                        "NgayTao": pd.Timestamp.now().strftime("%Y-%m-%d %H:%M"),
+                                    }])
+                                    updated_df = pd.concat([phone_df, new_row], ignore_index=True)
+                                    _save_phone_directory(updated_df)
+                                    st.success(f"Đã thêm thành công khách hàng **{new_name.strip()}** (SĐT: `{norm_phone}`)!")
+                                    st.rerun()
+
+        st.write("")
+        with st.container(border=True):
+            h_l, h_r = st.columns([2, 1])
+            with h_l:
+                card_header("Danh bạ khách hàng đã lưu", f"Tổng cộng {len(st.session_state['phone_directory']):,} khách hàng trong hệ thống")
+            with h_r:
+                csv_phone = st.session_state["phone_directory"].to_csv(index=False, encoding="utf-8-sig").encode("utf-8-sig")
+                st.download_button(
+                    "Tải danh bạ SĐT (.csv)",
+                    data=csv_phone,
+                    file_name="danh_ba_khach_hang_sdt.csv",
+                    mime="text/csv",
+                    use_container_width=True,
+                )
+            st.dataframe(
+                st.session_state["phone_directory"].rename(columns={
+                    "SDT": "Số điện thoại",
+                    "HoTen": "Họ và tên",
+                    "Email": "Email",
+                    "CustomerID": "Mã CustomerID",
+                    "PhanKhuc": "Phân khúc",
+                    "GhiChu": "Ghi chú",
+                    "NgayTao": "Ngày tạo",
+                }),
+                use_container_width=True,
+                hide_index=True,
+            )
+
+    with sub_tab_rfm:
+        with st.container(border=True):
+            card_header("Tra cứu hồ sơ khách hàng (Customer 360)", "Chọn phân khúc và mã CustomerID để xem điểm R-F-M, trạng thái Năm 2 và lịch sử mua hàng")
+            c_f1, c_f2 = st.columns([1, 1.5])
+            with c_f1:
+                seg_filter = st.selectbox("Lọc theo phân khúc:", ["Tất cả"] + SEG_ORDER)
+            pool = rfm_df if seg_filter == "Tất cả" else rfm_df[rfm_df["Segment"] == seg_filter]
+            cust_list = pool.sort_values("Monetary", ascending=False)["CustomerID"].tolist()
+            with c_f2:
+                selected_cid = st.selectbox("Chọn hoặc gõ mã CustomerID:", cust_list)
+
+        if not cust_list:
+            st.warning("Không có khách hàng nào khớp với bộ lọc phân khúc hiện tại.")
+            st.stop()
+        crow = rfm_df[rfm_df["CustomerID"] == selected_cid].iloc[0]
+        y2_matches = val_df[val_df["CustomerID"] == selected_cid]
+        y2_row = y2_matches.iloc[0] if not y2_matches.empty else pd.Series({"Returned_Y2": 0, "Y2_Monetary": 0.0})
+        scolor = SEG_COLORS.get(crow["Segment"], "#3B82F6")
+
+        st.write("")
+        st.markdown(
+            f'<div class="profile-box" style="border-left-color:{scolor};">'
+            f'<div class="profile-top">'
+            f'<span class="profile-id">Khách hàng #{selected_cid}</span>'
+            f'<span class="seg-badge" style="background:{scolor};">{crow["Segment"]} · RFM {crow["RFM_Score"]}</span>'
+            f'</div>'
+            f'<div class="strat-desc">Chiến lược chăm sóc: <b style="color:#F8FAFC;">{STRATEGIES.get(crow["Segment"], "Theo dõi thêm chu kỳ mua hàng.")}</b></div>'
+            f'</div>',
+            unsafe_allow_html=True,
         )
-        st.dataframe(
-            hist,
-            use_container_width=True,
-            hide_index=True,
-            column_config={
-                "Đơn giá (£)": st.column_config.NumberColumn(format="£%.2f"),
-                "Thành tiền (£)": st.column_config.NumberColumn(format="£%,.2f"),
-            },
-        )
+
+        k1, k2, k3, k4 = st.columns(4)
+        k1.markdown(misa_kpi_html("Recency (Gần nhất)", f"{int(crow['Recency'])} ngày", f"Điểm thành phần: <b>R = {int(crow['R_Score'])}/5</b>", "clock", "#60A5FA", "rgba(59,130,246,0.18)"), unsafe_allow_html=True)
+        k2.markdown(misa_kpi_html("Frequency (Tần suất)", f"{int(crow['Frequency'])} đơn", f"Điểm thành phần: <b>F = {int(crow['F_Score'])}/5</b>", "bag", "#38BDF8", "rgba(56,189,248,0.18)"), unsafe_allow_html=True)
+        k3.markdown(misa_kpi_html("Monetary (Chi tiêu)", f"£{crow['Monetary']:,.0f}", f"Điểm thành phần: <b>M = {int(crow['M_Score'])}/5</b>", "revenue", "#34D399", "rgba(16,185,129,0.18)"), unsafe_allow_html=True)
+        ret_lbl = "Đã quay lại" if y2_row["Returned_Y2"] == 1 else "Chưa quay lại"
+        ret_fg = "#34D399" if y2_row["Returned_Y2"] == 1 else "#FB7185"
+        ret_bg = "rgba(16,185,129,0.18)" if y2_row["Returned_Y2"] == 1 else "rgba(244,63,94,0.18)"
+        k4.markdown(misa_kpi_html("Trạng thái Năm 2", ret_lbl, f"Doanh thu Năm 2: <b>£{y2_row['Y2_Monetary']:,.0f}</b>", "check", ret_fg, ret_bg), unsafe_allow_html=True)
+
+        st.write("")
+        with st.container(border=True):
+            card_header("Lịch sử giao dịch gần nhất", f"Hiển thị tối đa 20 dòng giao dịch sạch mới nhất của khách hàng #{selected_cid}")
+            hist = (
+                df_clean[df_clean["CustomerID"] == selected_cid]
+                .sort_values("InvoiceDate", ascending=False)[["InvoiceNo", "InvoiceDate", "StockCode", "Description", "Quantity", "UnitPrice", "TotalPrice"]]
+                .head(20)
+                .rename(columns={
+                    "InvoiceNo": "Mã hóa đơn",
+                    "InvoiceDate": "Ngày mua",
+                    "StockCode": "Mã SP",
+                    "Description": "Mô tả sản phẩm",
+                    "Quantity": "Số lượng",
+                    "UnitPrice": "Đơn giá (£)",
+                    "TotalPrice": "Thành tiền (£)",
+                })
+            )
+            st.dataframe(
+                hist,
+                use_container_width=True,
+                hide_index=True,
+                column_config={
+                    "Đơn giá (£)": st.column_config.NumberColumn(format="£%.2f"),
+                    "Thành tiền (£)": st.column_config.NumberColumn(format="£%,.2f"),
+                },
+            )
 
 
 # ==============================================================================
