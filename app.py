@@ -2128,6 +2128,172 @@ div[data-testid="stPlotlyChart"] {
     font-weight: 600 !important;
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.78) !important;
 }
+
+/* === FROSTED GLASSMORPHISM TEXT FRAMES ("KIỂU MỜ") + 1-ROW R & F ALIGNMENT === */
+div[data-testid="stVerticalBlockBorderWrapper"],
+div[data-testid="stVerticalBlock"]:has(> div[data-testid="stElementContainer"] .glass-card-mark),
+div[data-testid="stVerticalBlock"]:has(> div.element-container .glass-card-mark) {
+    background: linear-gradient(155deg, rgba(10, 18, 38, 0.56) 0%, rgba(7, 13, 28, 0.66) 100%) !important;
+    border: 1px solid rgba(186, 230, 253, 0.28) !important;
+    border-radius: 22px !important;
+    padding: 20px 24px !important;
+    box-shadow: 0 16px 42px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+    backdrop-filter: blur(20px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
+}
+.crm-topbar {
+    background: linear-gradient(90deg, rgba(10, 18, 38, 0.58) 0%, rgba(14, 24, 48, 0.62) 100%) !important;
+    border: 1px solid rgba(186, 230, 253, 0.28) !important;
+    backdrop-filter: blur(20px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+}
+.crm-hero-dual {
+    background: linear-gradient(125deg, rgba(10, 18, 38, 0.56) 0%, rgba(20, 34, 72, 0.58) 50%, rgba(8, 18, 38, 0.62) 100%) !important;
+    border: 1px solid rgba(186, 230, 253, 0.32) !important;
+    backdrop-filter: blur(20px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(145%) !important;
+}
+.crm-section-banner {
+    background: linear-gradient(120deg, rgba(10, 18, 38, 0.58) 0%, rgba(20, 35, 72, 0.56) 60%, rgba(8, 16, 34, 0.64) 100%) !important;
+    border: 1px solid rgba(186, 230, 253, 0.28) !important;
+    backdrop-filter: blur(20px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
+}
+.web-intro-box {
+    background: linear-gradient(135deg, rgba(10, 18, 38, 0.56) 0%, rgba(16, 28, 58, 0.54) 55%, rgba(8, 16, 34, 0.64) 100%) !important;
+    border: 1px solid rgba(186, 230, 253, 0.28) !important;
+    backdrop-filter: blur(20px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
+}
+.crm-kpi, .group-frame {
+    background: linear-gradient(160deg, rgba(10, 18, 38, 0.54) 0%, rgba(7, 13, 28, 0.64) 100%) !important;
+    border-color: rgba(186, 230, 253, 0.26) !important;
+    backdrop-filter: blur(18px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+}
+.persona-card, .spot-card, .profile-box, .seg-drawer-banner, .ql-card {
+    background: linear-gradient(160deg, rgba(11, 20, 42, 0.56) 0%, rgba(7, 13, 28, 0.66) 100%) !important;
+    border-color: rgba(186, 230, 253, 0.26) !important;
+    backdrop-filter: blur(16px) saturate(135%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(135%) !important;
+}
+.intro-feat-card, .gf-seg-row, .gf-stat-box, .rail-stat-box, .rail-list-item,
+.strat-card, .spot-m, .seg-mini-box, .seg-quick-box, .empty-state-box, .hero-tag-item {
+    background: rgba(8, 15, 32, 0.44) !important;
+    border-color: rgba(186, 230, 253, 0.22) !important;
+    backdrop-filter: blur(12px) saturate(130%) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(130%) !important;
+}
+.crm-footer {
+    background: rgba(8, 15, 32, 0.62) !important;
+    border: 1.5px solid rgba(134, 239, 172, 0.56) !important;
+    backdrop-filter: blur(16px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
+}
+.stButton > button[kind="secondary"] {
+    background: rgba(10, 18, 38, 0.60) !important;
+    border: 1px solid rgba(186, 230, 253, 0.30) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+}
+.stButton > button[kind="secondary"]:hover {
+    background: rgba(24, 42, 86, 0.76) !important;
+    border-color: rgba(125, 211, 252, 0.68) !important;
+}
+.stTabs [data-baseweb="tab-list"] {
+    background: rgba(8, 15, 32, 0.54) !important;
+    border-color: rgba(186, 230, 253, 0.26) !important;
+    backdrop-filter: blur(12px) !important;
+}
+div[data-testid="stPlotlyChart"] {
+    background: rgba(8, 15, 32, 0.28) !important;
+    border: 1px solid rgba(186, 230, 253, 0.22) !important;
+    backdrop-filter: blur(10px) !important;
+}
+.seg-click-hint {
+    background: rgba(8, 15, 32, 0.58) !important;
+    border-color: rgba(186, 230, 253, 0.34) !important;
+    backdrop-filter: blur(12px) !important;
+}
+
+/* Keep R, F, M indicators cleanly aligned on 1 horizontal row in center panel */
+.persona-rf-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--font-num);
+    font-size: 0.74rem;
+    color: #E2E8F0;
+    white-space: nowrap;
+    margin-top: 2px;
+    padding-top: 4px;
+    border-top: 1px solid rgba(186, 230, 253, 0.14);
+}
+.persona-rf-row b {
+    color: #FFFFFF;
+    font-weight: 700;
+}
+.rf-radio-one-row {
+    display: none !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+div[data-testid="stElementContainer"]:has(.rf-radio-one-row),
+div.element-container:has(.rf-radio-one-row) {
+    display: none !important;
+}
+div[data-testid="stElementContainer"]:has(.rf-radio-one-row) + div[data-testid="stElementContainer"] div[role="radiogroup"],
+div.element-container:has(.rf-radio-one-row) + div.element-container div[role="radiogroup"] {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+    background: rgba(8, 15, 32, 0.48) !important;
+    border: 1px solid rgba(186, 230, 253, 0.24) !important;
+    border-radius: 12px !important;
+    padding: 6px 10px !important;
+    backdrop-filter: blur(12px) !important;
+}
+div[data-testid="stElementContainer"]:has(.rf-radio-one-row) + div[data-testid="stElementContainer"] div[role="radiogroup"] label,
+div.element-container:has(.rf-radio-one-row) + div.element-container div[role="radiogroup"] label {
+    white-space: nowrap !important;
+    margin-right: 0 !important;
+}
+div[data-testid="stElementContainer"]:has(.rf-radio-one-row) + div[data-testid="stElementContainer"] div[role="radiogroup"] label p,
+div.element-container:has(.rf-radio-one-row) + div.element-container div[role="radiogroup"] label p {
+    font-size: 0.86rem !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+}
+.meter-row {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 12px !important;
+    overflow-x: auto;
+}
+.meter-item {
+    white-space: nowrap !important;
+    flex-shrink: 0;
+}
+.gf-seg-meta > span:first-child,
+.spot-m-val,
+.seg-mini-val {
+    white-space: nowrap;
+}
+.crm-section-banner .hero-left {
+    flex: 1.65 !important;
+}
+.crm-section-banner .hero-right {
+    flex: 0.78 !important;
+    min-width: 190px !important;
+}
 .crm-footer b { color: #FFFFFF !important; font-family: var(--font-display); font-weight: 700; }
 </style>
 """,
@@ -2139,7 +2305,7 @@ st.markdown(
 <style>
 .stApp {{
     background-image:
-        linear-gradient(180deg, rgba(4, 9, 20, 0.54) 0%, rgba(4, 9, 20, 0.42) 48%, rgba(4, 9, 20, 0.56) 100%),
+        linear-gradient(180deg, rgba(4, 9, 20, 0.38) 0%, rgba(4, 9, 20, 0.28) 48%, rgba(4, 9, 20, 0.42) 100%),
         url("data:image/svg+xml;base64,{MINECRAFT_FULL_BG_B64}") !important;
     background-attachment: fixed, fixed !important;
     background-position: center center, center bottom !important;
@@ -2757,8 +2923,8 @@ def glass_card():
 def style_dark_chart(fig, height=320, show_ygrid=True):
     fig.update_layout(
         template="plotly_dark",
-        paper_bgcolor="rgba(7, 13, 28, 0.92)",
-        plot_bgcolor="rgba(10, 19, 38, 0.72)",
+        paper_bgcolor="rgba(8, 15, 32, 0.40)",
+        plot_bgcolor="rgba(6, 12, 26, 0.34)",
         font=dict(family="Lexend, Nunito, sans-serif", color="#FFFFFF", size=13.5),
         height=height,
         margin=dict(l=12, r=22, t=18, b=14),
@@ -3907,7 +4073,7 @@ elif selected_page == "Phân khúc RFM":
     if "tab2_active_seg" not in st.session_state:
         st.session_state["tab2_active_seg"] = None
 
-    col_l, col_c, col_r = st.columns([1.1, 3.4, 1.2], gap="medium")
+    col_l, col_c, col_r = st.columns([1.0, 3.85, 1.05], gap="medium")
 
     with col_l:
         with glass_card():
@@ -3996,7 +4162,7 @@ elif selected_page == "Phân khúc RFM":
                 f'<div class="persona-name">{row.Segment}</div>'
                 f'<div class="persona-count">{int(row.So_KH):,}</div>'
                 f'<div class="persona-bar-track"><div class="persona-bar-fill" style="width:{bar_w}%;background:{fg};"></div></div>'
-                f'<div class="persona-foot">{row.Ty_Trong_DT:.1f}% DT</div>'
+                f'<div class="persona-rf-row"><span>R <b>{row.Recency_TB:.0f}d</b></span><span>F <b>{row.Frequency_TB:.1f}đ</b></span><span><b>{row.Ty_Trong_DT:.1f}%</b> DT</span></div>'
                 f'</div>',
                 unsafe_allow_html=True,
             )
@@ -4015,7 +4181,7 @@ elif selected_page == "Phân khúc RFM":
             )
 
         st.write("")
-        b_left, b_right = st.columns([1.08, 1])
+        b_left, b_right = st.columns([1.04, 1], vertical_alignment="top")
         with b_left:
             with glass_card():
                 card_header("Ma trận mật độ khách hàng (<span style=\"white-space:nowrap;\">R&nbsp;×&nbsp;F</span>)", "Mật độ theo điểm Recency (dọc) và Frequency (ngang)")
@@ -4025,24 +4191,32 @@ elif selected_page == "Phân khúc RFM":
                     color_continuous_scale=["#0B1224", "#1E3A8A", "#2563EB", "#38BDF8"],
                     labels=dict(x="Điểm F", y="Điểm R", color="Số KH"),
                 )
-                fig_heat.update_traces(hovertemplate="R=%{y} · F=%{x}<br>Số lượng: <b>%{z:,} KH</b><extra></extra>")
+                fig_heat.update_traces(
+                    textfont=dict(color="#FFFFFF", size=12.5, family="Lexend, sans-serif"),
+                    hovertemplate="R=%{y} · F=%{x}<br>Số lượng: <b>%{z:,} KH</b><extra></extra>",
+                )
                 fig_heat.update_layout(coloraxis_showscale=False)
-                st.plotly_chart(style_dark_chart(fig_heat, height=325, show_ygrid=False), use_container_width=True)
+                fig_heat = style_dark_chart(fig_heat, height=330, show_ygrid=False)
+                fig_heat.update_xaxes(dtick=1, tickmode="linear", side="bottom")
+                fig_heat.update_yaxes(dtick=1, tickmode="linear")
+                st.plotly_chart(fig_heat, use_container_width=True)
 
         with b_right:
             with glass_card():
-                card_header("So sánh chỉ số 5 phân khúc", "Chọn tiêu chí bên dưới để đối chiếu trực tiếp")
+                card_header("So sánh chỉ số 5 phân khúc", "Chọn tiêu chí trên 1 hàng để đối chiếu R, F, M trực tiếp")
+                st.markdown('<div class="rf-radio-one-row"></div>', unsafe_allow_html=True)
                 metric_choice = st.radio(
                     "Tiêu chí:",
-                    ["Số KH", "Recency TB", "Frequency TB", "Monetary TB"],
+                    ["Số KH", "R TB", "F TB", "M TB"],
                     horizontal=True,
                     label_visibility="collapsed",
+                    key="t2_metric_radio",
                 )
                 col_map = {
                     "Số KH": ("So_KH", "%{text:,}", "Số KH: %{y:,}"),
-                    "Recency TB": ("Recency_TB", "%{text:.1f}d", "Recency TB: %{y:.1f} ngày"),
-                    "Frequency TB": ("Frequency_TB", "%{text:.1f}", "Frequency TB: %{y:.1f} đơn"),
-                    "Monetary TB": ("Monetary_TB", "£%{text:,.0f}", "Monetary TB: £%{y:,.0f}"),
+                    "R TB": ("Recency_TB", "%{text:.1f}d", "Recency TB: %{y:.1f} ngày"),
+                    "F TB": ("Frequency_TB", "%{text:.1f}", "Frequency TB: %{y:.1f} đơn"),
+                    "M TB": ("Monetary_TB", "£%{text:,.0f}", "Monetary TB: £%{y:,.0f}"),
                 }
                 y_col, txt_fmt, hov_fmt = col_map[metric_choice]
                 fig_bar = px.bar(summary, x="Segment", y=y_col, color="Segment", color_discrete_map=SEG_COLORS, text=y_col)
@@ -4052,7 +4226,7 @@ elif selected_page == "Phân khúc RFM":
                     hovertemplate=f"<b>%{{x}}</b><br>{hov_fmt}<extra></extra>",
                 )
                 fig_bar.update_layout(showlegend=False, xaxis_title="", yaxis_title="")
-                st.plotly_chart(style_dark_chart(fig_bar, height=285), use_container_width=True)
+                st.plotly_chart(style_dark_chart(fig_bar, height=286), use_container_width=True)
 
         st.write("")
         with glass_card():
@@ -4108,7 +4282,7 @@ elif selected_page == "Kiểm chứng & Chiến lược":
     if "tab3_active_seg" not in st.session_state:
         st.session_state["tab3_active_seg"] = None
 
-    col_l, col_c, col_r = st.columns([1.1, 3.4, 1.2], gap="medium")
+    col_l, col_c, col_r = st.columns([1.0, 3.85, 1.05], gap="medium")
 
     with col_l:
         with glass_card():
@@ -4266,7 +4440,7 @@ elif selected_page == "Tra cứu khách hàng":
     if "tab4_active_seg" not in st.session_state:
         st.session_state["tab4_active_seg"] = None
 
-    col_l, col_c, col_r = st.columns([1.1, 3.4, 1.2], gap="medium")
+    col_l, col_c, col_r = st.columns([1.0, 3.85, 1.05], gap="medium")
 
     with col_l:
         with glass_card():
@@ -4482,11 +4656,11 @@ elif selected_page == "Tra cứu khách hàng":
                             fillcolor=SEG_BG.get(crow["Segment"], "rgba(59,130,246,0.22)"),
                         ))
                         fig_radar.update_layout(
-                            template="plotly_dark", paper_bgcolor="rgba(7, 13, 28, 0.92)", plot_bgcolor="rgba(7, 13, 28, 0.92)",
+                            template="plotly_dark", paper_bgcolor="rgba(8, 15, 32, 0.40)", plot_bgcolor="rgba(8, 15, 32, 0.40)",
                             font=dict(family="Lexend, Nunito, sans-serif", color="#FFFFFF", size=13),
                             height=315, margin=dict(l=34, r=34, t=20, b=38),
                             polar=dict(
-                                bgcolor="rgba(10, 19, 38, 0.85)",
+                                bgcolor="rgba(8, 15, 32, 0.48)",
                                 radialaxis=dict(visible=True, range=[0, 5], tickvals=[1, 2, 3, 4, 5], gridcolor="rgba(148,163,184,0.28)", tickfont=dict(color="#FFFFFF", size=11.5)),
                                 angularaxis=dict(gridcolor="rgba(148,163,184,0.28)", tickfont=dict(color="#FFFFFF", size=12.5)),
                             ),
@@ -4519,7 +4693,7 @@ elif selected_page == "Tra cứu khách hàng":
 # TAB 5: QUẢN LÝ DỮ LIỆU — CHIA 3 PHẦN (TRÁI: ĐỊNH DẠNG/BẢO VỆ | GIỮA: UPLOAD & LOG | PHẢI: SỨC KHỎE DL)
 # ==============================================================================
 else:
-    col_l, col_c, col_r = st.columns([1.1, 3.4, 1.2], gap="medium")
+    col_l, col_c, col_r = st.columns([1.0, 3.85, 1.05], gap="medium")
 
     with col_l:
         with glass_card():
