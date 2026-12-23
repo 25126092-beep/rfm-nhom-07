@@ -84,7 +84,7 @@ HERO_SVG = (
     '<circle cx="44" cy="45" r="4" fill="#F43F5E"/><circle cx="57" cy="45" r="4" fill="#F59E0B"/><circle cx="70" cy="45" r="4" fill="#10B981"/>'
     '<rect x="88" y="40" width="92" height="10" rx="5" fill="#1E293B"/>'
     '<rect x="192" y="40" width="58" height="10" rx="5" fill="#1E3A8A" fill-opacity="0.85"/>'
-    '<text x="202" y="47.5" fill="#93C5FD" font-size="7" font-family="JetBrains Mono,monospace" font-weight="700">RFM LIVE</text>'
+    '<text x="202" y="47.5" fill="#93C5FD" font-size="7" font-family="Lexend,sans-serif" font-weight="700">RFM LIVE</text>'
     # Area under trend line
     '<path d="M54 148 L92 126 L130 134 L168 96 L206 76 L236 86 L236 178 L54 178 Z" fill="url(#heroArea)"/>'
     # Baseline & 5 RFM bars
@@ -106,21 +106,21 @@ HERO_SVG = (
     '<rect x="252" y="34" width="144" height="76" rx="16" fill="#131F36" stroke="#3B82F6" stroke-opacity="0.45" stroke-width="1.2"/>'
     '<circle cx="282" cy="64" r="17" fill="#0F172A" stroke="#1E3A8A" stroke-width="4"/>'
     '<path d="M282 47 A17 17 0 1 1 266.5 71" stroke="#34D399" stroke-width="4" stroke-linecap="round"/>'
-    '<text x="271.5" y="67.5" fill="#F8FAFC" font-size="8.5" font-family="JetBrains Mono,monospace" font-weight="700">91%</text>'
-    '<text x="307" y="57" fill="#94A3B8" font-size="8" font-family="Plus Jakarta Sans,sans-serif" font-weight="600">CHAMPIONS Y2</text>'
-    '<text x="307" y="72" fill="#FFFFFF" font-size="12" font-family="JetBrains Mono,monospace" font-weight="700">PARETO VIP</text>'
+    '<text x="271.5" y="67.5" fill="#F8FAFC" font-size="8.5" font-family="Lexend,sans-serif" font-weight="700">91%</text>'
+    '<text x="307" y="57" fill="#94A3B8" font-size="8" font-family="Lexend,sans-serif" font-weight="600">CHAMPIONS Y2</text>'
+    '<text x="307" y="72" fill="#FFFFFF" font-size="12" font-family="Lexend,sans-serif" font-weight="700">PARETO VIP</text>'
     '<rect x="266" y="92" width="116" height="7" rx="3.5" fill="#0B1120"/>'
     '<rect x="266" y="92" width="84" height="7" rx="3.5" fill="url(#heroBarEmerald)"/>'
     # Floating Card 2: Data Shield
     '<rect x="278" y="122" width="118" height="44" rx="13" fill="#0F172A" stroke="#334155" stroke-width="1.2"/>'
     '<circle cx="299" cy="144" r="11" fill="#1E3A8A" fill-opacity="0.8"/>'
     '<path d="M294.5 144 L297.8 147.2 L304 140.5" stroke="#60A5FA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
-    '<text x="316" y="140" fill="#F8FAFC" font-size="9.5" font-family="Plus Jakarta Sans,sans-serif" font-weight="700">6-Step Clean</text>'
-    '<text x="316" y="153" fill="#64748B" font-size="8" font-family="JetBrains Mono,monospace">AUTO VERIFIED</text>'
+    '<text x="316" y="140" fill="#F8FAFC" font-size="9.5" font-family="Lexend,sans-serif" font-weight="700">6-Step Clean</text>'
+    '<text x="316" y="153" fill="#64748B" font-size="8" font-family="Lexend,sans-serif">AUTO VERIFIED</text>'
     # Floating Pill 3: RFM Engine
     '<rect x="256" y="176" width="140" height="40" rx="13" fill="url(#heroPill)"/>'
-    '<text x="270" y="193" fill="#BFDBFE" font-size="8" font-family="JetBrains Mono,monospace" font-weight="600">RFM QUANTILE 1-5</text>'
-    '<text x="270" y="207" fill="#FFFFFF" font-size="11.5" font-family="Plus Jakarta Sans,sans-serif" font-weight="800">5 PHÂN KHÚC MỤC TIÊU</text>'
+    '<text x="270" y="193" fill="#BFDBFE" font-size="8" font-family="Lexend,sans-serif" font-weight="600">RFM QUANTILE 1-5</text>'
+    '<text x="270" y="207" fill="#FFFFFF" font-size="11.5" font-family="Lexend,sans-serif" font-weight="800">5 PHÂN KHÚC MỤC TIÊU</text>'
     '</svg>'
 )
 
@@ -142,30 +142,30 @@ HERO_LEFT_SVG = (
     '<circle cx="222" cy="186" r="36" fill="#3B82F6" fill-opacity="0.12"/>'
     '<rect x="24" y="22" width="114" height="22" rx="11" fill="#0F172A" stroke="#3B82F6" stroke-opacity="0.45"/>'
     '<circle cx="37" cy="33" r="4" fill="#38BDF8"/>'
-    '<text x="47" y="36.5" fill="#BAE6FD" font-size="8" font-family="JetBrains Mono,monospace" font-weight="700">CUSTOMER GRAPH</text>'
+    '<text x="47" y="36.5" fill="#BAE6FD" font-size="8" font-family="Lexend,sans-serif" font-weight="700">CUSTOMER GRAPH</text>'
     '<circle cx="114" cy="118" r="56" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 4"/>'
     '<circle cx="114" cy="118" r="38" stroke="url(#hlRing)" stroke-opacity="0.55" stroke-width="1.6"/>'
     '<circle cx="114" cy="118" r="22" fill="#0F172A" stroke="#60A5FA" stroke-width="2"/>'
     '<circle cx="114" cy="112" r="6.5" fill="#93C5FD"/>'
     '<path d="M103 128 C103 121.5 125 121.5 125 128" stroke="#93C5FD" stroke-width="2.3" stroke-linecap="round"/>'
     '<circle cx="114" cy="62" r="10" fill="#1E3A8A" stroke="#3B82F6" stroke-width="1.6"/>'
-    '<text x="106.5" y="65.2" fill="#DBEAFE" font-size="7.8" font-family="JetBrains Mono,monospace" font-weight="800">VIP</text>'
+    '<text x="106.5" y="65.2" fill="#DBEAFE" font-size="7.8" font-family="Lexend,sans-serif" font-weight="800">VIP</text>'
     '<circle cx="166" cy="96" r="9.5" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1.6"/>'
-    '<text x="163" y="99.2" fill="#E0F2FE" font-size="8.5" font-family="JetBrains Mono,monospace" font-weight="800">L</text>'
+    '<text x="163" y="99.2" fill="#E0F2FE" font-size="8.5" font-family="Lexend,sans-serif" font-weight="800">L</text>'
     '<circle cx="152" cy="158" r="9.5" fill="#064E3B" stroke="#10B981" stroke-width="1.6"/>'
-    '<text x="149" y="161.2" fill="#D1FAE5" font-size="8.5" font-family="JetBrains Mono,monospace" font-weight="800">P</text>'
+    '<text x="149" y="161.2" fill="#D1FAE5" font-size="8.5" font-family="Lexend,sans-serif" font-weight="800">P</text>'
     '<circle cx="72" cy="156" r="9.5" fill="#78350F" stroke="#F59E0B" stroke-width="1.6"/>'
-    '<text x="68.5" y="159.2" fill="#FEF3C7" font-size="8.5" font-family="JetBrains Mono,monospace" font-weight="800">R</text>'
+    '<text x="68.5" y="159.2" fill="#FEF3C7" font-size="8.5" font-family="Lexend,sans-serif" font-weight="800">R</text>'
     '<circle cx="62" cy="96" r="9.5" fill="#881337" stroke="#F43F5E" stroke-width="1.6"/>'
-    '<text x="58.5" y="99.2" fill="#FFE4E6" font-size="8.5" font-family="JetBrains Mono,monospace" font-weight="800">X</text>'
+    '<text x="58.5" y="99.2" fill="#FFE4E6" font-size="8.5" font-family="Lexend,sans-serif" font-weight="800">X</text>'
     '<rect x="180" y="54" width="80" height="44" rx="12" fill="#0F172A" stroke="#334155"/>'
-    '<text x="190" y="70" fill="#94A3B8" font-size="7.2" font-family="JetBrains Mono,monospace" font-weight="700">CLEAN DATA</text>'
-    '<text x="190" y="86" fill="#34D399" font-size="11.5" font-family="JetBrains Mono,monospace" font-weight="800">72.1% OK</text>'
+    '<text x="190" y="70" fill="#94A3B8" font-size="7.2" font-family="Lexend,sans-serif" font-weight="700">CLEAN DATA</text>'
+    '<text x="190" y="86" fill="#34D399" font-size="11.5" font-family="Lexend,sans-serif" font-weight="800">72.1% OK</text>'
     '<rect x="180" y="108" width="80" height="44" rx="12" fill="#0F172A" stroke="#334155"/>'
-    '<text x="190" y="124" fill="#94A3B8" font-size="7.2" font-family="JetBrains Mono,monospace" font-weight="700">SEGMENTS</text>'
-    '<text x="190" y="140" fill="#60A5FA" font-size="11.5" font-family="JetBrains Mono,monospace" font-weight="800">5 GROUPS</text>'
+    '<text x="190" y="124" fill="#94A3B8" font-size="7.2" font-family="Lexend,sans-serif" font-weight="700">SEGMENTS</text>'
+    '<text x="190" y="140" fill="#60A5FA" font-size="11.5" font-family="Lexend,sans-serif" font-weight="800">5 GROUPS</text>'
     '<rect x="24" y="182" width="232" height="26" rx="10" fill="#090F1E" stroke="#1E293B"/>'
-    '<text x="34" y="198" fill="#CBD5E1" font-size="7.8" font-family="Plus Jakarta Sans,sans-serif" font-weight="700">ONLINE RETAIL II</text>'
+    '<text x="34" y="198" fill="#CBD5E1" font-size="7.8" font-family="Lexend,sans-serif" font-weight="700">ONLINE RETAIL II</text>'
     '<rect x="122" y="191" width="122" height="7" rx="3.5" fill="#1E293B"/>'
     '<rect x="122" y="191" width="90" height="7" rx="3.5" fill="#38BDF8"/>'
     '</svg>'
@@ -188,9 +188,9 @@ SIDE_DECO_LEFT_SVG = (
     '<circle cx="37" cy="212" r="14" stroke="#60A5FA" stroke-opacity="0.6" stroke-dasharray="3 3"/>'
     '<circle cx="37" cy="212" r="5" fill="#38BDF8"/>'
     '<rect x="15" y="308" width="44" height="84" rx="14" fill="#0F172A" fill-opacity="0.88" stroke="#334155"/>'
-    '<circle cx="37" cy="328" r="9" fill="#3B82F6" fill-opacity="0.22"/><text x="33.5" y="331.5" fill="#60A5FA" font-size="9" font-family="JetBrains Mono,monospace" font-weight="800">R</text>'
-    '<circle cx="37" cy="350" r="9" fill="#38BDF8" fill-opacity="0.22"/><text x="33.8" y="353.5" fill="#38BDF8" font-size="9" font-family="JetBrains Mono,monospace" font-weight="800">F</text>'
-    '<circle cx="37" cy="372" r="9" fill="#10B981" fill-opacity="0.22"/><text x="33" y="375.5" fill="#34D399" font-size="9" font-family="JetBrains Mono,monospace" font-weight="800">M</text>'
+    '<circle cx="37" cy="328" r="9" fill="#3B82F6" fill-opacity="0.22"/><text x="33.5" y="331.5" fill="#60A5FA" font-size="9" font-family="Lexend,sans-serif" font-weight="800">R</text>'
+    '<circle cx="37" cy="350" r="9" fill="#38BDF8" fill-opacity="0.22"/><text x="33.8" y="353.5" fill="#38BDF8" font-size="9" font-family="Lexend,sans-serif" font-weight="800">F</text>'
+    '<circle cx="37" cy="372" r="9" fill="#10B981" fill-opacity="0.22"/><text x="33" y="375.5" fill="#34D399" font-size="9" font-family="Lexend,sans-serif" font-weight="800">M</text>'
     '<circle cx="37" cy="456" r="16" fill="#10B981" fill-opacity="0.1" stroke="#10B981" stroke-opacity="0.4"/>'
     '<circle cx="37" cy="456" r="6" fill="#34D399"/>'
     '</svg>'
@@ -211,7 +211,7 @@ SIDE_DECO_RIGHT_SVG = (
     '<rect x="12" y="182" width="50" height="56" rx="14" fill="#0F172A" fill-opacity="0.88" stroke="#334155"/>'
     '<path d="M20 222 L29 211 L37 216 L46 200 L54 194" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
     '<circle cx="54" cy="194" r="3" fill="#34D399"/>'
-    '<text x="23" y="232" fill="#94A3B8" font-size="7" font-family="JetBrains Mono,monospace" font-weight="700">Y2+%</text>'
+    '<text x="23" y="232" fill="#94A3B8" font-size="7" font-family="Lexend,sans-serif" font-weight="700">Y2+%</text>'
     '<rect x="16" y="302" width="42" height="92" rx="14" fill="#0F172A" fill-opacity="0.88" stroke="#334155"/>'
     '<circle cx="37" cy="318" r="4.5" fill="#3B82F6"/>'
     '<circle cx="37" cy="333" r="4.5" fill="#38BDF8"/>'
@@ -267,14 +267,14 @@ SEGMENT_BANNER_SVG = (
     '<rect x="4" y="4" width="352" height="147" rx="18" fill="url(#segBg)" stroke="#334155" stroke-opacity="0.7"/>'
     # 3 RFM input badges on left
     '<rect x="18" y="20" width="84" height="32" rx="9" fill="#0B1120" stroke="#3B82F6" stroke-opacity="0.6"/>'
-    '<circle cx="34" cy="36" r="7" fill="#3B82F6" fill-opacity="0.22"/><text x="30.5" y="39.5" fill="#60A5FA" font-size="9.5" font-family="JetBrains Mono,monospace" font-weight="800">R</text>'
-    '<text x="47" y="39.5" fill="#E2E8F0" font-size="9.5" font-family="Plus Jakarta Sans,sans-serif" font-weight="700">Recency</text>'
+    '<circle cx="34" cy="36" r="7" fill="#3B82F6" fill-opacity="0.22"/><text x="30.5" y="39.5" fill="#60A5FA" font-size="9.5" font-family="Lexend,sans-serif" font-weight="800">R</text>'
+    '<text x="47" y="39.5" fill="#E2E8F0" font-size="9.5" font-family="Lexend,sans-serif" font-weight="700">Recency</text>'
     '<rect x="18" y="61" width="84" height="32" rx="9" fill="#0B1120" stroke="#38BDF8" stroke-opacity="0.6"/>'
-    '<circle cx="34" cy="77" r="7" fill="#38BDF8" fill-opacity="0.22"/><text x="30.8" y="80.5" fill="#38BDF8" font-size="9.5" font-family="JetBrains Mono,monospace" font-weight="800">F</text>'
-    '<text x="47" y="80.5" fill="#E2E8F0" font-size="9.5" font-family="Plus Jakarta Sans,sans-serif" font-weight="700">Frequency</text>'
+    '<circle cx="34" cy="77" r="7" fill="#38BDF8" fill-opacity="0.22"/><text x="30.8" y="80.5" fill="#38BDF8" font-size="9.5" font-family="Lexend,sans-serif" font-weight="800">F</text>'
+    '<text x="47" y="80.5" fill="#E2E8F0" font-size="9.5" font-family="Lexend,sans-serif" font-weight="700">Frequency</text>'
     '<rect x="18" y="102" width="84" height="32" rx="9" fill="#0B1120" stroke="#10B981" stroke-opacity="0.6"/>'
-    '<circle cx="34" cy="118" r="7" fill="#10B981" fill-opacity="0.22"/><text x="30" y="121.5" fill="#34D399" font-size="9.5" font-family="JetBrains Mono,monospace" font-weight="800">M</text>'
-    '<text x="47" y="121.5" fill="#E2E8F0" font-size="9.5" font-family="Plus Jakarta Sans,sans-serif" font-weight="700">Monetary</text>'
+    '<circle cx="34" cy="118" r="7" fill="#10B981" fill-opacity="0.22"/><text x="30" y="121.5" fill="#34D399" font-size="9.5" font-family="Lexend,sans-serif" font-weight="800">M</text>'
+    '<text x="47" y="121.5" fill="#E2E8F0" font-size="9.5" font-family="Lexend,sans-serif" font-weight="700">Monetary</text>'
     # Connectors to 5x5 matrix
     '<path d="M102 36 C125 36 125 77 146 77" stroke="#3B82F6" stroke-width="1.6" stroke-dasharray="3 3"/>'
     '<path d="M102 77 L146 77" stroke="#38BDF8" stroke-width="1.8"/>'
@@ -302,11 +302,11 @@ SEGMENT_BANNER_SVG = (
     '<rect x="196" y="108" width="16" height="16" rx="4" fill="#D97706"/><rect x="215" y="108" width="16" height="16" rx="4" fill="#D97706"/>'
     '<rect x="234" y="108" width="16" height="16" rx="4" fill="#D97706"/>'
     # Right legend pills
-    '<rect x="272" y="24" width="72" height="18" rx="6" fill="#3B82F6" fill-opacity="0.22"/><circle cx="282" cy="33" r="3.5" fill="#3B82F6"/><text x="290" y="36" fill="#DBEAFE" font-size="8" font-family="Plus Jakarta Sans,sans-serif" font-weight="700">Champions</text>'
-    '<rect x="272" y="47" width="72" height="18" rx="6" fill="#38BDF8" fill-opacity="0.22"/><circle cx="282" cy="56" r="3.5" fill="#38BDF8"/><text x="290" y="59" fill="#E0F2FE" font-size="8" font-family="Plus Jakarta Sans,sans-serif" font-weight="700">Loyal</text>'
-    '<rect x="272" y="70" width="72" height="18" rx="6" fill="#10B981" fill-opacity="0.22"/><circle cx="282" cy="79" r="3.5" fill="#10B981"/><text x="290" y="82" fill="#D1FAE5" font-size="8" font-family="Plus Jakarta Sans,sans-serif" font-weight="700">Potential</text>'
-    '<rect x="272" y="93" width="72" height="18" rx="6" fill="#F59E0B" fill-opacity="0.22"/><circle cx="282" cy="102" r="3.5" fill="#F59E0B"/><text x="290" y="105" fill="#FEF3C7" font-size="8" font-family="Plus Jakarta Sans,sans-serif" font-weight="700">At Risk</text>'
-    '<rect x="272" y="116" width="72" height="18" rx="6" fill="#F43F5E" fill-opacity="0.22"/><circle cx="282" cy="125" r="3.5" fill="#F43F5E"/><text x="290" y="128" fill="#FFE4E6" font-size="8" font-family="Plus Jakarta Sans,sans-serif" font-weight="700">Lost</text>'
+    '<rect x="272" y="24" width="72" height="18" rx="6" fill="#3B82F6" fill-opacity="0.22"/><circle cx="282" cy="33" r="3.5" fill="#3B82F6"/><text x="290" y="36" fill="#DBEAFE" font-size="8" font-family="Lexend,sans-serif" font-weight="700">Champions</text>'
+    '<rect x="272" y="47" width="72" height="18" rx="6" fill="#38BDF8" fill-opacity="0.22"/><circle cx="282" cy="56" r="3.5" fill="#38BDF8"/><text x="290" y="59" fill="#E0F2FE" font-size="8" font-family="Lexend,sans-serif" font-weight="700">Loyal</text>'
+    '<rect x="272" y="70" width="72" height="18" rx="6" fill="#10B981" fill-opacity="0.22"/><circle cx="282" cy="79" r="3.5" fill="#10B981"/><text x="290" y="82" fill="#D1FAE5" font-size="8" font-family="Lexend,sans-serif" font-weight="700">Potential</text>'
+    '<rect x="272" y="93" width="72" height="18" rx="6" fill="#F59E0B" fill-opacity="0.22"/><circle cx="282" cy="102" r="3.5" fill="#F59E0B"/><text x="290" y="105" fill="#FEF3C7" font-size="8" font-family="Lexend,sans-serif" font-weight="700">At Risk</text>'
+    '<rect x="272" y="116" width="72" height="18" rx="6" fill="#F43F5E" fill-opacity="0.22"/><circle cx="282" cy="125" r="3.5" fill="#F43F5E"/><text x="290" y="128" fill="#FFE4E6" font-size="8" font-family="Lexend,sans-serif" font-weight="700">Lost</text>'
     '</svg>'
 )
 
@@ -323,7 +323,7 @@ VALIDATION_BANNER_SVG = (
     '<rect x="4" y="4" width="352" height="147" rx="18" fill="url(#valBg)" stroke="#334155" stroke-opacity="0.7"/>'
     # ROC Curve panel
     '<rect x="18" y="18" width="154" height="119" rx="14" fill="#090F1E" stroke="#1E293B"/>'
-    '<text x="30" y="34" fill="#94A3B8" font-size="8" font-family="JetBrains Mono,monospace" font-weight="700">ROC / AUC VALIDATION</text>'
+    '<text x="30" y="34" fill="#94A3B8" font-size="8" font-family="Lexend,sans-serif" font-weight="700">ROC / AUC VALIDATION</text>'
     '<line x1="34" y1="122" x2="154" y2="122" stroke="#334155" stroke-width="1.2"/>'
     '<line x1="34" y1="44" x2="34" y2="122" stroke="#334155" stroke-width="1.2"/>'
     '<line x1="34" y1="122" x2="154" y2="44" stroke="#475569" stroke-width="1.2" stroke-dasharray="3 3"/>'
@@ -331,19 +331,19 @@ VALIDATION_BANNER_SVG = (
     '<path d="M34 122 C44 68 82 48 154 44" stroke="#34D399" stroke-width="2.6" stroke-linecap="round"/>'
     '<circle cx="72" cy="64" r="4.5" fill="#10B981" stroke="#090F1E" stroke-width="2"/>'
     '<rect x="86" y="72" width="60" height="22" rx="7" fill="#064E3B" stroke="#10B981" stroke-opacity="0.5"/>'
-    '<text x="95" y="86" fill="#6EE7B7" font-size="9" font-family="JetBrains Mono,monospace" font-weight="700">Y1 → Y2</text>'
+    '<text x="95" y="86" fill="#6EE7B7" font-size="9" font-family="Lexend,sans-serif" font-weight="700">Y1 → Y2</text>'
     # Right side: Retention Bridge & Pareto card
     '<rect x="186" y="18" width="156" height="54" rx="13" fill="#0F172A" stroke="#334155"/>'
-    '<text x="198" y="35" fill="#94A3B8" font-size="8" font-family="Plus Jakarta Sans,sans-serif" font-weight="700">QUY LUẬT PARETO (20/80)</text>'
+    '<text x="198" y="35" fill="#94A3B8" font-size="8" font-family="Lexend,sans-serif" font-weight="700">QUY LUẬT PARETO (20/80)</text>'
     '<rect x="198" y="44" width="132" height="10" rx="5" fill="#1E293B"/>'
     '<rect x="198" y="44" width="94" height="10" rx="5" fill="#3B82F6"/>'
     '<rect x="296" y="44" width="34" height="10" rx="5" fill="#38BDF8" fill-opacity="0.45"/>'
-    '<text x="198" y="65" fill="#93C5FD" font-size="7.8" font-family="JetBrains Mono,monospace">VIP DRIVE MAJORITY Y2 REV</text>'
+    '<text x="198" y="65" fill="#93C5FD" font-size="7.8" font-family="Lexend,sans-serif">VIP DRIVE MAJORITY Y2 REV</text>'
     '<rect x="186" y="82" width="156" height="55" rx="13" fill="#0F172A" stroke="#334155"/>'
     '<circle cx="208" cy="109" r="13" fill="#3B82F6" fill-opacity="0.18"/>'
     '<path d="M203 112 L207 108 L210 111 L215 104" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
-    '<text x="228" y="104" fill="#F8FAFC" font-size="9.5" font-family="Plus Jakarta Sans,sans-serif" font-weight="700">Mô phỏng ngân sách</text>'
-    '<text x="228" y="119" fill="#94A3B8" font-size="8" font-family="Be Vietnam Pro,sans-serif">Tối ưu ROI theo từng nhóm</text>'
+    '<text x="228" y="104" fill="#F8FAFC" font-size="9.5" font-family="Lexend,sans-serif" font-weight="700">Mô phỏng ngân sách</text>'
+    '<text x="228" y="119" fill="#94A3B8" font-size="8" font-family="Nunito,sans-serif">Tối ưu ROI theo từng nhóm</text>'
     '</svg>'
 )
 
@@ -363,15 +363,15 @@ CRM360_BANNER_SVG = (
     '<circle cx="84" cy="72" r="7" fill="#93C5FD"/>'
     '<path d="M72 90 C72 83 96 83 96 90" stroke="#93C5FD" stroke-width="2.5" stroke-linecap="round"/>'
     # Orbiting nodes
-    '<circle cx="122" cy="48" r="7" fill="#10B981"/><text x="119" y="51" fill="#FFFFFF" font-size="8" font-family="JetBrains Mono,monospace" font-weight="800">R</text>'
-    '<circle cx="132" cy="96" r="7" fill="#3B82F6"/><text x="129" y="99" fill="#FFFFFF" font-size="8" font-family="JetBrains Mono,monospace" font-weight="800">F</text>'
-    '<circle cx="44" cy="48" r="7" fill="#F59E0B"/><text x="40.5" y="51" fill="#FFFFFF" font-size="8" font-family="JetBrains Mono,monospace" font-weight="800">M</text>'
+    '<circle cx="122" cy="48" r="7" fill="#10B981"/><text x="119" y="51" fill="#FFFFFF" font-size="8" font-family="Lexend,sans-serif" font-weight="800">R</text>'
+    '<circle cx="132" cy="96" r="7" fill="#3B82F6"/><text x="129" y="99" fill="#FFFFFF" font-size="8" font-family="Lexend,sans-serif" font-weight="800">F</text>'
+    '<circle cx="44" cy="48" r="7" fill="#F59E0B"/><text x="40.5" y="51" fill="#FFFFFF" font-size="8" font-family="Lexend,sans-serif" font-weight="800">M</text>'
     # Right profile card preview
     '<rect x="160" y="20" width="182" height="115" rx="14" fill="#090F1E" stroke="#334155"/>'
     '<rect x="174" y="34" width="34" height="34" rx="10" fill="#1E3A8A"/>'
     '<path d="M185 45 L189 45 C190 45 190.5 45.8 190.8 47 L191.5 50 C191.7 50.8 191.2 51.4 190.5 51.8 L189.2 52.6 C190.3 54.6 191.8 56.1 193.8 57.2 L194.6 55.9 C195 55.2 195.6 54.7 196.4 54.9 L199.4 55.6 C200.6 55.9 201.4 56.4 201.4 57.4 L201.4 61 C201.4 62 200.5 62.8 199.4 62.7 C190.2 62 183 54.8 182.3 45.6 C182.2 44.5 183 43.6 184 43.6 Z" fill="#60A5FA" transform="translate(-1,-2) scale(0.95)"/>'
-    '<text x="218" y="47" fill="#F8FAFC" font-size="10" font-family="Plus Jakarta Sans,sans-serif" font-weight="700">Customer 360°</text>'
-    '<text x="218" y="61" fill="#34D399" font-size="8.2" font-family="JetBrains Mono,monospace" font-weight="700">SĐT • RFM • HISTORY</text>'
+    '<text x="218" y="47" fill="#F8FAFC" font-size="10" font-family="Lexend,sans-serif" font-weight="700">Customer 360°</text>'
+    '<text x="218" y="61" fill="#34D399" font-size="8.2" font-family="Lexend,sans-serif" font-weight="700">SĐT • RFM • HISTORY</text>'
     '<rect x="174" y="80" width="154" height="18" rx="6" fill="#131F36"/>'
     '<rect x="180" y="86" width="82" height="6" rx="3" fill="#3B82F6"/>'
     '<rect x="272" y="86" width="48" height="6" rx="3" fill="#10B981"/>'
@@ -394,11 +394,11 @@ DATA_VAULT_SVG = (
     '<rect x="4" y="4" width="352" height="147" rx="18" fill="url(#vaultBg)" stroke="#334155" stroke-opacity="0.7"/>'
     # File chips left
     '<rect x="20" y="24" width="76" height="28" rx="8" fill="#090F1E" stroke="#38BDF8" stroke-opacity="0.55"/>'
-    '<text x="38" y="41.5" fill="#7DD3FC" font-size="10" font-family="JetBrains Mono,monospace" font-weight="700">.CSV</text>'
+    '<text x="38" y="41.5" fill="#7DD3FC" font-size="10" font-family="Lexend,sans-serif" font-weight="700">.CSV</text>'
     '<rect x="20" y="63" width="76" height="28" rx="8" fill="#090F1E" stroke="#10B981" stroke-opacity="0.55"/>'
-    '<text x="34" y="80.5" fill="#6EE7B7" font-size="10" font-family="JetBrains Mono,monospace" font-weight="700">.XLSX</text>'
+    '<text x="34" y="80.5" fill="#6EE7B7" font-size="10" font-family="Lexend,sans-serif" font-weight="700">.XLSX</text>'
     '<rect x="20" y="102" width="76" height="28" rx="8" fill="#090F1E" stroke="#A78BFA" stroke-opacity="0.55"/>'
-    '<text x="38" y="119.5" fill="#C4B5FD" font-size="10" font-family="JetBrains Mono,monospace" font-weight="700">.ZIP</text>'
+    '<text x="38" y="119.5" fill="#C4B5FD" font-size="10" font-family="Lexend,sans-serif" font-weight="700">.ZIP</text>'
     # Flow arrows into shield
     '<path d="M96 38 L142 74" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="3 3"/>'
     '<path d="M96 77 L142 77" stroke="#10B981" stroke-width="1.8"/>'
@@ -406,7 +406,7 @@ DATA_VAULT_SVG = (
     # Center Audit Shield
     '<path d="M180 30 L214 44 V78 C214 102 199 118 180 126 C161 118 146 102 146 78 V44 L180 30 Z" fill="url(#shieldGrad)" fill-opacity="0.22" stroke="#38BDF8" stroke-width="2"/>'
     '<path d="M169 78 L177 86 L193 68" stroke="#67E8F9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>'
-    '<text x="155" y="142" fill="#94A3B8" font-size="7.5" font-family="JetBrains Mono,monospace" font-weight="700">6-STEP AUDIT</text>'
+    '<text x="155" y="142" fill="#94A3B8" font-size="7.5" font-family="Lexend,sans-serif" font-weight="700">6-STEP AUDIT</text>'
     # Flow arrow to clean DB cylinder
     '<path d="M216 77 L254 77" stroke="#34D399" stroke-width="2"/>'
     '<polygon points="254,73 262,77 254,81" fill="#34D399"/>'
@@ -415,7 +415,7 @@ DATA_VAULT_SVG = (
     '<path d="M268 48 V108 C268 114 283 119 302 119 C321 119 336 114 336 108 V48" fill="#0F172A" stroke="#60A5FA" stroke-width="1.6"/>'
     '<path d="M268 68 C268 74 283 79 302 79 C321 79 336 74 336 68" stroke="#38BDF8" stroke-opacity="0.6" stroke-width="1.4"/>'
     '<path d="M268 88 C268 94 283 99 302 99 C321 99 336 94 336 88" stroke="#34D399" stroke-opacity="0.6" stroke-width="1.4"/>'
-    '<text x="281" y="136" fill="#6EE7B7" font-size="8" font-family="JetBrains Mono,monospace" font-weight="700">CLEAN DB</text>'
+    '<text x="281" y="136" fill="#6EE7B7" font-size="8" font-family="Lexend,sans-serif" font-weight="700">CLEAN DB</text>'
     '</svg>'
 )
 
@@ -458,9 +458,166 @@ UPLOAD_WELCOME_SVG = (
     '<rect x="12" y="16" width="166" height="98" rx="20" fill="#0F172A" stroke="#334155" stroke-dasharray="5 5" stroke-width="1.5"/>'
     '<circle cx="95" cy="58" r="26" fill="#1E3A8A" fill-opacity="0.4" stroke="#3B82F6" stroke-width="1.6"/>'
     '<path d="M95 70 V48 M86 56 L95 47 L104 56" stroke="#60A5FA" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>'
-    '<rect x="46" y="94" width="28" height="11" rx="5.5" fill="#1E293B"/><text x="51" y="102" fill="#7DD3FC" font-size="6.8" font-family="JetBrains Mono,monospace" font-weight="700">CSV</text>'
-    '<rect x="81" y="94" width="28" height="11" rx="5.5" fill="#1E293B"/><text x="85" y="102" fill="#6EE7B7" font-size="6.8" font-family="JetBrains Mono,monospace" font-weight="700">XLSX</text>'
-    '<rect x="116" y="94" width="28" height="11" rx="5.5" fill="#1E293B"/><text x="122" y="102" fill="#C4B5FD" font-size="6.8" font-family="JetBrains Mono,monospace" font-weight="700">ZIP</text>'
+    '<rect x="46" y="94" width="28" height="11" rx="5.5" fill="#1E293B"/><text x="51" y="102" fill="#7DD3FC" font-size="6.8" font-family="Lexend,sans-serif" font-weight="700">CSV</text>'
+    '<rect x="81" y="94" width="28" height="11" rx="5.5" fill="#1E293B"/><text x="85" y="102" fill="#6EE7B7" font-size="6.8" font-family="Lexend,sans-serif" font-weight="700">XLSX</text>'
+    '<rect x="116" y="94" width="28" height="11" rx="5.5" fill="#1E293B"/><text x="122" y="102" fill="#C4B5FD" font-size="6.8" font-family="Lexend,sans-serif" font-weight="700">ZIP</text>'
+    '</svg>'
+)
+
+INTRO_WEB_SVG = (
+    '<svg viewBox="0 0 380 235" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:375px;height:auto;display:block;">'
+    '<defs>'
+    '<linearGradient id="iwFrame" x1="0" y1="0" x2="380" y2="235" gradientUnits="userSpaceOnUse">'
+    '<stop offset="0%" stop-color="#1E293B" stop-opacity="0.9"/><stop offset="100%" stop-color="#0B1325" stop-opacity="0.96"/>'
+    '</linearGradient>'
+    '<linearGradient id="iwHalo" x1="0" y1="0" x2="1" y2="1">'
+    '<stop offset="0%" stop-color="#818CF8" stop-opacity="0.32"/><stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>'
+    '</linearGradient>'
+    '<linearGradient id="iwWave" x1="0" y1="120" x2="0" y2="196" gradientUnits="userSpaceOnUse">'
+    '<stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.32"/><stop offset="100%" stop-color="#5EEAD4" stop-opacity="0"/>'
+    '</linearGradient>'
+    '<linearGradient id="iwBtn" x1="0" y1="0" x2="1" y2="0">'
+    '<stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#818CF8"/>'
+    '</linearGradient>'
+    '</defs>'
+    '<rect x="8" y="8" width="364" height="219" rx="24" fill="url(#iwFrame)" stroke="#334155" stroke-opacity="0.65" stroke-width="1.2"/>'
+    '<circle cx="320" cy="48" r="54" fill="url(#iwHalo)"/>'
+    '<circle cx="58" cy="192" r="42" fill="#5EEAD4" fill-opacity="0.09"/>'
+    '<rect x="24" y="24" width="332" height="187" rx="18" fill="#0B1222" stroke="#334155" stroke-opacity="0.7"/>'
+    '<rect x="24" y="24" width="332" height="30" rx="18" fill="#131E35"/>'
+    '<rect x="24" y="42" width="332" height="12" fill="#131E35"/>'
+    '<circle cx="43" cy="39" r="4" fill="#FDA4AF"/><circle cx="57" cy="39" r="4" fill="#FCD34D"/><circle cx="71" cy="39" r="4" fill="#6EE7B7"/>'
+    '<rect x="92" y="33" width="142" height="12" rx="6" fill="#0B1222" stroke="#334155" stroke-width="0.8"/>'
+    '<text x="104" y="41.5" fill="#94A3B8" font-size="7.5" font-family="Nunito,sans-serif" font-weight="600">rfm-enterprise-crm.app</text>'
+    '<rect x="284" y="32" width="58" height="14" rx="7" fill="url(#iwBtn)" fill-opacity="0.24" stroke="#7DD3FC" stroke-opacity="0.45"/>'
+    '<text x="295" y="41.5" fill="#BAE6FD" font-size="7.2" font-family="Lexend,sans-serif" font-weight="600">ONLINE</text>'
+    '<rect x="38" y="66" width="96" height="56" rx="12" fill="#131F36" stroke="#38BDF8" stroke-opacity="0.32"/>'
+    '<circle cx="56" cy="84" r="9" fill="#38BDF8" fill-opacity="0.2"/>'
+    '<circle cx="56" cy="82" r="3" fill="#7DD3FC"/><path d="M51 89 C51 86.2 61 86.2 61 89" stroke="#7DD3FC" stroke-width="1.5" stroke-linecap="round"/>'
+    '<text x="70" y="83" fill="#94A3B8" font-size="7.2" font-family="Nunito,sans-serif" font-weight="600">Khách hàng</text>'
+    '<text x="70" y="95" fill="#F8FAFC" font-size="10.5" font-family="Lexend,sans-serif" font-weight="700">5.833 KH</text>'
+    '<rect x="48" y="106" width="76" height="5" rx="2.5" fill="#0B1222"/><rect x="48" y="106" width="56" height="5" rx="2.5" fill="#38BDF8"/>'
+    '<rect x="142" y="66" width="96" height="56" rx="12" fill="#131F36" stroke="#818CF8" stroke-opacity="0.32"/>'
+    '<circle cx="160" cy="84" r="9" fill="#818CF8" fill-opacity="0.22"/>'
+    '<path d="M156 86 L159 83 L161.5 85 L165 80.5" stroke="#A5B4FC" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>'
+    '<text x="174" y="83" fill="#94A3B8" font-size="7.2" font-family="Nunito,sans-serif" font-weight="600">Độ chính xác</text>'
+    '<text x="174" y="95" fill="#F8FAFC" font-size="10.5" font-family="Lexend,sans-serif" font-weight="700">AUC 0.78</text>'
+    '<rect x="152" y="106" width="76" height="5" rx="2.5" fill="#0B1222"/><rect x="152" y="106" width="60" height="5" rx="2.5" fill="#818CF8"/>'
+    '<rect x="246" y="66" width="96" height="56" rx="12" fill="#131F36" stroke="#34D399" stroke-opacity="0.32"/>'
+    '<circle cx="264" cy="84" r="9" fill="#34D399" fill-opacity="0.2"/>'
+    '<path d="M260.5 84 L263 86.5 L268 81.5" stroke="#6EE7B7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+    '<text x="278" y="83" fill="#94A3B8" font-size="7.2" font-family="Nunito,sans-serif" font-weight="600">VIP Quay lại</text>'
+    '<text x="278" y="95" fill="#6EE7B7" font-size="10.5" font-family="Lexend,sans-serif" font-weight="700">91.3%</text>'
+    '<rect x="256" y="106" width="76" height="5" rx="2.5" fill="#0B1222"/><rect x="256" y="106" width="69" height="5" rx="2.5" fill="#34D399"/>'
+    '<rect x="38" y="132" width="304" height="68" rx="13" fill="#0E172B" stroke="#1E293B"/>'
+    '<text x="52" y="149" fill="#CBD5E1" font-size="8.2" font-family="Lexend,sans-serif" font-weight="600">Hành trình tự động hóa dữ liệu CRM</text>'
+    '<path d="M52 188 C86 184 102 162 142 166 C182 170 202 148 248 152 C282 155 304 140 328 138 L328 192 L52 192 Z" fill="url(#iwWave)"/>'
+    '<path d="M52 188 C86 184 102 162 142 166 C182 170 202 148 248 152 C282 155 304 140 328 138" stroke="#5EEAD4" stroke-width="2.4" stroke-linecap="round"/>'
+    '<circle cx="142" cy="166" r="3.8" fill="#0B1222" stroke="#7DD3FC" stroke-width="2"/>'
+    '<circle cx="248" cy="152" r="3.8" fill="#0B1222" stroke="#A5B4FC" stroke-width="2"/>'
+    '<circle cx="328" cy="138" r="4.5" fill="#5EEAD4" stroke="#0B1222" stroke-width="2"/>'
+    '</svg>'
+)
+
+FEAT_CLEAN_SVG = (
+    '<svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">'
+    '<defs>'
+    '<linearGradient id="fcBg" x1="0" y1="0" x2="56" y2="56" gradientUnits="userSpaceOnUse">'
+    '<stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/><stop offset="100%" stop-color="#6366F1" stop-opacity="0.16"/>'
+    '</linearGradient>'
+    '</defs>'
+    '<rect x="2" y="2" width="52" height="52" rx="16" fill="url(#fcBg)" stroke="#7DD3FC" stroke-opacity="0.4" stroke-width="1.2"/>'
+    '<path d="M16 17 H40 L31 28.5 V38 L25 41 V28.5 L16 17 Z" fill="#38BDF8" fill-opacity="0.2" stroke="#7DD3FC" stroke-width="1.9" stroke-linejoin="round"/>'
+    '<circle cx="40" cy="39" r="8" fill="#0F172A" stroke="#5EEAD4" stroke-width="1.5"/>'
+    '<path d="M37 39 L39 41 L43 37" stroke="#5EEAD4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+    '</svg>'
+)
+
+FEAT_RFM_SVG = (
+    '<svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">'
+    '<defs>'
+    '<linearGradient id="frBg" x1="0" y1="0" x2="56" y2="56" gradientUnits="userSpaceOnUse">'
+    '<stop offset="0%" stop-color="#818CF8" stop-opacity="0.28"/><stop offset="100%" stop-color="#34D399" stop-opacity="0.16"/>'
+    '</linearGradient>'
+    '</defs>'
+    '<rect x="2" y="2" width="52" height="52" rx="16" fill="url(#frBg)" stroke="#A5B4FC" stroke-opacity="0.4" stroke-width="1.2"/>'
+    '<circle cx="28" cy="28" r="14" stroke="#818CF8" stroke-opacity="0.45" stroke-width="1.6" stroke-dasharray="3 3"/>'
+    '<circle cx="28" cy="28" r="7" fill="#1E293B" stroke="#A5B4FC" stroke-width="1.8"/>'
+    '<circle cx="28" cy="14" r="4" fill="#60A5FA"/>'
+    '<circle cx="40" cy="34" r="4" fill="#5EEAD4"/>'
+    '<circle cx="16" cy="34" r="4" fill="#FCD34D"/>'
+    '</svg>'
+)
+
+FEAT_ACTION_SVG = (
+    '<svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">'
+    '<defs>'
+    '<linearGradient id="faBg" x1="0" y1="0" x2="56" y2="56" gradientUnits="userSpaceOnUse">'
+    '<stop offset="0%" stop-color="#34D399" stop-opacity="0.26"/><stop offset="100%" stop-color="#38BDF8" stop-opacity="0.16"/>'
+    '</linearGradient>'
+    '</defs>'
+    '<rect x="2" y="2" width="52" height="52" rx="16" fill="url(#faBg)" stroke="#6EE7B7" stroke-opacity="0.4" stroke-width="1.2"/>'
+    '<rect x="14" y="15" width="28" height="26" rx="7" fill="#0F172A" stroke="#6EE7B7" stroke-width="1.7"/>'
+    '<rect x="19" y="29" width="4.5" height="7" rx="2" fill="#7DD3FC"/>'
+    '<rect x="25.8" y="24" width="4.5" height="12" rx="2" fill="#A5B4FC"/>'
+    '<rect x="32.5" y="20" width="4.5" height="16" rx="2" fill="#6EE7B7"/>'
+    '</svg>'
+)
+
+BUDGET_SIM_SVG = (
+    '<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">'
+    '<defs>'
+    '<linearGradient id="bsBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">'
+    '<stop offset="0%" stop-color="#38BDF8" stop-opacity="0.24"/><stop offset="100%" stop-color="#818CF8" stop-opacity="0.2"/>'
+    '</linearGradient>'
+    '</defs>'
+    '<rect x="2" y="2" width="60" height="60" rx="18" fill="url(#bsBg)" stroke="#7DD3FC" stroke-opacity="0.42" stroke-width="1.2"/>'
+    '<circle cx="28" cy="34" r="14" fill="#0F172A" stroke="#38BDF8" stroke-width="2.2"/>'
+    '<path d="M28 20 A14 14 0 0 1 42 34 H28 Z" fill="#818CF8" fill-opacity="0.72"/>'
+    '<path d="M28 34 L38 44 A14 14 0 0 1 16 41 Z" fill="#5EEAD4" fill-opacity="0.58"/>'
+    '<circle cx="46" cy="20" r="9" fill="#064E3B" stroke="#6EE7B7" stroke-width="1.6"/>'
+    '<text x="42.5" y="23.5" fill="#A7F3D0" font-size="10.5" font-family="Lexend,sans-serif" font-weight="700">£</text>'
+    '</svg>'
+)
+
+CHART_TREND_SVG = (
+    '<svg width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">'
+    '<defs>'
+    '<linearGradient id="ctBg" x1="0" y1="0" x2="52" y2="52" gradientUnits="userSpaceOnUse">'
+    '<stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/><stop offset="100%" stop-color="#5EEAD4" stop-opacity="0.16"/>'
+    '</linearGradient>'
+    '</defs>'
+    '<rect x="2" y="2" width="48" height="48" rx="14" fill="url(#ctBg)" stroke="#7DD3FC" stroke-opacity="0.38" stroke-width="1.1"/>'
+    '<path d="M12 35 L20 27 L27 30 L39 17" stroke="#5EEAD4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
+    '<polyline points="32 17 39 17 39 24" stroke="#5EEAD4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
+    '<circle cx="20" cy="27" r="2.6" fill="#0F172A" stroke="#7DD3FC" stroke-width="1.8"/>'
+    '<circle cx="27" cy="30" r="2.6" fill="#0F172A" stroke="#7DD3FC" stroke-width="1.8"/>'
+    '</svg>'
+)
+
+RFM_PILLARS_SVG = (
+    '<svg viewBox="0 0 360 110" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:350px;height:auto;display:block;">'
+    '<defs>'
+    '<linearGradient id="rpFrame" x1="0" y1="0" x2="360" y2="110" gradientUnits="userSpaceOnUse">'
+    '<stop offset="0%" stop-color="#131E35"/><stop offset="100%" stop-color="#0B1222"/>'
+    '</linearGradient>'
+    '</defs>'
+    '<rect x="2" y="2" width="356" height="106" rx="16" fill="url(#rpFrame)" stroke="#334155" stroke-opacity="0.65"/>'
+    '<rect x="14" y="16" width="102" height="78" rx="12" fill="#0F172A" stroke="#60A5FA" stroke-opacity="0.4"/>'
+    '<circle cx="34" cy="37" r="11" fill="#3B82F6" fill-opacity="0.2"/><text x="29.5" y="41" fill="#93C5FD" font-size="11" font-family="Lexend,sans-serif" font-weight="700">R</text>'
+    '<text x="51" y="36" fill="#F1F5F9" font-size="9.5" font-family="Lexend,sans-serif" font-weight="600">Recency</text>'
+    '<text x="51" y="48" fill="#94A3B8" font-size="7.6" font-family="Nunito,sans-serif">Độ gần nhất</text>'
+    '<text x="23" y="76" fill="#BAE6FD" font-size="7.8" font-family="Nunito,sans-serif">Mua càng gần → điểm cao</text>'
+    '<rect x="129" y="16" width="102" height="78" rx="12" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.4"/>'
+    '<circle cx="149" cy="37" r="11" fill="#38BDF8" fill-opacity="0.2"/><text x="145" y="41" fill="#7DD3FC" font-size="11" font-family="Lexend,sans-serif" font-weight="700">F</text>'
+    '<text x="166" y="36" fill="#F1F5F9" font-size="9.5" font-family="Lexend,sans-serif" font-weight="600">Frequency</text>'
+    '<text x="166" y="48" fill="#94A3B8" font-size="7.6" font-family="Nunito,sans-serif">Tần suất mua</text>'
+    '<text x="138" y="76" fill="#BAE6FD" font-size="7.8" font-family="Nunito,sans-serif">Số đơn nhiều → trung thành</text>'
+    '<rect x="244" y="16" width="102" height="78" rx="12" fill="#0F172A" stroke="#5EEAD4" stroke-opacity="0.4"/>'
+    '<circle cx="264" cy="37" r="11" fill="#10B981" fill-opacity="0.2"/><text x="258.5" y="41" fill="#6EE7B7" font-size="11" font-family="Lexend,sans-serif" font-weight="700">M</text>'
+    '<text x="281" y="36" fill="#F1F5F9" font-size="9.5" font-family="Lexend,sans-serif" font-weight="600">Monetary</text>'
+    '<text x="281" y="48" fill="#94A3B8" font-size="7.6" font-family="Nunito,sans-serif">Giá trị chi</text>'
+    '<text x="253" y="76" fill="#A7F3D0" font-size="7.8" font-family="Nunito,sans-serif">Chi tiêu lớn → đóng góp cao</text>'
     '</svg>'
 )
 
@@ -492,26 +649,27 @@ SEG_ICONS = {
 st.markdown(
     """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Nunito:wght@400;500;600;700&display=swap');
 
 :root {
-    --font-display: 'Plus Jakarta Sans', 'Be Vietnam Pro', -apple-system, sans-serif;
-    --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-    --bg-base: #060B16;
-    --bg-card: rgba(15, 23, 42, 0.78);
-    --bg-elevated: #0F172A;
-    --border-subtle: rgba(148, 163, 184, 0.14);
-    --border-bright: rgba(96, 165, 250, 0.42);
-    --text-primary: #F8FAFC;
+    --font-display: 'Lexend', 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: 'Nunito', 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-num: 'Lexend', 'Nunito', -apple-system, sans-serif;
+    --bg-base: #080E1E;
+    --bg-card: rgba(17, 26, 46, 0.82);
+    --bg-elevated: #111C33;
+    --border-subtle: rgba(148, 163, 184, 0.16);
+    --border-bright: rgba(125, 211, 252, 0.42);
+    --text-primary: #F1F5F9;
     --text-secondary: #94A3B8;
-    --accent-blue: #3B82F6;
+    --accent-blue: #60A5FA;
     --accent-cyan: #38BDF8;
-    --accent-emerald: #10B981;
+    --accent-mint: #5EEAD4;
 }
 
 html, body, [class*="css"] {
     font-family: var(--font-body) !important;
+    font-size: 16px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
@@ -519,10 +677,11 @@ html, body, [class*="css"] {
 .stApp {
     background-color: var(--bg-base) !important;
     background-image:
-        radial-gradient(ellipse 75% 45% at 10% -5%, rgba(37, 99, 235, 0.18), transparent 60%),
-        radial-gradient(ellipse 60% 40% at 92% 8%, rgba(6, 182, 212, 0.12), transparent 55%),
-        radial-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px) !important;
-    background-size: 100% 100%, 100% 100%, 26px 26px !important;
+        radial-gradient(ellipse 75% 45% at 10% -5%, rgba(56, 189, 248, 0.15), transparent 60%),
+        radial-gradient(ellipse 65% 42% at 92% 6%, rgba(129, 140, 248, 0.15), transparent 56%),
+        radial-gradient(ellipse 50% 35% at 50% 95%, rgba(45, 212, 191, 0.08), transparent 60%),
+        radial-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px) !important;
+    background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px !important;
     color: var(--text-primary) !important;
 }
 
@@ -534,375 +693,93 @@ button[data-testid="collapsedControl"],
 }
 
 .block-container {
-    padding-top: 1.15rem !important;
-    padding-bottom: 2.8rem !important;
-    max-width: 1360px !important;
+    padding-top: 1.25rem !important;
+    padding-bottom: 3rem !important;
+    max-width: 1380px !important;
+}
+
+/* Native Streamlit Widget Typography (larger & gentler) */
+label, .stMarkdown p, .stSelectbox label, .stTextInput label, .stNumberInput label, .stRadio label {
+    font-family: var(--font-body) !important;
+    font-size: 0.96rem !important;
+}
+.stCaption, small {
+    font-size: 0.86rem !important;
 }
 
 /* Glass Containers */
 div[data-testid="stVerticalBlockBorderWrapper"] {
-    background: linear-gradient(180deg, rgba(17, 25, 44, 0.88) 0%, rgba(11, 18, 34, 0.92) 100%) !important;
+    background: linear-gradient(180deg, rgba(18, 27, 48, 0.88) 0%, rgba(12, 20, 38, 0.92) 100%) !important;
     border: 1px solid var(--border-subtle) !important;
-    border-radius: 18px !important;
-    padding: 20px 24px !important;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+    border-radius: 20px !important;
+    padding: 22px 26px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
     backdrop-filter: blur(12px);
 }
 
 /* Top Navigation Bar */
 .crm-topbar {
-    background: linear-gradient(90deg, rgba(15, 23, 42, 0.92) 0%, rgba(17, 24, 39, 0.88) 100%);
-    border: 1px solid rgba(148, 163, 184, 0.16);
-    border-radius: 18px;
-    padding: 12px 22px;
+    background: linear-gradient(90deg, rgba(17, 26, 46, 0.92) 0%, rgba(20, 30, 54, 0.88) 100%);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 20px;
+    padding: 14px 24px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 14px;
-    margin-bottom: 14px;
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    margin-bottom: 16px;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
-.crm-brand { display: flex; align-items: center; gap: 13px; }
+.crm-brand { display: flex; align-items: center; gap: 14px; }
 .crm-brand-title {
     font-family: var(--font-display);
-    font-size: 1.16rem;
-    font-weight: 800;
-    color: #FFFFFF;
-    letter-spacing: -0.025em;
-    line-height: 1.15;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #F8FAFC;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
 }
 .crm-ver-tag {
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    font-weight: 700;
-    color: #93C5FD;
-    background: rgba(59, 130, 246, 0.18);
-    border: 1px solid rgba(59, 130, 246, 0.35);
-    padding: 2px 7px;
-    border-radius: 6px;
-    letter-spacing: 0.02em;
+    font-family: var(--font-num);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #BAE6FD;
+    background: rgba(56, 189, 248, 0.16);
+    border: 1px solid rgba(125, 211, 252, 0.35);
+    padding: 2px 9px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
 }
-.crm-brand-sub { font-size: 0.77rem; color: #94A3B8; font-weight: 500; margin-top: 2px; }
-.crm-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.crm-brand-sub { font-size: 0.88rem; color: #94A3B8; font-weight: 500; margin-top: 2px; }
+.crm-badges { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .crm-pill {
-    display: inline-flex; align-items: center; gap: 7px;
-    background: rgba(30, 41, 59, 0.8); color: #CBD5E1;
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(30, 41, 59, 0.72); color: #E2E8F0;
     border: 1px solid rgba(148, 163, 184, 0.22);
-    border-radius: 999px; padding: 6px 13px; font-size: 0.76rem; font-weight: 600;
+    border-radius: 999px; padding: 7px 15px; font-size: 0.85rem; font-weight: 600;
 }
 .crm-pill-live {
-    background: rgba(16, 185, 129, 0.12);
-    color: #6EE7B7;
-    border-color: rgba(16, 185, 129, 0.38);
-    font-family: var(--font-mono);
-    font-size: 0.73rem;
+    background: rgba(45, 212, 191, 0.12);
+    color: #5EEAD4;
+    border-color: rgba(94, 234, 212, 0.36);
+    font-family: var(--font-num);
+    font-size: 0.84rem;
+    font-variant-numeric: tabular-nums;
 }
 @keyframes pulseDot {
     0%, 100% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(1.35); opacity: 0.65; }
+    50% { transform: scale(1.32); opacity: 0.65; }
 }
 .crm-dot {
-    width: 7px; height: 7px; border-radius: 50%;
-    background: #10B981;
-    box-shadow: 0 0 10px #10B981;
-    animation: pulseDot 2s ease-in-out infinite;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #2DD4BF;
+    box-shadow: 0 0 10px #2DD4BF;
+    animation: pulseDot 2.2s ease-in-out infinite;
 }
-
-/* Hero Banner (Tab 1) & Section Banners (Tabs 2-5) */
-.crm-hero {
-    background: linear-gradient(125deg, rgba(15, 23, 42, 0.96) 0%, rgba(23, 37, 84, 0.92) 55%, rgba(12, 25, 48, 0.96) 100%);
-    border: 1px solid rgba(59, 130, 246, 0.34);
-    border-radius: 22px;
-    padding: 26px 32px;
-    margin-bottom: 18px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 28px;
-    flex-wrap: wrap;
-    position: relative;
-    overflow: hidden;
-    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-.crm-section-banner {
-    background: linear-gradient(120deg, rgba(15, 23, 42, 0.95) 0%, rgba(20, 32, 66, 0.9) 60%, rgba(11, 18, 34, 0.95) 100%);
-    border: 1px solid rgba(148, 163, 184, 0.2);
-    border-radius: 20px;
-    padding: 20px 26px;
-    margin-bottom: 18px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 24px;
-    flex-wrap: wrap;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
-.hero-left { flex: 1.3; min-width: 280px; }
-.hero-right { flex: 0.95; min-width: 250px; display: flex; justify-content: flex-end; }
-.hero-chip {
-    display: inline-flex; align-items: center; gap: 6px;
-    background: rgba(59, 130, 246, 0.18); color: #93C5FD;
-    border: 1px solid rgba(96, 165, 250, 0.36);
-    font-family: var(--font-mono);
-    font-size: 0.71rem; font-weight: 700;
-    padding: 4px 12px; border-radius: 999px;
-    margin-bottom: 11px; text-transform: uppercase; letter-spacing: 0.06em;
-}
-.hero-h1 {
-    font-family: var(--font-display);
-    font-size: 1.92rem; font-weight: 800; color: #FFFFFF;
-    margin: 0 0 10px 0; line-height: 1.18; letter-spacing: -0.03em;
-}
-.hero-h1 span.grad-text {
-    background: linear-gradient(90deg, #60A5FA 0%, #38BDF8 50%, #34D399 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-.banner-h2 {
-    font-family: var(--font-display);
-    font-size: 1.48rem; font-weight: 800; color: #FFFFFF;
-    margin: 0 0 8px 0; line-height: 1.22; letter-spacing: -0.025em;
-}
-.hero-p { font-size: 0.92rem; color: #CBD5E1; margin: 0 0 15px 0; line-height: 1.62; max-width: 640px; }
-.hero-tags { display: flex; gap: 8px; flex-wrap: wrap; }
-.hero-tag-item {
-    background: rgba(9, 15, 30, 0.76); border: 1px solid rgba(148, 163, 184, 0.22);
-    color: #E2E8F0; font-size: 0.76rem; font-weight: 600;
-    padding: 6px 12px; border-radius: 10px;
-}
-
-/* 5-Step Pipeline Visual Strip */
-.pipeline-strip {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 10px;
-    margin-bottom: 18px;
-}
-@media (max-width: 980px) {
-    .pipeline-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-.pipe-step {
-    background: rgba(15, 23, 42, 0.8);
-    border: 1px solid rgba(148, 163, 184, 0.14);
-    border-radius: 14px;
-    padding: 12px 14px;
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    position: relative;
-    transition: border-color 0.2s ease, transform 0.2s ease;
-}
-.pipe-step:hover { border-color: rgba(96, 165, 250, 0.45); transform: translateY(-2px); }
-.pipe-num {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 800;
-    width: 28px; height: 28px;
-    border-radius: 9px;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-}
-.pipe-title { font-family: var(--font-display); font-size: 0.82rem; font-weight: 700; color: #F8FAFC; line-height: 1.2; }
-.pipe-sub { font-size: 0.71rem; color: #94A3B8; margin-top: 2px; line-height: 1.3; }
-
-/* KPI Cards */
-.crm-kpi {
-    background: linear-gradient(180deg, rgba(17, 25, 44, 0.9) 0%, rgba(11, 18, 34, 0.94) 100%);
-    border: 1px solid var(--border-subtle);
-    border-radius: 16px;
-    padding: 18px 20px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
-    height: 100%;
-}
-.crm-kpi:hover {
-    transform: translateY(-3px);
-    border-color: var(--border-bright);
-    box-shadow: 0 14px 32px rgba(37, 99, 235, 0.22);
-}
-.kpi-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-.kpi-icon-box {
-    width: 44px; height: 44px; border-radius: 13px;
-    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-}
-.kpi-label { font-size: 0.76rem; font-weight: 600; color: #94A3B8; margin-bottom: 7px; letter-spacing: 0.01em; }
-.kpi-val {
-    font-family: var(--font-mono);
-    font-size: 1.66rem; font-weight: 700; color: #FFFFFF;
-    letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.12;
-}
-.kpi-meta { margin-top: 11px; font-size: 0.76rem; color: #94A3B8; font-weight: 500; line-height: 1.4; }
-.kpi-meta b { color: #E2E8F0; font-weight: 700; }
-
-/* Persona Mini-Cards (Tab 2) */
-.persona-card {
-    background: linear-gradient(180deg, rgba(15, 23, 42, 0.92) 0%, rgba(9, 15, 30, 0.94) 100%);
-    border: 1px solid rgba(148, 163, 184, 0.15);
-    border-radius: 15px;
-    padding: 14px 15px;
-    transition: transform 0.2s ease, border-color 0.2s ease;
-}
-.persona-card:hover { transform: translateY(-3px); border-color: rgba(96, 165, 250, 0.45); }
-.persona-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-.persona-ico { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
-.persona-pct { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
-.persona-name { font-family: var(--font-display); font-size: 0.86rem; font-weight: 700; color: #F8FAFC; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.persona-count { font-family: var(--font-mono); font-size: 1.2rem; font-weight: 800; color: #FFFFFF; margin-bottom: 8px; }
-.persona-bar-track { height: 6px; border-radius: 999px; background: rgba(30, 41, 59, 0.9); overflow: hidden; margin-bottom: 6px; }
-.persona-bar-fill { height: 100%; border-radius: 999px; }
-.persona-foot { font-size: 0.71rem; color: #94A3B8; font-family: var(--font-mono); }
-
-/* Card Headers */
-.card-title {
-    font-family: var(--font-display);
-    font-size: 1.03rem; font-weight: 700; color: #F8FAFC;
-    margin: 0 0 3px 0; letter-spacing: -0.015em;
-}
-.card-sub { font-size: 0.81rem; color: #94A3B8; margin: 0 0 14px 0; line-height: 1.45; }
-
-/* Strategy Cards */
-.strat-card {
-    background: rgba(9, 15, 30, 0.76);
-    border: 1px solid rgba(148, 163, 184, 0.14);
-    border-left-width: 4px;
-    border-radius: 14px;
-    padding: 13px 16px;
-    margin-bottom: 10px;
-    display: flex;
-    gap: 14px;
-    align-items: flex-start;
-    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
-}
-.strat-card:hover { background: rgba(22, 32, 54, 0.9); transform: translateX(3px); }
-.strat-icon { width: 38px; height: 38px; border-radius: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
-.strat-body { flex: 1; }
-.strat-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 5px; }
-.strat-name { font-family: var(--font-display); font-size: 0.92rem; font-weight: 700; color: #F8FAFC; }
-.strat-badge {
-    font-family: var(--font-mono);
-    font-size: 0.71rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
-    background: rgba(59, 130, 246, 0.14); color: #93C5FD;
-    border: 1px solid rgba(59, 130, 246, 0.3); font-variant-numeric: tabular-nums;
-}
-.strat-desc { font-size: 0.83rem; color: #CBD5E1; line-height: 1.55; }
-
-/* Profile Box & RFM Dot Meters */
-.profile-box {
-    background: linear-gradient(125deg, rgba(15, 23, 42, 0.96) 0%, rgba(23, 37, 84, 0.88) 100%);
-    border: 1px solid rgba(59, 130, 246, 0.3);
-    border-left: 5px solid #3B82F6;
-    border-radius: 18px;
-    padding: 20px 24px;
-    margin-bottom: 16px;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
-}
-.profile-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; }
-.profile-id { font-family: var(--font-display); font-size: 1.28rem; font-weight: 800; color: #FFFFFF; letter-spacing: -0.02em; }
-.seg-badge {
-    font-family: var(--font-mono);
-    font-size: 0.75rem; font-weight: 700; padding: 5px 13px; border-radius: 999px; color: #FFFFFF;
-}
-.meter-row { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(148, 163, 184, 0.14); }
-.meter-item { display: flex; align-items: center; gap: 8px; }
-.meter-lbl { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; color: #94A3B8; }
-.meter-dots { display: flex; gap: 4px; }
-.m-dot { width: 14px; height: 6px; border-radius: 999px; background: rgba(51, 65, 85, 0.9); }
-
-/* Export CTA Banner */
-.export-cta {
-    display: flex; align-items: center; gap: 18px;
-}
-
-/* Ready State / Sample Phone Pills */
-.empty-state-box {
-    display: flex; align-items: center; gap: 22px; flex-wrap: wrap;
-    background: rgba(9, 15, 30, 0.72);
-    border: 1px dashed rgba(96, 165, 250, 0.32);
-    border-radius: 16px;
-    padding: 18px 22px;
-    margin-top: 8px;
-}
-.sample-pill {
-    display: inline-block;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: #7DD3FC;
-    background: rgba(56, 189, 248, 0.12);
-    border: 1px solid rgba(56, 189, 248, 0.32);
-    border-radius: 8px;
-    padding: 3px 9px;
-    margin-right: 6px;
-    margin-top: 6px;
-}
-
-/* Streamlit Native Widget Polish */
-.stTabs [data-baseweb="tab-list"] {
-    gap: 8px;
-    background: rgba(15, 23, 42, 0.7);
-    padding: 5px;
-    border-radius: 13px;
-    border: 1px solid rgba(148, 163, 184, 0.14);
-}
-.stTabs [data-baseweb="tab"] {
-    border-radius: 9px !important;
-    font-family: var(--font-display) !important;
-    font-weight: 700 !important;
-    font-size: 0.84rem !important;
-    color: #94A3B8 !important;
-    padding: 8px 16px !important;
-}
-.stTabs [aria-selected="true"] {
-    background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%) !important;
-    color: #FFFFFF !important;
-}
-.stTabs [data-baseweb="tab-highlight"],
-.stTabs [data-baseweb="tab-border"] {
-    display: none !important;
-}
-
-.stDownloadButton > button, .stButton > button, .stFormSubmitButton > button {
-    background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%) !important;
-    color: #FFFFFF !important;
-    border: 1px solid rgba(147, 197, 253, 0.25) !important;
-    border-radius: 11px !important;
-    font-family: var(--font-display) !important;
-    font-weight: 700 !important;
-    font-size: 0.85rem !important;
-    padding: 0.6rem 1.25rem !important;
-    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35) !important;
-    transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease !important;
-}
-.stDownloadButton > button:hover, .stButton > button:hover, .stFormSubmitButton > button:hover {
-    filter: brightness(1.12);
-    transform: translateY(-1px);
-    box-shadow: 0 10px 24px rgba(59, 130, 246, 0.45) !important;
-}
-
-div[data-testid="stFileUploaderDropzone"] {
-    background: rgba(9, 15, 30, 0.72) !important;
-    border: 1.5px dashed rgba(96, 165, 250, 0.42) !important;
-    border-radius: 14px !important;
-}
-
-.crm-footer {
-    margin-top: 2.2rem;
-    padding-top: 1.1rem;
-    border-top: 1px solid rgba(148, 163, 184, 0.14);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    color: #64748B;
-    font-size: 0.78rem;
-}
-.crm-footer b { color: #94A3B8; }
 
 /* Fixed Ambient Side Illustrations on Wide Monitors (>= 1520px) */
 .side-deco {
@@ -911,7 +788,7 @@ div[data-testid="stFileUploaderDropzone"] {
     width: 74px;
     pointer-events: none;
     z-index: 0;
-    opacity: 0.88;
+    opacity: 0.85;
     display: none;
 }
 .side-deco-left { left: 10px; }
@@ -920,20 +797,20 @@ div[data-testid="stFileUploaderDropzone"] {
     .side-deco { display: block; }
 }
 
-/* Symmetrical 3-Column Hero Banner (Illustrations on BOTH Sides) */
+/* Symmetrical 3-Column Hero Banner */
 .crm-hero-dual {
-    background: linear-gradient(125deg, rgba(13, 21, 40, 0.97) 0%, rgba(23, 37, 84, 0.92) 50%, rgba(11, 23, 46, 0.97) 100%);
-    border: 1px solid rgba(59, 130, 246, 0.36);
-    border-radius: 24px;
-    padding: 24px 26px;
-    margin-bottom: 18px;
+    background: linear-gradient(125deg, rgba(16, 25, 48, 0.96) 0%, rgba(28, 43, 89, 0.88) 50%, rgba(14, 27, 52, 0.96) 100%);
+    border: 1px solid rgba(125, 211, 252, 0.28);
+    border-radius: 26px;
+    padding: 28px 30px;
+    margin-bottom: 20px;
     display: grid;
-    grid-template-columns: minmax(210px, 0.85fr) minmax(300px, 1.35fr) minmax(240px, 1fr);
+    grid-template-columns: minmax(210px, 0.82fr) minmax(320px, 1.38fr) minmax(240px, 0.98fr);
     align-items: center;
-    gap: 22px;
+    gap: 24px;
     position: relative;
     overflow: hidden;
-    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 @media (max-width: 1080px) {
     .crm-hero-dual { grid-template-columns: 1fr; text-align: center; }
@@ -942,81 +819,402 @@ div[data-testid="stFileUploaderDropzone"] {
 }
 .hero-side-art { display: flex; align-items: center; justify-content: center; }
 .hero-center-col { text-align: center; display: flex; flex-direction: column; align-items: center; }
-.hero-center-tags { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.hero-center-tags { display: flex; gap: 9px; flex-wrap: wrap; justify-content: center; }
 
-/* 2 Khung Thông Tin Khách Hàng Các Nhóm (Dual Executive Group Frames) */
-.group-frame {
-    background: linear-gradient(180deg, rgba(15, 23, 42, 0.93) 0%, rgba(9, 15, 30, 0.96) 100%);
-    border: 1px solid rgba(148, 163, 184, 0.16);
-    border-radius: 20px;
+/* Section Banners (Tabs 2-5) */
+.crm-section-banner {
+    background: linear-gradient(120deg, rgba(17, 26, 48, 0.95) 0%, rgba(24, 38, 76, 0.88) 60%, rgba(13, 21, 40, 0.95) 100%);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 22px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 26px;
+    flex-wrap: wrap;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.hero-left { flex: 1.3; min-width: 280px; }
+.hero-right { flex: 0.95; min-width: 250px; display: flex; justify-content: flex-end; }
+.hero-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(56, 189, 248, 0.14); color: #BAE6FD;
+    border: 1px solid rgba(125, 211, 252, 0.34);
+    font-family: var(--font-display);
+    font-size: 0.78rem; font-weight: 500;
+    padding: 5px 14px; border-radius: 999px;
+    margin-bottom: 12px; letter-spacing: 0.04em;
+}
+.hero-h1 {
+    font-family: var(--font-display);
+    font-size: 2.18rem; font-weight: 600; color: #F8FAFC;
+    margin: 0 0 12px 0; line-height: 1.24; letter-spacing: -0.02em;
+}
+.hero-h1 span.grad-text {
+    background: linear-gradient(90deg, #93C5FD 0%, #67E8F9 52%, #6EE7B7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.banner-h2 {
+    font-family: var(--font-display);
+    font-size: 1.66rem; font-weight: 600; color: #F8FAFC;
+    margin: 0 0 9px 0; line-height: 1.26; letter-spacing: -0.015em;
+}
+.hero-p { font-size: 1.03rem; color: #CBD5E1; margin: 0 0 16px 0; line-height: 1.72; max-width: 660px; font-weight: 400; }
+.hero-tags { display: flex; gap: 9px; flex-wrap: wrap; }
+.hero-tag-item {
+    background: rgba(11, 18, 34, 0.72); border: 1px solid rgba(148, 163, 184, 0.22);
+    color: #E2E8F0; font-size: 0.85rem; font-weight: 600;
+    padding: 7px 14px; border-radius: 12px;
+}
+
+/* Website Introduction Section (Đoạn Giới Thiệu Web) */
+.web-intro-box {
+    background: linear-gradient(135deg, rgba(17, 26, 48, 0.94) 0%, rgba(22, 34, 66, 0.88) 55%, rgba(13, 24, 44, 0.95) 100%);
+    border: 1px solid rgba(125, 211, 252, 0.24);
+    border-radius: 24px;
+    padding: 26px 30px;
+    margin-bottom: 20px;
+    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+.intro-top-grid {
+    display: grid;
+    grid-template-columns: minmax(300px, 1.38fr) minmax(260px, 0.92fr);
+    gap: 28px;
+    align-items: center;
+    margin-bottom: 22px;
+}
+@media (max-width: 980px) {
+    .intro-top-grid { grid-template-columns: 1fr; }
+}
+.intro-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #5EEAD4;
+    background: rgba(45, 212, 191, 0.12);
+    border: 1px solid rgba(94, 234, 212, 0.32);
+    border-radius: 999px;
+    padding: 5px 14px;
+    margin-bottom: 12px;
+}
+.intro-title {
+    font-family: var(--font-display);
+    font-size: 1.56rem;
+    font-weight: 600;
+    color: #F8FAFC;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    margin: 0 0 12px 0;
+}
+.intro-text {
+    font-size: 1.02rem;
+    color: #CBD5E1;
+    line-height: 1.78;
+    margin: 0 0 12px 0;
+}
+.intro-text b { color: #F1F5F9; font-weight: 700; }
+.intro-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.intro-pill {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #BAE6FD;
+    background: rgba(56, 189, 248, 0.11);
+    border: 1px solid rgba(125, 211, 252, 0.26);
+    border-radius: 10px;
+    padding: 5px 12px;
+}
+.intro-art-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+.intro-feat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(148, 163, 184, 0.15);
+}
+@media (max-width: 900px) {
+    .intro-feat-grid { grid-template-columns: 1fr; }
+}
+.intro-feat-card {
+    background: rgba(10, 17, 34, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    border-radius: 16px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.intro-feat-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(125, 211, 252, 0.42);
+}
+.intro-feat-title {
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: #F8FAFC;
+    margin: 0 0 5px 0;
+    line-height: 1.3;
+}
+.intro-feat-desc {
+    font-size: 0.91rem;
+    color: #94A3B8;
+    line-height: 1.58;
+    margin: 0;
+}
+
+/* 5-Step Pipeline Visual Strip */
+.pipeline-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+@media (max-width: 980px) {
+    .pipeline-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.pipe-step {
+    background: rgba(17, 26, 46, 0.82);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    border-radius: 16px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.pipe-step:hover { border-color: rgba(125, 211, 252, 0.45); transform: translateY(-2px); }
+.pipe-num {
+    font-family: var(--font-num);
+    font-size: 0.84rem;
+    font-weight: 600;
+    width: 32px; height: 32px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+}
+.pipe-title { font-family: var(--font-display); font-size: 0.94rem; font-weight: 600; color: #F1F5F9; line-height: 1.25; }
+.pipe-sub { font-size: 0.82rem; color: #94A3B8; margin-top: 2px; line-height: 1.35; }
+
+/* KPI Cards */
+.crm-kpi {
+    background: linear-gradient(180deg, rgba(18, 27, 48, 0.9) 0%, rgba(12, 20, 38, 0.94) 100%);
+    border: 1px solid var(--border-subtle);
+    border-radius: 18px;
     padding: 20px 22px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+    height: 100%;
+}
+.crm-kpi:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-bright);
+    box-shadow: 0 14px 32px rgba(56, 189, 248, 0.16);
+}
+.kpi-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.kpi-icon-box {
+    width: 46px; height: 46px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.kpi-label { font-size: 0.88rem; font-weight: 600; color: #94A3B8; margin-bottom: 8px; }
+.kpi-val {
+    font-family: var(--font-num);
+    font-size: 1.86rem; font-weight: 600; color: #F8FAFC;
+    letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.15;
+}
+.kpi-meta { margin-top: 12px; font-size: 0.87rem; color: #94A3B8; font-weight: 500; line-height: 1.45; }
+.kpi-meta b { color: #E2E8F0; font-weight: 700; }
+
+/* Persona Mini-Cards (Tab 2) */
+.persona-card {
+    background: linear-gradient(180deg, rgba(17, 26, 46, 0.92) 0%, rgba(11, 18, 34, 0.95) 100%);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 17px;
+    padding: 16px 17px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.persona-card:hover { transform: translateY(-3px); border-color: rgba(125, 211, 252, 0.45); }
+.persona-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.persona-ico { width: 36px; height: 36px; border-radius: 11px; display: flex; align-items: center; justify-content: center; }
+.persona-pct { font-family: var(--font-num); font-size: 0.82rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+.persona-name { font-family: var(--font-display); font-size: 0.98rem; font-weight: 600; color: #F8FAFC; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.persona-count { font-family: var(--font-num); font-size: 1.36rem; font-weight: 600; color: #FFFFFF; margin-bottom: 9px; font-variant-numeric: tabular-nums; }
+.persona-bar-track { height: 7px; border-radius: 999px; background: rgba(30, 41, 59, 0.9); overflow: hidden; margin-bottom: 8px; }
+.persona-bar-fill { height: 100%; border-radius: 999px; }
+.persona-foot { font-size: 0.82rem; color: #94A3B8; font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+
+/* Card Headers */
+.card-title {
+    font-family: var(--font-display);
+    font-size: 1.18rem; font-weight: 600; color: #F8FAFC;
+    margin: 0 0 4px 0; letter-spacing: -0.01em;
+}
+.card-sub { font-size: 0.93rem; color: #94A3B8; margin: 0 0 15px 0; line-height: 1.55; }
+.card-head-art {
+    display: flex; align-items: center; gap: 15px; margin-bottom: 12px;
+}
+
+/* Strategy Cards */
+.strat-card {
+    background: rgba(11, 18, 34, 0.78);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    border-left-width: 4px;
+    border-radius: 16px;
+    padding: 15px 18px;
+    margin-bottom: 12px;
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+.strat-card:hover { background: rgba(22, 34, 58, 0.9); transform: translateX(3px); }
+.strat-icon { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.strat-body { flex: 1; }
+.strat-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+.strat-name { font-family: var(--font-display); font-size: 1.04rem; font-weight: 600; color: #F8FAFC; }
+.strat-badge {
+    font-family: var(--font-num);
+    font-size: 0.81rem; font-weight: 600; padding: 3px 11px; border-radius: 999px;
+    background: rgba(56, 189, 248, 0.14); color: #BAE6FD;
+    border: 1px solid rgba(125, 211, 252, 0.3); font-variant-numeric: tabular-nums;
+}
+.strat-desc { font-size: 0.94rem; color: #CBD5E1; line-height: 1.64; }
+
+/* Profile Box & RFM Dot Meters */
+.profile-box {
+    background: linear-gradient(125deg, rgba(17, 26, 48, 0.96) 0%, rgba(26, 41, 86, 0.86) 100%);
+    border: 1px solid rgba(125, 211, 252, 0.28);
+    border-left: 5px solid #38BDF8;
+    border-radius: 20px;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+}
+.profile-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; }
+.profile-id { font-family: var(--font-display); font-size: 1.42rem; font-weight: 600; color: #F8FAFC; letter-spacing: -0.015em; }
+.seg-badge {
+    font-family: var(--font-num);
+    font-size: 0.84rem; font-weight: 600; padding: 6px 14px; border-radius: 999px; color: #FFFFFF;
+}
+.meter-row { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(148, 163, 184, 0.15); }
+.meter-item { display: flex; align-items: center; gap: 9px; }
+.meter-lbl { font-family: var(--font-num); font-size: 0.85rem; font-weight: 600; color: #CBD5E1; }
+.meter-dots { display: flex; gap: 5px; }
+.m-dot { width: 16px; height: 7px; border-radius: 999px; background: rgba(51, 65, 85, 0.9); }
+
+/* Export CTA Banner */
+.export-cta {
+    display: flex; align-items: center; gap: 20px;
+}
+
+/* Ready State / Sample Phone Pills */
+.empty-state-box {
+    display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+    background: rgba(11, 18, 34, 0.72);
+    border: 1px dashed rgba(125, 211, 252, 0.34);
+    border-radius: 18px;
+    padding: 20px 24px;
+    margin-top: 10px;
+}
+.sample-pill {
+    display: inline-block;
+    font-family: var(--font-num);
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #BAE6FD;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(125, 211, 252, 0.34);
+    border-radius: 10px;
+    padding: 4px 11px;
+    margin-right: 8px;
+    margin-top: 7px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* 2 Khung Thông Tin Khách Hàng Các Nhóm */
+.group-frame {
+    background: linear-gradient(180deg, rgba(17, 26, 48, 0.93) 0%, rgba(11, 18, 34, 0.96) 100%);
+    border: 1px solid rgba(148, 163, 184, 0.17);
+    border-radius: 22px;
+    padding: 22px 24px;
     height: 100%;
     position: relative;
     overflow: hidden;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 .group-frame-growth {
     border-top: 3px solid #38BDF8;
-    background-image: radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.14), transparent 46%);
+    background-image: radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.13), transparent 46%);
 }
 .group-frame-risk {
     border-top: 3px solid #F59E0B;
-    background-image: radial-gradient(circle at 100% 0%, rgba(245, 158, 11, 0.14), transparent 46%);
+    background-image: radial-gradient(circle at 100% 0%, rgba(245, 158, 11, 0.13), transparent 46%);
 }
 .gf-header {
     display: flex;
     align-items: center;
-    gap: 15px;
-    margin-bottom: 16px;
+    gap: 16px;
+    margin-bottom: 18px;
 }
 .gf-kicker {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.07em;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
-    margin-bottom: 3px;
+    margin-bottom: 4px;
 }
 .gf-title {
     font-family: var(--font-display);
-    font-size: 1.12rem;
-    font-weight: 800;
-    color: #FFFFFF;
-    line-height: 1.22;
-    letter-spacing: -0.02em;
+    font-size: 1.24rem;
+    font-weight: 600;
+    color: #F8FAFC;
+    line-height: 1.26;
+    letter-spacing: -0.015em;
 }
-.gf-sub { font-size: 0.78rem; color: #94A3B8; margin-top: 3px; line-height: 1.4; }
+.gf-sub { font-size: 0.9rem; color: #94A3B8; margin-top: 4px; line-height: 1.48; }
 .gf-stat-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-    margin-bottom: 14px;
+    gap: 11px;
+    margin-bottom: 16px;
 }
 .gf-stat-box {
-    background: rgba(6, 11, 22, 0.72);
-    border: 1px solid rgba(148, 163, 184, 0.14);
-    border-radius: 12px;
-    padding: 10px 12px;
+    background: rgba(8, 14, 30, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    border-radius: 14px;
+    padding: 12px 14px;
 }
-.gf-stat-lbl { font-size: 0.7rem; color: #94A3B8; font-weight: 600; margin-bottom: 4px; }
+.gf-stat-lbl { font-size: 0.8rem; color: #94A3B8; font-weight: 600; margin-bottom: 4px; }
 .gf-stat-val {
-    font-family: var(--font-mono);
-    font-size: 1.08rem;
-    font-weight: 800;
+    font-family: var(--font-num);
+    font-size: 1.22rem;
+    font-weight: 600;
     color: #F8FAFC;
     font-variant-numeric: tabular-nums;
 }
 .gf-seg-row {
-    background: rgba(15, 23, 42, 0.78);
-    border: 1px solid rgba(148, 163, 184, 0.13);
+    background: rgba(16, 25, 45, 0.78);
+    border: 1px solid rgba(148, 163, 184, 0.14);
     border-left-width: 4px;
-    border-radius: 14px;
-    padding: 12px 14px;
-    margin-bottom: 10px;
+    border-radius: 15px;
+    padding: 13px 16px;
+    margin-bottom: 11px;
     transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
 }
 .gf-seg-row:hover {
-    background: rgba(24, 35, 58, 0.92);
+    background: rgba(24, 37, 62, 0.92);
     transform: translateX(3px);
 }
 .gf-seg-top {
@@ -1025,36 +1223,37 @@ div[data-testid="stFileUploaderDropzone"] {
     align-items: center;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 6px;
+    margin-bottom: 7px;
 }
-.gf-seg-left { display: flex; align-items: center; gap: 9px; }
+.gf-seg-left { display: flex; align-items: center; gap: 10px; }
 .gf-seg-ico {
-    width: 30px; height: 30px; border-radius: 9px;
+    width: 32px; height: 32px; border-radius: 10px;
     display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
-.gf-seg-name { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; color: #F8FAFC; }
+.gf-seg-name { font-family: var(--font-display); font-size: 1.02rem; font-weight: 600; color: #F8FAFC; }
 .gf-rule-tag {
-    font-family: var(--font-mono);
-    font-size: 0.67rem;
-    font-weight: 700;
+    font-family: var(--font-num);
+    font-size: 0.76rem;
+    font-weight: 500;
     color: #CBD5E1;
-    background: rgba(30, 41, 59, 0.9);
+    background: rgba(30, 41, 59, 0.85);
     border: 1px solid rgba(148, 163, 184, 0.22);
-    border-radius: 6px;
-    padding: 2px 7px;
+    border-radius: 8px;
+    padding: 2px 9px;
 }
 .gf-seg-nums {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    font-weight: 700;
+    font-family: var(--font-num);
+    font-size: 0.88rem;
+    font-weight: 600;
     color: #E2E8F0;
+    font-variant-numeric: tabular-nums;
 }
 .gf-bar-track {
-    height: 6px;
+    height: 7px;
     border-radius: 999px;
     background: rgba(30, 41, 59, 0.95);
     overflow: hidden;
-    margin: 7px 0;
+    margin: 8px 0;
 }
 .gf-bar-fill { height: 100%; border-radius: 999px; }
 .gf-seg-meta {
@@ -1062,18 +1261,18 @@ div[data-testid="stFileUploaderDropzone"] {
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 6px;
-    font-size: 0.74rem;
+    gap: 8px;
+    font-size: 0.85rem;
     color: #94A3B8;
 }
-.gf-seg-meta b { color: #E2E8F0; font-family: var(--font-mono); font-weight: 700; }
+.gf-seg-meta b { color: #E2E8F0; font-family: var(--font-num); font-weight: 600; }
 .gf-foot-note {
-    margin-top: 4px;
-    padding: 10px 13px;
-    border-radius: 12px;
-    background: rgba(30, 41, 59, 0.45);
-    border: 1px dashed rgba(148, 163, 184, 0.24);
-    font-size: 0.76rem;
+    margin-top: 6px;
+    padding: 12px 15px;
+    border-radius: 14px;
+    background: rgba(30, 41, 59, 0.42);
+    border: 1px dashed rgba(148, 163, 184, 0.26);
+    font-size: 0.86rem;
     color: #94A3B8;
     display: flex;
     justify-content: space-between;
@@ -1081,15 +1280,15 @@ div[data-testid="stFileUploaderDropzone"] {
     flex-wrap: wrap;
     gap: 8px;
 }
-.gf-foot-note b { color: #E2E8F0; font-family: var(--font-mono); }
+.gf-foot-note b { color: #E2E8F0; font-family: var(--font-num); font-weight: 600; }
 
 /* Dual Segment Spotlight Comparison Cards (Tab 2) */
 .spot-card {
-    background: linear-gradient(180deg, rgba(15, 23, 42, 0.94) 0%, rgba(9, 15, 30, 0.96) 100%);
-    border: 1px solid rgba(148, 163, 184, 0.16);
-    border-radius: 18px;
-    padding: 18px 20px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.36);
+    background: linear-gradient(180deg, rgba(17, 26, 48, 0.94) 0%, rgba(11, 18, 34, 0.96) 100%);
+    border: 1px solid rgba(148, 163, 184, 0.17);
+    border-radius: 20px;
+    padding: 20px 22px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
 }
 .spot-head {
     display: flex;
@@ -1097,45 +1296,200 @@ div[data-testid="stFileUploaderDropzone"] {
     align-items: center;
     flex-wrap: wrap;
     gap: 10px;
-    padding-bottom: 12px;
-    margin-bottom: 12px;
+    padding-bottom: 13px;
+    margin-bottom: 14px;
     border-bottom: 1px solid rgba(148, 163, 184, 0.14);
 }
 .spot-metrics {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 9px;
-    margin-bottom: 12px;
+    gap: 10px;
+    margin-bottom: 14px;
 }
 .spot-m {
-    background: rgba(6, 11, 22, 0.72);
-    border: 1px solid rgba(148, 163, 184, 0.13);
-    border-radius: 11px;
-    padding: 9px 12px;
+    background: rgba(8, 14, 30, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 12px;
+    padding: 11px 14px;
 }
-.spot-m-lbl { font-size: 0.7rem; color: #94A3B8; margin-bottom: 3px; }
-.spot-m-val { font-family: var(--font-mono); font-size: 1rem; font-weight: 800; color: #FFFFFF; }
-.spot-top-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px 0; }
+.spot-m-lbl { font-size: 0.81rem; color: #94A3B8; margin-bottom: 4px; }
+.spot-m-val { font-family: var(--font-num); font-size: 1.12rem; font-weight: 600; color: #F8FAFC; font-variant-numeric: tabular-nums; }
+.spot-top-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 9px 0 14px 0; }
 .spot-cust-pill {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 700;
+    font-family: var(--font-num);
+    font-size: 0.82rem;
+    font-weight: 600;
     color: #E2E8F0;
-    background: rgba(30, 41, 59, 0.85);
-    border: 1px solid rgba(148, 163, 184, 0.22);
-    border-radius: 8px;
-    padding: 4px 9px;
+    background: rgba(30, 41, 59, 0.82);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    border-radius: 9px;
+    padding: 5px 11px;
+    font-variant-numeric: tabular-nums;
 }
 .spot-action {
-    font-size: 0.8rem;
+    font-size: 0.92rem;
     color: #CBD5E1;
-    line-height: 1.5;
-    padding: 10px 12px;
-    border-radius: 11px;
-    background: rgba(9, 15, 30, 0.75);
-    border-left: 3px solid #3B82F6;
+    line-height: 1.6;
+    padding: 12px 14px;
+    border-radius: 13px;
+    background: rgba(11, 18, 34, 0.76);
+    border-left: 3px solid #38BDF8;
 }
 
+/* Streamlit Native Widget Polish */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 8px;
+    background: rgba(17, 26, 46, 0.74);
+    padding: 6px;
+    border-radius: 15px;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+}
+.stTabs [data-baseweb="tab"] {
+    border-radius: 11px !important;
+    font-family: var(--font-display) !important;
+    font-weight: 600 !important;
+    font-size: 0.94rem !important;
+    color: #94A3B8 !important;
+    padding: 9px 18px !important;
+}
+.stTabs [aria-selected="true"] {
+    background: linear-gradient(135deg, #3B82F6 0%, #6366F1 100%) !important;
+    color: #FFFFFF !important;
+}
+.stTabs [data-baseweb="tab-highlight"],
+.stTabs [data-baseweb="tab-border"] {
+    display: none !important;
+}
+
+.stDownloadButton > button, .stFormSubmitButton > button, .stButton > button[kind="primary"] {
+    background: linear-gradient(135deg, #3B82F6 0%, #6366F1 100%) !important;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(186, 230, 253, 0.32) !important;
+    border-radius: 12px !important;
+    font-family: var(--font-display) !important;
+    font-weight: 600 !important;
+    font-size: 0.92rem !important;
+    padding: 0.62rem 1.15rem !important;
+    box-shadow: 0 6px 18px rgba(59, 130, 246, 0.32) !important;
+    transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease !important;
+}
+.stDownloadButton > button:hover, .stFormSubmitButton > button:hover, .stButton > button[kind="primary"]:hover {
+    filter: brightness(1.09);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(56, 189, 248, 0.38) !important;
+}
+.stButton > button[kind="secondary"] {
+    background: rgba(17, 26, 48, 0.88) !important;
+    color: #E2E8F0 !important;
+    border: 1px solid rgba(148, 163, 184, 0.24) !important;
+    border-radius: 12px !important;
+    font-family: var(--font-display) !important;
+    font-weight: 500 !important;
+    font-size: 0.89rem !important;
+    padding: 0.56rem 0.9rem !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22) !important;
+    transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease !important;
+}
+.stButton > button[kind="secondary"]:hover {
+    background: rgba(30, 46, 82, 0.95) !important;
+    border-color: rgba(125, 211, 252, 0.55) !important;
+    color: #FFFFFF !important;
+    transform: translateY(-1px);
+}
+
+/* Interactive Segment Customer Explorer Drawer */
+.seg-click-hint {
+    font-size: 0.85rem;
+    color: #94A3B8;
+    margin: 10px 0 6px 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.seg-drawer-banner {
+    background: linear-gradient(125deg, rgba(16, 25, 48, 0.96) 0%, rgba(24, 38, 76, 0.88) 100%);
+    border: 1px solid rgba(125, 211, 252, 0.28);
+    border-left-width: 5px;
+    border-radius: 18px;
+    padding: 18px 22px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+.seg-drawer-left { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 240px; }
+.seg-drawer-ico {
+    width: 46px; height: 46px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.seg-drawer-title {
+    font-family: var(--font-display);
+    font-size: 1.28rem; font-weight: 600; color: #F8FAFC;
+    display: flex; align-items: center; flex-wrap: wrap; gap: 9px;
+}
+.seg-drawer-sub { font-size: 0.92rem; color: #CBD5E1; margin-top: 4px; line-height: 1.5; }
+.seg-mini-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+@media (max-width: 900px) {
+    .seg-mini-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.seg-mini-box {
+    background: rgba(8, 14, 30, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    border-radius: 14px;
+    padding: 12px 15px;
+}
+.seg-mini-lbl { font-size: 0.82rem; color: #94A3B8; margin-bottom: 4px; }
+.seg-mini-val {
+    font-family: var(--font-num);
+    font-size: 1.24rem; font-weight: 600; color: #F8FAFC;
+    font-variant-numeric: tabular-nums;
+}
+.seg-mini-sub { font-size: 0.8rem; color: #94A3B8; margin-top: 3px; }
+.seg-quick-box {
+    background: rgba(9, 15, 30, 0.76);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin-top: 10px;
+    margin-bottom: 12px;
+}
+.seg-prod-chip {
+    display: inline-block;
+    font-size: 0.83rem;
+    color: #E2E8F0;
+    background: rgba(30, 41, 59, 0.82);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    border-radius: 9px;
+    padding: 4px 11px;
+    margin: 4px 6px 2px 0;
+}
+
+div[data-testid="stFileUploaderDropzone"] {
+    background: rgba(11, 18, 34, 0.72) !important;
+    border: 1.5px dashed rgba(125, 211, 252, 0.42) !important;
+    border-radius: 16px !important;
+}
+
+.crm-footer {
+    margin-top: 2.4rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(148, 163, 184, 0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: #94A3B8;
+    font-size: 0.88rem;
+}
+.crm-footer b { color: #E2E8F0; font-family: var(--font-display); font-weight: 600; }
 </style>
 """,
     unsafe_allow_html=True,
@@ -1177,6 +1531,22 @@ SEG_SHORT_ACTION = {
     "Potential Loyalists": "Voucher ngắn hạn kích mua lại",
     "At Risk": "Cảnh báo trễ chu kỳ & chăm sóc gấp",
     "Lost Customers": "1 ưu đãi cuối & tối ưu ngân sách",
+}
+
+ALL_SEG_COLORS = {**SEG_COLORS, "Others": "#94A3B8"}
+ALL_SEG_BG = {**SEG_BG, "Others": "rgba(148, 163, 184, 0.16)"}
+ALL_SEG_RULES = {**SEG_RULES, "Others": "Trung tính (nhóm còn lại)"}
+ALL_SEG_STRATEGIES = {
+    **STRATEGIES,
+    "Others": "Khách hàng mới hoặc có hành vi trung tính; tiếp tục nuôi dưỡng bằng bản tin sản phẩm định kỳ để nâng tần suất mua.",
+}
+SEG_BTN_SHORT = {
+    "Champions": "👑 Champions",
+    "Loyal Customers": "⭐ Loyal",
+    "Potential Loyalists": "📈 Potential",
+    "At Risk": "⚠️ At Risk",
+    "Lost Customers": "🛑 Lost",
+    "Others": "👤 Others",
 }
 
 REQUIRED_BASE_COLS = {"InvoiceNo", "InvoiceDate", "Quantity", "UnitPrice", "CustomerID"}
@@ -1649,7 +2019,7 @@ def style_dark_chart(fig, height=320, show_ygrid=True):
         template="plotly_dark",
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="Be Vietnam Pro, Plus Jakarta Sans, sans-serif", color="#CBD5E1", size=12),
+        font=dict(family="Nunito, Lexend, sans-serif", color="#CBD5E1", size=13.5),
         height=height,
         margin=dict(l=10, r=16, t=14, b=10),
         xaxis=dict(showgrid=False, zeroline=False, linecolor="rgba(148, 163, 184, 0.18)"),
@@ -1664,8 +2034,8 @@ def style_dark_chart(fig, height=320, show_ygrid=True):
             bgcolor="#0B1224",
             bordercolor="#3B82F6",
             font_color="#F8FAFC",
-            font_family="Be Vietnam Pro, sans-serif",
-            font_size=12,
+            font_family="Nunito, sans-serif",
+            font_size=13,
         ),
     )
     return fig
@@ -1715,6 +2085,65 @@ def score_dots_html(label, score, color):
     return f'<div class="meter-item"><span class="meter-lbl">{label} {s}/5</span><div class="meter-dots">{dots}</div></div>'
 
 
+def render_web_intro_section(raw_rows: int, df_clean: pd.DataFrame):
+    total_raw = max(int(raw_rows or 0), 1)
+    clean_cnt = len(df_clean) if df_clean is not None else 0
+    uniq_kh = int(df_clean["CustomerID"].nunique()) if (df_clean is not None and "CustomerID" in df_clean.columns) else 0
+    st.markdown(
+        f'<div class="web-intro-box">'
+        f'<div class="intro-top-grid">'
+        f'<div>'
+        f'<div class="intro-kicker">✦ Giới thiệu nền tảng Web • RFM Enterprise CRM</div>'
+        f'<h2 class="intro-title">Trợ lý phân tích hành vi khách hàng toàn diện cho Thương mại điện tử</h2>'
+        f'<p class="intro-text">'
+        f'<b>RFM Enterprise CRM</b> là hệ thống ứng dụng web do <b>Nhóm 07 (Khoa Kinh tế – HCM-UTE)</b> xây dựng trên nền tảng Python &amp; Streamlit, '
+        f'giúp chuyển hóa dữ liệu hóa đơn thô quy mô lớn (<b>{total_raw:,} dòng giao dịch</b>) thành bức tranh chân dung khách hàng rõ ràng và dễ hành động.'
+        f'</p>'
+        f'<p class="intro-text" style="margin-bottom:0;">'
+        f'Thay vì áp dụng khuyến mãi đại trà gây lãng phí ngân sách cho nhóm VIP hoặc bỏ quên khách sắp rời bỏ, trang web tự động làm sạch còn '
+        f'<b>{clean_cnt:,} dòng dữ liệu chuẩn</b> (<b>{uniq_kh:,} khách hàng định danh</b>), phân loại 5 phân khúc mục tiêu theo mô hình <b>Recency – Frequency – Monetary</b>, '
+        f'kiểm chứng độ tin cậy sang Năm 2 và hỗ trợ ra quyết định Marketing ngay trên trình duyệt.'
+        f'</p>'
+        f'<div class="intro-pills">'
+        f'<span class="intro-pill">🎯 Bộ phận Marketing &amp; CSKH</span>'
+        f'<span class="intro-pill">🛍️ Doanh nghiệp bán lẻ TMĐT</span>'
+        f'<span class="intro-pill">⚡ Tự động hóa 100% bằng Python</span>'
+        f'<span class="intro-pill">📊 Trực quan tương tác Plotly</span>'
+        f'</div>'
+        f'</div>'
+        f'<div class="intro-art-wrap">'
+        f'{INTRO_WEB_SVG}'
+        f'{RFM_PILLARS_SVG}'
+        f'</div>'
+        f'</div>'
+        f'<div class="intro-feat-grid">'
+        f'<div class="intro-feat-card">'
+        f'{FEAT_CLEAN_SVG}'
+        f'<div>'
+        f'<p class="intro-feat-title">Làm sạch &amp; Kiểm toán 6 bước</p>'
+        f'<p class="intro-feat-desc">Tự động lọc đơn hủy, dòng trùng lặp và bản ghi thiếu mã khách hàng, kèm nhật ký đối chiếu minh bạch từng bước.</p>'
+        f'</div>'
+        f'</div>'
+        f'<div class="intro-feat-card">'
+        f'{FEAT_RFM_SVG}'
+        f'<div>'
+        f'<p class="intro-feat-title">Phân khúc RFM &amp; Kiểm chứng Năm 2</p>'
+        f'<p class="intro-feat-desc">Chấm điểm phân vị 1–5 trực quan thành 5 nhóm mục tiêu và kiểm định sức mạnh dự báo thực tế qua chỉ số AUC.</p>'
+        f'</div>'
+        f'</div>'
+        f'<div class="intro-feat-card">'
+        f'{FEAT_ACTION_SVG}'
+        f'<div>'
+        f'<p class="intro-feat-title">Tra cứu 360° &amp; Báo cáo 1 chạm</p>'
+        f'<p class="intro-feat-desc">Nhận diện khách qua SĐT, xem hồ sơ Radar R-F-M, mô phỏng ngân sách Marketing và tải ngay báo cáo Excel 4 sheet.</p>'
+        f'</div>'
+        f'</div>'
+        f'</div>'
+        f'</div>',
+        unsafe_allow_html=True,
+    )
+
+
 def render_pipeline_strip():
     steps = [
         ("01", "Dữ liệu thô", "CSV / XLSX / ZIP", "#60A5FA", "rgba(59,130,246,0.16)"),
@@ -1733,6 +2162,297 @@ def render_pipeline_strip():
     st.markdown(f'<div class="pipeline-strip">{cards}</div>', unsafe_allow_html=True)
 
 
+@st.cache_data(show_spinner=False)
+def _build_customer_meta(df_clean: pd.DataFrame) -> pd.DataFrame:
+    cols = ["CustomerID", "QuocGia", "LanMuaCuoi", "TongSL", "SoMatHang"]
+    if df_clean is None or df_clean.empty or "CustomerID" not in df_clean.columns:
+        return pd.DataFrame(columns=cols)
+    df_tmp = df_clean.copy()
+    if "Country" not in df_tmp.columns:
+        df_tmp["Country"] = "Unknown"
+    if "StockCode" not in df_tmp.columns:
+        df_tmp["StockCode"] = "UNKNOWN"
+    if "Quantity" not in df_tmp.columns:
+        df_tmp["Quantity"] = 1
+
+    meta = df_tmp.groupby("CustomerID", as_index=False).agg(
+        QuocGia=("Country", "first"),
+        LanMuaCuoi=("InvoiceDate", "max"),
+        TongSL=("Quantity", "sum"),
+        SoMatHang=("StockCode", "nunique"),
+    )
+    meta["LanMuaCuoi"] = pd.to_datetime(meta["LanMuaCuoi"], errors="coerce").dt.strftime("%Y-%m-%d").fillna("")
+    meta["TongSL"] = pd.to_numeric(meta["TongSL"], errors="coerce").fillna(0).astype(int)
+    meta["SoMatHang"] = pd.to_numeric(meta["SoMatHang"], errors="coerce").fillna(0).astype(int)
+    return meta[cols]
+
+
+def _toggle_segment_state(state_key: str, seg_name: str):
+    if st.session_state.get(state_key) == seg_name:
+        st.session_state[state_key] = None
+    else:
+        st.session_state[state_key] = seg_name
+
+
+def render_segment_customer_explorer(
+    seg_name: str,
+    rfm_df: pd.DataFrame,
+    val_df: pd.DataFrame,
+    df_clean: pd.DataFrame,
+    state_key: str,
+    key_prefix: str,
+):
+    if not seg_name or rfm_df is None or rfm_df.empty:
+        return
+
+    src_df = val_df if (val_df is not None and not val_df.empty) else rfm_df
+    seg_df = src_df[src_df["Segment"] == seg_name].copy()
+
+    fg = ALL_SEG_COLORS.get(seg_name, "#38BDF8")
+    bg = ALL_SEG_BG.get(seg_name, "rgba(56,189,248,0.16)")
+    ico = SEG_ICONS.get(seg_name, KPI_ICONS["users"])
+    rule = ALL_SEG_RULES.get(seg_name, "")
+    strat = ALL_SEG_STRATEGIES.get(seg_name, "")
+
+    total_kh_all = max(len(rfm_df), 1)
+    total_dt_all = float(pd.to_numeric(rfm_df["Monetary"], errors="coerce").sum())
+    seg_kh = len(seg_df)
+    seg_kh_pct = seg_kh / total_kh_all * 100
+    seg_dt = float(pd.to_numeric(seg_df["Monetary"], errors="coerce").sum()) if seg_kh > 0 else 0.0
+    seg_dt_pct = (seg_dt / total_dt_all * 100) if total_dt_all > 0 else 0.0
+    avg_r = float(seg_df["Recency"].mean()) if seg_kh > 0 else 0.0
+    avg_f = float(seg_df["Frequency"].mean()) if seg_kh > 0 else 0.0
+    avg_m = float(seg_df["Monetary"].mean()) if seg_kh > 0 else 0.0
+    ret_rate = float(seg_df["Returned_Y2"].mean() * 100) if (seg_kh > 0 and "Returned_Y2" in seg_df.columns) else 0.0
+    y2_rev = float(seg_df["Y2_Monetary"].sum()) if (seg_kh > 0 and "Y2_Monetary" in seg_df.columns) else 0.0
+
+    with st.container(border=True):
+        h_left, h_right = st.columns([6.2, 1.1])
+        with h_left:
+            st.markdown(
+                f'<div class="seg-drawer-banner" style="border-left-color:{fg};margin-bottom:0;">'
+                f'<div class="seg-drawer-left">'
+                f'<div class="seg-drawer-ico" style="background:{bg};color:{fg};">{ico}</div>'
+                f'<div>'
+                f'<div class="seg-drawer-title">Danh sách Khách hàng · {seg_name} '
+                f'<span class="gf-rule-tag" style="color:{fg};border-color:{fg}55;">{rule}</span></div>'
+                f'<div class="seg-drawer-sub">{strat}</div>'
+                f'</div>'
+                f'</div>'
+                f'</div>',
+                unsafe_allow_html=True,
+            )
+        with h_right:
+            st.write("")
+            if st.button("✕ Đóng", key=f"{key_prefix}_close_{seg_name}", use_container_width=True, type="secondary"):
+                st.session_state[state_key] = None
+                st.rerun()
+
+        st.write("")
+        st.markdown(
+            f'<div class="seg-mini-grid">'
+            f'<div class="seg-mini-box"><div class="seg-mini-lbl">Số khách hàng</div><div class="seg-mini-val" style="color:{fg};">{seg_kh:,}</div><div class="seg-mini-sub">Chiếm {seg_kh_pct:.1f}% tập KH Năm 1</div></div>'
+            f'<div class="seg-mini-box"><div class="seg-mini-lbl">Tổng doanh thu Năm 1</div><div class="seg-mini-val">£{seg_dt/1e6:,.2f}M</div><div class="seg-mini-sub">Đóng góp {seg_dt_pct:.1f}% tổng DT</div></div>'
+            f'<div class="seg-mini-box"><div class="seg-mini-lbl">Hành vi R · F · M TB</div><div class="seg-mini-val" style="font-size:1.05rem;">{avg_r:.0f}d · {avg_f:.1f}đ · £{avg_m:,.0f}</div><div class="seg-mini-sub">Trung bình mỗi khách hàng</div></div>'
+            f'<div class="seg-mini-box"><div class="seg-mini-lbl">Quay lại Năm 2</div><div class="seg-mini-val" style="color:#5EEAD4;">{ret_rate:.1f}%</div><div class="seg-mini-sub">Doanh thu Y2: £{y2_rev/1e6:,.2f}M</div></div>'
+            f'</div>',
+            unsafe_allow_html=True,
+        )
+
+        if seg_df.empty:
+            st.info(f"Hiện không có khách hàng nào trong phân khúc **{seg_name}**.")
+            return
+
+        # Enrich with customer metadata (Country, LastPurchase, TotalItems, UniqueProducts)
+        cust_meta = _build_customer_meta(df_clean)
+        if not cust_meta.empty:
+            seg_df = seg_df.merge(cust_meta, on="CustomerID", how="left")
+        else:
+            seg_df["QuocGia"] = "Unknown"
+            seg_df["LanMuaCuoi"] = ""
+            seg_df["TongSL"] = 0
+            seg_df["SoMatHang"] = 0
+
+        seg_df["QuocGia"] = seg_df["QuocGia"].fillna("Unknown")
+        seg_df["LanMuaCuoi"] = seg_df["LanMuaCuoi"].fillna("")
+        seg_df["SoMatHang"] = pd.to_numeric(seg_df["SoMatHang"], errors="coerce").fillna(0).astype(int)
+        if "Returned_Y2" not in seg_df.columns:
+            seg_df["Returned_Y2"] = 0
+        if "Y2_Monetary" not in seg_df.columns:
+            seg_df["Y2_Monetary"] = 0.0
+
+        # Search, Filter & Sort Controls
+        fc1, fc2, fc3 = st.columns([1.4, 1.1, 1.3])
+        with fc1:
+            q_txt = st.text_input(
+                "Tìm theo Mã KH hoặc Quốc gia:",
+                placeholder="Ví dụ: 18102 hoặc United Kingdom...",
+                key=f"{key_prefix}_search_{seg_name}",
+            )
+        with fc2:
+            y2_filter = st.selectbox(
+                "Trạng thái Năm 2:",
+                ["Tất cả", "Đã quay lại Năm 2", "Chưa quay lại Năm 2"],
+                key=f"{key_prefix}_y2f_{seg_name}",
+            )
+        with fc3:
+            sort_opt = st.selectbox(
+                "Sắp xếp theo:",
+                [
+                    "Chi tiêu Năm 1 (cao → thấp)",
+                    "Tần suất mua (cao → thấp)",
+                    "Mua gần nhất (R nhỏ → lớn)",
+                    "Doanh thu Năm 2 (cao → thấp)",
+                ],
+                key=f"{key_prefix}_sort_{seg_name}",
+            )
+
+        view_df = seg_df.copy()
+        if q_txt.strip():
+            q_low = q_txt.strip().lower()
+            mask_q = (
+                view_df["CustomerID"].astype(str).str.lower().str.contains(q_low, na=False)
+                | view_df["QuocGia"].astype(str).str.lower().str.contains(q_low, na=False)
+            )
+            view_df = view_df[mask_q]
+
+        if y2_filter == "Đã quay lại Năm 2":
+            view_df = view_df[view_df["Returned_Y2"] == 1]
+        elif y2_filter == "Chưa quay lại Năm 2":
+            view_df = view_df[view_df["Returned_Y2"] == 0]
+
+        sort_map = {
+            "Chi tiêu Năm 1 (cao → thấp)": ("Monetary", False),
+            "Tần suất mua (cao → thấp)": ("Frequency", False),
+            "Mua gần nhất (R nhỏ → lớn)": ("Recency", True),
+            "Doanh thu Năm 2 (cao → thấp)": ("Y2_Monetary", False),
+        }
+        s_col, s_asc = sort_map[sort_opt]
+        view_df = view_df.sort_values(s_col, ascending=s_asc).reset_index(drop=True)
+
+        # Toolbar: count + CSV export
+        tb_l, tb_r = st.columns([2.2, 1])
+        with tb_l:
+            st.caption(f"Đang hiển thị **{len(view_df):,} / {seg_kh:,}** khách hàng thuộc phân khúc **{seg_name}**")
+        with tb_r:
+            csv_seg = view_df[
+                ["CustomerID", "QuocGia", "LanMuaCuoi", "Recency", "Frequency", "Monetary", "RFM_Score", "Returned_Y2", "Y2_Monetary", "SoMatHang"]
+            ].to_csv(index=False, encoding="utf-8-sig").encode("utf-8-sig")
+            st.download_button(
+                f"Tải danh sách lọc ({len(view_df):,} KH)",
+                data=csv_seg,
+                file_name=f"khach_hang_{seg_name.lower().replace(' ', '_')}.csv",
+                mime="text/csv",
+                use_container_width=True,
+                key=f"{key_prefix}_dl_{seg_name}",
+            )
+
+        if view_df.empty:
+            st.warning("Không tìm thấy khách hàng nào khớp với từ khóa hoặc bộ lọc hiện tại.")
+            return
+
+        display_tbl = view_df.assign(
+            TrangThaiY2=np.where(view_df["Returned_Y2"] == 1, "✅ Quay lại", "⭕ Chưa quay lại"),
+            DiemRFM=view_df["R_Score"].astype(str) + "-" + view_df["F_Score"].astype(str) + "-" + view_df["M_Score"].astype(str),
+        )[
+            ["CustomerID", "QuocGia", "LanMuaCuoi", "Recency", "Frequency", "Monetary", "DiemRFM", "TrangThaiY2", "Y2_Monetary", "SoMatHang"]
+        ].rename(columns={
+            "CustomerID": "Mã KH",
+            "QuocGia": "Quốc gia",
+            "LanMuaCuoi": "Lần mua cuối",
+            "Recency": "Recency (ngày)",
+            "Frequency": "Frequency (đơn)",
+            "Monetary": "Chi tiêu Y1 (£)",
+            "DiemRFM": "Điểm R-F-M",
+            "TrangThaiY2": "Năm 2",
+            "Y2_Monetary": "Doanh thu Y2 (£)",
+            "SoMatHang": "Số mã SP",
+        })
+
+        st.dataframe(
+            display_tbl,
+            use_container_width=True,
+            hide_index=True,
+            height=340,
+            column_config={
+                "Recency (ngày)": st.column_config.NumberColumn(format="%d"),
+                "Frequency (đơn)": st.column_config.NumberColumn(format="%d"),
+                "Chi tiêu Y1 (£)": st.column_config.NumberColumn(format="£%,.2f"),
+                "Doanh thu Y2 (£)": st.column_config.NumberColumn(format="£%,.2f"),
+                "Số mã SP": st.column_config.NumberColumn(format="%d"),
+            },
+        )
+
+        # Inline Quick Customer Inspector inside the segment drawer
+        st.write("")
+        cid_choices = view_df["CustomerID"].astype(str).tolist()
+        sel_c = st.selectbox(
+            f"🔍 Xem nhanh hồ sơ & lịch sử mua hàng của 1 khách hàng trong nhóm {seg_name}:",
+            cid_choices,
+            key=f"{key_prefix}_inspect_{seg_name}",
+        )
+        crow_match = view_df[view_df["CustomerID"].astype(str) == str(sel_c)]
+        if not crow_match.empty:
+            cr = crow_match.iloc[0]
+            meters_inline = (
+                score_dots_html("Recency (R)", cr["R_Score"], "#60A5FA")
+                + score_dots_html("Frequency (F)", cr["F_Score"], "#38BDF8")
+                + score_dots_html("Monetary (M)", cr["M_Score"], "#34D399")
+            )
+            cust_tx = df_clean[df_clean["CustomerID"].astype(str) == str(sel_c)].sort_values("InvoiceDate", ascending=False)
+            top_prods = []
+            if not cust_tx.empty and "Description" in cust_tx.columns:
+                tp = (
+                    cust_tx[cust_tx["Description"].astype(str).str.strip() != ""]
+                    .groupby("Description", as_index=False)["Quantity"]
+                    .sum()
+                    .sort_values("Quantity", ascending=False)
+                    .head(3)
+                )
+                top_prods = [(str(r.Description)[:36], int(r.Quantity)) for r in tp.itertuples()]
+            prod_html = (
+                "".join(f'<span class="seg-prod-chip">{name} · <b>{qty:,} cái</b></span>' for name, qty in top_prods)
+                if top_prods
+                else '<span class="seg-prod-chip">Chưa có mô tả sản phẩm</span>'
+            )
+            y2_status_txt = f"Đã quay lại (£{cr['Y2_Monetary']:,.0f})" if cr["Returned_Y2"] == 1 else "Chưa quay lại Năm 2"
+            st.markdown(
+                f'<div class="seg-quick-box" style="border-left:4px solid {fg};">'
+                f'<div class="profile-top" style="margin-bottom:6px;">'
+                f'<span class="profile-id" style="font-size:1.15rem;">Khách hàng #{sel_c} · {cr["QuocGia"]}</span>'
+                f'<span class="seg-badge" style="background:{fg};">{seg_name} · RFM {cr["RFM_Score"]}</span>'
+                f'</div>'
+                f'<div class="strat-desc">Mua cuối: <b style="color:#F8FAFC;">{cr["LanMuaCuoi"]}</b> ({int(cr["Recency"])} ngày trước) · '
+                f'Tổng <b style="color:#F8FAFC;">{int(cr["Frequency"])} đơn</b> · Chi tiêu Y1: <b style="color:#5EEAD4;">£{cr["Monetary"]:,.2f}</b> · '
+                f'Năm 2: <b style="color:#BAE6FD;">{y2_status_txt}</b></div>'
+                f'<div class="meter-row" style="margin-top:10px;padding-top:10px;">{meters_inline}</div>'
+                f'<div style="margin-top:10px;"><span class="gf-stat-lbl">Sản phẩm mua nhiều nhất:</span><br>{prod_html}</div>'
+                f'</div>',
+                unsafe_allow_html=True,
+            )
+
+            if not cust_tx.empty:
+                with st.expander(f"Xem 10 giao dịch gần nhất của khách hàng #{sel_c}", expanded=False):
+                    recent10 = cust_tx[["InvoiceNo", "InvoiceDate", "StockCode", "Description", "Quantity", "UnitPrice", "TotalPrice"]].head(10).rename(columns={
+                        "InvoiceNo": "Mã hóa đơn",
+                        "InvoiceDate": "Ngày mua",
+                        "StockCode": "Mã SP",
+                        "Description": "Mô tả sản phẩm",
+                        "Quantity": "Số lượng",
+                        "UnitPrice": "Đơn giá (£)",
+                        "TotalPrice": "Thành tiền (£)",
+                    })
+                    st.dataframe(
+                        recent10,
+                        use_container_width=True,
+                        hide_index=True,
+                        column_config={
+                            "Đơn giá (£)": st.column_config.NumberColumn(format="£%.2f"),
+                            "Thành tiền (£)": st.column_config.NumberColumn(format="£%,.2f"),
+                        },
+                    )
+
+
 def _top_customers_in_segment(rfm_df: pd.DataFrame, seg_name: str, n: int = 3):
     if rfm_df is None or rfm_df.empty:
         return []
@@ -1743,7 +2463,7 @@ def _top_customers_in_segment(rfm_df: pd.DataFrame, seg_name: str, n: int = 3):
     return out
 
 
-def render_dual_customer_group_frames(rfm_df: pd.DataFrame, val_df: pd.DataFrame):
+def render_dual_customer_group_frames(rfm_df: pd.DataFrame, val_df: pd.DataFrame, df_clean: pd.DataFrame):
     summary = _safe_summary_5_segments(rfm_df).set_index("Segment")
     val_sum = _safe_validation_5_segments(val_df).set_index("Segment")
     total_kh_all = max(len(rfm_df) if rfm_df is not None else 0, 1)
@@ -1870,6 +2590,40 @@ def render_dual_customer_group_frames(rfm_df: pd.DataFrame, val_df: pd.DataFrame
             unsafe_allow_html=True,
         )
 
+    if "tab1_active_seg" not in st.session_state:
+        st.session_state["tab1_active_seg"] = None
+
+    with col_left:
+        st.markdown('<div class="seg-click-hint">👆 Bấm vào phân khúc bên dưới để xem thông tin khách hàng:</div>', unsafe_allow_html=True)
+        gb1, gb2, gb3 = st.columns(3)
+        for btn_col, seg in zip((gb1, gb2, gb3), growth_segs):
+            is_act = st.session_state.get("tab1_active_seg") == seg
+            lbl = f"✓ {SEG_BTN_SHORT[seg]}" if is_act else SEG_BTN_SHORT[seg]
+            if btn_col.button(lbl, key=f"t1_seg_btn_{seg}", use_container_width=True, type="primary" if is_act else "secondary"):
+                _toggle_segment_state("tab1_active_seg", seg)
+                st.rerun()
+
+    with col_right:
+        st.markdown('<div class="seg-click-hint">👆 Bấm vào phân khúc bên dưới để xem thông tin khách hàng:</div>', unsafe_allow_html=True)
+        rb1, rb2, rb3 = st.columns(3)
+        for btn_col, seg in zip((rb1, rb2, rb3), ["At Risk", "Lost Customers", "Others"]):
+            is_act = st.session_state.get("tab1_active_seg") == seg
+            lbl = f"✓ {SEG_BTN_SHORT[seg]}" if is_act else SEG_BTN_SHORT[seg]
+            if btn_col.button(lbl, key=f"t1_seg_btn_{seg}", use_container_width=True, type="primary" if is_act else "secondary"):
+                _toggle_segment_state("tab1_active_seg", seg)
+                st.rerun()
+
+    if st.session_state.get("tab1_active_seg"):
+        st.write("")
+        render_segment_customer_explorer(
+            st.session_state["tab1_active_seg"],
+            rfm_df,
+            val_df,
+            df_clean,
+            state_key="tab1_active_seg",
+            key_prefix="tab1_exp",
+        )
+
 
 def render_segment_spotlight_card(seg_name: str, summary_df: pd.DataFrame, val_sum_df: pd.DataFrame, rfm_df: pd.DataFrame):
     srow = summary_df.set_index("Segment").loc[seg_name]
@@ -1889,15 +2643,15 @@ def render_segment_spotlight_card(seg_name: str, summary_df: pd.DataFrame, val_s
         f'<div class="spot-head">'
         f'<div class="gf-seg-left">'
         f'<div class="persona-ico" style="background:{bg};color:{fg};">{ico}</div>'
-        f'<div><div class="gf-title" style="font-size:1.04rem;">{seg_name}</div>'
-        f'<div style="font-size:0.74rem;color:#94A3B8;">{SEG_SHORT_ACTION.get(seg_name, "")}</div></div>'
+        f'<div><div class="gf-title" style="font-size:1.14rem;">{seg_name}</div>'
+        f'<div style="font-size:0.86rem;color:#94A3B8;">{SEG_SHORT_ACTION.get(seg_name, "")}</div></div>'
         f'</div>'
         f'<span class="persona-pct" style="background:{bg};color:{fg};border:1px solid {fg}55;">{rule}</span>'
         f'</div>'
         f'<div class="spot-metrics">'
         f'<div class="spot-m"><div class="spot-m-lbl">Số khách hàng</div><div class="spot-m-val">{int(srow["So_KH"]):,} <span style="font-size:0.75rem;color:{fg};">({srow["Ty_Trong_KH"]:.1f}%)</span></div></div>'
         f'<div class="spot-m"><div class="spot-m-lbl">Doanh thu Năm 1</div><div class="spot-m-val">£{srow["Tong_Doanh_Thu"]/1e6:,.2f}M <span style="font-size:0.75rem;color:#34D399;">({srow["Ty_Trong_DT"]:.1f}%)</span></div></div>'
-        f'<div class="spot-m"><div class="spot-m-lbl">R · F · M trung bình</div><div class="spot-m-val" style="font-size:0.86rem;">{srow["Recency_TB"]:.0f}d · {srow["Frequency_TB"]:.1f}đ · £{srow["Monetary_TB"]:,.0f}</div></div>'
+        f'<div class="spot-m"><div class="spot-m-lbl">R · F · M trung bình</div><div class="spot-m-val" style="font-size:0.96rem;">{srow["Recency_TB"]:.0f}d · {srow["Frequency_TB"]:.1f}đ · £{srow["Monetary_TB"]:,.0f}</div></div>'
         f'<div class="spot-m"><div class="spot-m-lbl">Tỷ lệ mua lại Năm 2</div><div class="spot-m-val" style="color:{fg};">{vrow["Ty_Le_Mua_Lai"]:.1f}% <span style="font-size:0.74rem;color:#94A3B8;">({vrow["Pct_DT_Y2"]:.1f}% DT Y2)</span></div></div>'
         f'</div>'
         f'<div class="gf-stat-lbl" style="margin-bottom:2px;">Top 3 khách hàng tiêu biểu trong nhóm:</div>'
@@ -2028,12 +2782,12 @@ if option_menu is not None:
                     "border": "1px solid rgba(148, 163, 184, 0.16)",
                     "border-radius": "15px",
                     "margin-bottom": "18px",
-                    "font-family": "'Plus Jakarta Sans', 'Be Vietnam Pro', sans-serif",
+                    "font-family": "'Lexend', 'Nunito', sans-serif",
                 },
                 "icon": {"color": "#94A3B8", "font-size": "14px"},
                 "nav-link": {
-                    "font-size": "13.5px",
-                    "font-weight": "700",
+                    "font-size": "14.5px",
+                    "font-weight": "600",
                     "color": "#94A3B8",
                     "text-align": "center",
                     "border-radius": "10px",
@@ -2041,7 +2795,7 @@ if option_menu is not None:
                     "--hover-color": "rgba(30, 41, 59, 0.9)",
                 },
                 "nav-link-selected": {
-                    "background": "linear-gradient(135deg, #2563EB 0%, #4F46E5 100%)",
+                    "background": "linear-gradient(135deg, #3B82F6 0%, #6366F1 100%)",
                     "color": "#FFFFFF",
                 },
             },
@@ -2122,6 +2876,8 @@ if selected_page == "Tổng quan":
         unsafe_allow_html=True,
     )
 
+    render_web_intro_section(raw_rows, df_clean)
+
     render_pipeline_strip()
 
     c1, c2, c3, c4 = st.columns(4)
@@ -2132,7 +2888,7 @@ if selected_page == "Tổng quan":
     c4.markdown(kpi_card_html("Phạm vi thị trường", f"{df_clean['Country'].nunique()} quốc gia", "Giai đoạn <b>12/2009 – 12/2011</b>", "globe", "#FBBF24", "rgba(245,158,11,0.16)"), unsafe_allow_html=True)
 
     st.write("")
-    render_dual_customer_group_frames(rfm_df, val_df)
+    render_dual_customer_group_frames(rfm_df, val_df, df_clean)
 
     st.write("")
     left, right = st.columns([1.4, 1])
@@ -2145,7 +2901,7 @@ if selected_page == "Tổng quan":
                     x=log_df["Số dòng còn lại"],
                     textposition="inside",
                     textinfo="value+percent initial",
-                    textfont=dict(color="#FFFFFF", size=12, family="JetBrains Mono, monospace"),
+                    textfont=dict(color="#FFFFFF", size=12, family="Lexend, sans-serif"),
                     marker=dict(color=["#1E40AF", "#2563EB", "#3B82F6", "#0284C7", "#0EA5E9", "#14B8A6", "#10B981"][:len(log_df)]),
                     hovertemplate="<b>%{y}</b><br>Còn lại: %{x:,.0f} dòng<extra></extra>",
                 )
@@ -2162,7 +2918,7 @@ if selected_page == "Tổng quan":
                 color="Phân khúc", color_discrete_map=SEG_COLORS, hole=0.67,
             )
             fig_donut.update_traces(
-                textinfo="percent", textposition="inside", textfont=dict(color="#FFFFFF", size=11.5, family="JetBrains Mono, monospace"),
+                textinfo="percent", textposition="inside", textfont=dict(color="#FFFFFF", size=11.5, family="Lexend, sans-serif"),
                 hovertemplate="<b>%{label}</b><br>Số lượng: %{value:,} KH (%{percent})<extra></extra>",
             )
             fig_donut.update_layout(
@@ -2177,7 +2933,13 @@ if selected_page == "Tổng quan":
 
     st.write("")
     with st.container(border=True):
-        card_header("Xu hướng doanh thu theo tháng", "Tổng doanh thu sạch (£) toàn hệ thống từ 12/2009 đến 12/2011")
+        st.markdown(
+            f'<div class="card-head-art">{CHART_TREND_SVG}'
+            f'<div><p class="card-title" style="margin-bottom:3px;">Xu hướng doanh thu theo tháng</p>'
+            f'<p class="card-sub" style="margin:0;">Tổng doanh thu sạch (£) toàn hệ thống từ 12/2009 đến 12/2011 theo dõi mùa vụ bán lẻ</p>'
+            f'</div></div>',
+            unsafe_allow_html=True,
+        )
         monthly = df_clean.assign(Thang=df_clean["InvoiceDate"].dt.to_period("M").astype(str)).groupby("Thang", as_index=False)["TotalPrice"].sum()
         fig_rev_m = px.area(monthly, x="Thang", y="TotalPrice")
         fig_rev_m.update_traces(
@@ -2229,15 +2991,20 @@ elif selected_page == "Phân khúc RFM":
         unsafe_allow_html=True,
     )
 
-    # 5 Persona Mini-Cards trực quan
+    if "tab2_active_seg" not in st.session_state:
+        st.session_state["tab2_active_seg"] = None
+
+    # 5 Persona Mini-Cards trực quan + nút bấm xem chi tiết KH từng phân khúc
     p_cols = st.columns(5)
     for col_box, row in zip(p_cols, summary.itertuples()):
         fg = SEG_COLORS.get(row.Segment, "#3B82F6")
         bg = SEG_BG.get(row.Segment, "rgba(59,130,246,0.16)")
         ico = SEG_ICONS.get(row.Segment, "")
         bar_w = min(100.0, max(4.0, float(row.Ty_Trong_DT)))
+        is_act = st.session_state.get("tab2_active_seg") == row.Segment
+        active_glow = f"box-shadow:0 0 0 2px {fg}, 0 10px 26px rgba(0,0,0,0.38);" if is_act else ""
         col_box.markdown(
-            f'<div class="persona-card" style="border-top:3px solid {fg};">'
+            f'<div class="persona-card" style="border-top:3px solid {fg};margin-bottom:8px;{active_glow}">'
             f'<div class="persona-top">'
             f'<div class="persona-ico" style="background:{bg};color:{fg};">{ico}</div>'
             f'<span class="persona-pct" style="background:{bg};color:{fg};">{row.Ty_Trong_KH:.1f}% KH</span>'
@@ -2248,6 +3015,21 @@ elif selected_page == "Phân khúc RFM":
             f'<div class="persona-foot">{row.Ty_Trong_DT:.1f}% DT · TB £{row.Monetary_TB:,.0f}</div>'
             f'</div>',
             unsafe_allow_html=True,
+        )
+        btn_lbl = "✓ Đang xem KH" if is_act else f"Xem {int(row.So_KH):,} KH ›"
+        if col_box.button(btn_lbl, key=f"t2_persona_btn_{row.Segment}", use_container_width=True, type="primary" if is_act else "secondary"):
+            _toggle_segment_state("tab2_active_seg", row.Segment)
+            st.rerun()
+
+    if st.session_state.get("tab2_active_seg"):
+        st.write("")
+        render_segment_customer_explorer(
+            st.session_state["tab2_active_seg"],
+            rfm_df,
+            val_df,
+            df_clean,
+            state_key="tab2_active_seg",
+            key_prefix="tab2_exp",
         )
 
     st.write("")
@@ -2261,9 +3043,17 @@ elif selected_page == "Phân khúc RFM":
         with sp_col1:
             seg_a = st.selectbox("Khung trái — Chọn nhóm khách hàng A:", SEG_ORDER, index=0, key="spot_seg_a")
             render_segment_spotlight_card(seg_a, summary, val_sum_tab2, rfm_df)
+            st.write("")
+            if st.button(f"Xem danh sách KH nhóm {seg_a} ›", key="spot_open_a", use_container_width=True, type="secondary"):
+                st.session_state["tab2_active_seg"] = seg_a
+                st.rerun()
         with sp_col2:
             seg_b = st.selectbox("Khung phải — Chọn nhóm khách hàng B:", SEG_ORDER, index=3, key="spot_seg_b")
             render_segment_spotlight_card(seg_b, summary, val_sum_tab2, rfm_df)
+            st.write("")
+            if st.button(f"Xem danh sách KH nhóm {seg_b} ›", key="spot_open_b", use_container_width=True, type="secondary"):
+                st.session_state["tab2_active_seg"] = seg_b
+                st.rerun()
 
     st.write("")
     b_left, b_right = st.columns([1.15, 1])
@@ -2302,7 +3092,7 @@ elif selected_page == "Phân khúc RFM":
             fig_bar = px.bar(summary, x="Segment", y=y_col, color="Segment", color_discrete_map=SEG_COLORS, text=y_col)
             fig_bar.update_traces(
                 texttemplate=txt_fmt, textposition="outside",
-                textfont=dict(family="JetBrains Mono, monospace", size=11.5),
+                textfont=dict(family="Lexend, sans-serif", size=11.5),
                 hovertemplate=f"<b>%{{x}}</b><br>{hov_fmt}<extra></extra>",
             )
             fig_bar.update_layout(showlegend=False, xaxis_title="", yaxis_title="")
@@ -2396,7 +3186,7 @@ elif selected_page == "Kiểm chứng & Chiến lược":
             )
             fig_ret.update_traces(
                 texttemplate="%{text:.1f}%", textposition="outside",
-                textfont=dict(family="JetBrains Mono, monospace", size=11.5),
+                textfont=dict(family="Lexend, sans-serif", size=11.5),
                 hovertemplate="<b>%{y}</b><br>Tỷ lệ mua lại: %{x:.1f}%<extra></extra>",
             )
             fig_ret.update_layout(showlegend=False, xaxis_title="", yaxis_title="", xaxis_range=[0, 114])
@@ -2411,7 +3201,7 @@ elif selected_page == "Kiểm chứng & Chiến lược":
             )
             fig_rev.update_traces(
                 texttemplate="%{text:.1f}%", textposition="outside",
-                textfont=dict(family="JetBrains Mono, monospace", size=11.5),
+                textfont=dict(family="Lexend, sans-serif", size=11.5),
                 hovertemplate="<b>%{x}</b><br>Đóng góp DT Năm 2: %{y:.1f}%<extra></extra>",
             )
             fig_rev.update_layout(showlegend=False, xaxis_title="", yaxis_title="", yaxis_range=[0, 88])
@@ -2421,7 +3211,13 @@ elif selected_page == "Kiểm chứng & Chiến lược":
     s_left, s_right = st.columns([1.08, 1])
     with s_left:
         with st.container(border=True):
-            card_header("Bộ mô phỏng phân bổ ngân sách Marketing", "Tự động tính ngân sách và chi phí tối ưu trên từng khách hàng")
+            st.markdown(
+                f'<div class="card-head-art">{BUDGET_SIM_SVG}'
+                f'<div><p class="card-title" style="margin-bottom:3px;">Bộ mô phỏng phân bổ ngân sách Marketing</p>'
+                f'<p class="card-sub" style="margin:0;">Tự động tính ngân sách và chi phí tối ưu trên từng khách hàng theo mục tiêu chiến dịch</p>'
+                f'</div></div>',
+                unsafe_allow_html=True,
+            )
             b1, b2 = st.columns(2)
             with b1:
                 budget = st.number_input("Tổng ngân sách (£):", min_value=1000, max_value=500000, value=10000, step=1000)
@@ -2467,6 +3263,28 @@ elif selected_page == "Kiểm chứng & Chiến lược":
                     f'</div></div>',
                     unsafe_allow_html=True,
                 )
+
+            if "tab3_active_seg" not in st.session_state:
+                st.session_state["tab3_active_seg"] = None
+            st.markdown('<div class="seg-click-hint">👆 Bấm vào phân khúc để mở danh sách khách hàng triển khai chiến dịch:</div>', unsafe_allow_html=True)
+            t3_cols = st.columns(5)
+            for c_btn, seg in zip(t3_cols, SEG_ORDER):
+                is_act = st.session_state.get("tab3_active_seg") == seg
+                lbl = f"✓ {SEG_BTN_SHORT[seg]}" if is_act else SEG_BTN_SHORT[seg]
+                if c_btn.button(lbl, key=f"t3_seg_btn_{seg}", use_container_width=True, type="primary" if is_act else "secondary"):
+                    _toggle_segment_state("tab3_active_seg", seg)
+                    st.rerun()
+
+    if st.session_state.get("tab3_active_seg"):
+        st.write("")
+        render_segment_customer_explorer(
+            st.session_state["tab3_active_seg"],
+            rfm_df,
+            val_df,
+            df_clean,
+            state_key="tab3_active_seg",
+            key_prefix="tab3_exp",
+        )
 
     st.write("")
     with st.container(border=True):
@@ -2704,7 +3522,7 @@ elif selected_page == "Tra cứu khách hàng":
                     template="plotly_dark",
                     paper_bgcolor="rgba(0,0,0,0)",
                     plot_bgcolor="rgba(0,0,0,0)",
-                    font=dict(family="Be Vietnam Pro, sans-serif", color="#CBD5E1", size=11.5),
+                    font=dict(family="Nunito, Lexend, sans-serif", color="#CBD5E1", size=13),
                     height=330,
                     margin=dict(l=34, r=34, t=20, b=36),
                     polar=dict(
