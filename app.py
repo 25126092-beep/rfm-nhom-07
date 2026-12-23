@@ -1,3 +1,4 @@
+import base64
 import io
 import os
 import zipfile
@@ -15,8 +16,25 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
+# Bật giao diện tối của Streamlit để bảng dữ liệu, ô chọn và ô nhập cùng tông với trang
+if st.get_option("theme.base") != "dark":
+    try:
+        for _opt, _val in {
+            "theme.base": "dark",
+            "theme.primaryColor": "#FFC93C",
+            "theme.backgroundColor": "#10183A",
+            "theme.secondaryBackgroundColor": "#18214A",
+            "theme.textColor": "#F5F7FF",
+        }.items():
+            st._config.set_option(_opt, _val)
+        _theme_changed = True
+    except Exception:
+        _theme_changed = False
+    if _theme_changed:
+        st.rerun()
+
 # ==============================================================================
-# BỘ 33 HÌNH MINH HỌA VECTOR (SVG) & 15 ICON — SẮC NÉT, NHẸ NHÀNG, CHUYÊN NGHIỆP
+# HÌNH MINH HỌA VECTOR (SVG) & BIỂU TƯỢNG
 # ==============================================================================
 
 
@@ -39,185 +57,6 @@ BRAND_LOGO_SVG = (
     '<circle cx="35.5" cy="9.5" r="3" fill="#FDE047" stroke="#0F172A" stroke-width="1.2"/>'
     '</svg>'
 )
-HERO_SVG = (
-    '<svg viewBox="0 0 420 240" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:410px;height:auto;display:block;">'
-    '<defs>'
-    '<linearGradient id="heroCardBg" x1="0" y1="0" x2="420" y2="240" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#1E293B" stop-opacity="0.88"/><stop offset="100%" stop-color="#0B1224" stop-opacity="0.95"/>'
-    '</linearGradient>'
-    '<linearGradient id="heroGlowA" x1="0" y1="0" x2="1" y2="1">'
-    '<stop offset="0%" stop-color="#3B82F6" stop-opacity="0.45"/><stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>'
-    '</linearGradient>'
-    '<linearGradient id="heroBarBlue" x1="0" y1="0" x2="0" y2="1">'
-    '<stop offset="0%" stop-color="#60A5FA"/><stop offset="100%" stop-color="#2563EB"/>'
-    '</linearGradient>'
-    '<linearGradient id="heroBarCyan" x1="0" y1="0" x2="0" y2="1">'
-    '<stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#0284C7"/>'
-    '</linearGradient>'
-    '<linearGradient id="heroBarEmerald" x1="0" y1="0" x2="0" y2="1">'
-    '<stop offset="0%" stop-color="#34D399"/><stop offset="100%" stop-color="#059669"/>'
-    '</linearGradient>'
-    '<linearGradient id="heroArea" x1="0" y1="60" x2="0" y2="178" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#38BDF8" stop-opacity="0.32"/><stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>'
-    '</linearGradient>'
-    '<linearGradient id="heroPill" x1="0" y1="0" x2="1" y2="0">'
-    '<stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#4F46E5"/>'
-    '</linearGradient>'
-    '</defs>'
-    # Outer glass frame & ambient halos
-    '<rect x="10" y="10" width="400" height="220" rx="24" fill="url(#heroCardBg)" stroke="#334155" stroke-opacity="0.7" stroke-width="1.2"/>'
-    '<circle cx="362" cy="48" r="56" fill="url(#heroGlowA)"/>'
-    '<circle cx="62" cy="196" r="44" fill="#10B981" fill-opacity="0.1"/>'
-    # Subtle grid lines
-    '<g stroke="#1E293B" stroke-width="1">'
-    '<line x1="36" y1="84" x2="252" y2="84" stroke-dasharray="3 4"/>'
-    '<line x1="36" y1="116" x2="252" y2="116" stroke-dasharray="3 4"/>'
-    '<line x1="36" y1="148" x2="252" y2="148" stroke-dasharray="3 4"/>'
-    '</g>'
-    # Main terminal window
-    '<rect x="26" y="28" width="240" height="176" rx="18" fill="#090F1E" stroke="#334155" stroke-opacity="0.8" stroke-width="1.2"/>'
-    '<circle cx="44" cy="45" r="4" fill="#F43F5E"/><circle cx="57" cy="45" r="4" fill="#F59E0B"/><circle cx="70" cy="45" r="4" fill="#10B981"/>'
-    '<rect x="88" y="40" width="92" height="10" rx="5" fill="#1E293B"/>'
-    '<rect x="192" y="40" width="58" height="10" rx="5" fill="#1E3A8A" fill-opacity="0.85"/>'
-    '<text x="202" y="47.5" fill="#93C5FD" font-size="7" font-family="Lexend,sans-serif" font-weight="700">RFM LIVE</text>'
-    # Area under trend line
-    '<path d="M54 148 L92 126 L130 134 L168 96 L206 76 L236 86 L236 178 L54 178 Z" fill="url(#heroArea)"/>'
-    # Baseline & 5 RFM bars
-    '<line x1="42" y1="178" x2="250" y2="178" stroke="#334155" stroke-width="1.4"/>'
-    '<rect x="48" y="144" width="24" height="34" rx="6" fill="url(#heroBarCyan)" fill-opacity="0.85"/>'
-    '<rect x="84" y="124" width="24" height="54" rx="6" fill="url(#heroBarBlue)"/>'
-    '<rect x="120" y="132" width="24" height="46" rx="6" fill="url(#heroBarCyan)"/>'
-    '<rect x="156" y="96" width="24" height="82" rx="6" fill="url(#heroBarBlue)"/>'
-    '<rect x="192" y="76" width="24" height="102" rx="6" fill="url(#heroBarEmerald)"/>'
-    '<rect x="228" y="108" width="16" height="70" rx="5" fill="#6366F1" fill-opacity="0.8"/>'
-    # Trend spline
-    '<path d="M60 132 L96 112 L132 120 L168 84 L204 64 L236 94" stroke="#7DD3FC" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
-    '<circle cx="60" cy="132" r="4" fill="#090F1E" stroke="#7DD3FC" stroke-width="2.2"/>'
-    '<circle cx="96" cy="112" r="4" fill="#090F1E" stroke="#7DD3FC" stroke-width="2.2"/>'
-    '<circle cx="132" cy="120" r="4" fill="#090F1E" stroke="#7DD3FC" stroke-width="2.2"/>'
-    '<circle cx="168" cy="84" r="4.2" fill="#090F1E" stroke="#7DD3FC" stroke-width="2.2"/>'
-    '<circle cx="204" cy="64" r="5" fill="#34D399" stroke="#090F1E" stroke-width="2.2"/>'
-    # Floating Card 1: Retention Radar
-    '<rect x="252" y="34" width="144" height="76" rx="16" fill="#131F36" stroke="#3B82F6" stroke-opacity="0.45" stroke-width="1.2"/>'
-    '<circle cx="282" cy="64" r="17" fill="#0F172A" stroke="#1E3A8A" stroke-width="4"/>'
-    '<path d="M282 47 A17 17 0 1 1 266.5 71" stroke="#34D399" stroke-width="4" stroke-linecap="round"/>'
-    '<text x="271.5" y="67.5" fill="#F8FAFC" font-size="8.5" font-family="Lexend,sans-serif" font-weight="700">91%</text>'
-    '<text x="307" y="57" fill="#94A3B8" font-size="8" font-family="Lexend,sans-serif" font-weight="600">CHAMPIONS Y2</text>'
-    '<text x="307" y="72" fill="#FFFFFF" font-size="12" font-family="Lexend,sans-serif" font-weight="700">PARETO VIP</text>'
-    '<rect x="266" y="92" width="116" height="7" rx="3.5" fill="#0B1120"/>'
-    '<rect x="266" y="92" width="84" height="7" rx="3.5" fill="url(#heroBarEmerald)"/>'
-    # Floating Card 2: Data Shield
-    '<rect x="278" y="122" width="118" height="44" rx="13" fill="#0F172A" stroke="#334155" stroke-width="1.2"/>'
-    '<circle cx="299" cy="144" r="11" fill="#1E3A8A" fill-opacity="0.8"/>'
-    '<path d="M294.5 144 L297.8 147.2 L304 140.5" stroke="#60A5FA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
-    '<text x="316" y="140" fill="#F8FAFC" font-size="9.5" font-family="Lexend,sans-serif" font-weight="700">6-Step Clean</text>'
-    '<text x="316" y="153" fill="#64748B" font-size="8" font-family="Lexend,sans-serif">AUTO VERIFIED</text>'
-    # Floating Pill 3: RFM Engine
-    '<rect x="256" y="176" width="140" height="40" rx="13" fill="url(#heroPill)"/>'
-    '<text x="270" y="193" fill="#BFDBFE" font-size="8" font-family="Lexend,sans-serif" font-weight="600">RFM QUANTILE 1-5</text>'
-    '<text x="270" y="207" fill="#FFFFFF" font-size="11.5" font-family="Lexend,sans-serif" font-weight="800">5 PHÂN KHÚC MỤC TIÊU</text>'
-    '</svg>'
-)
-
-HERO_LEFT_SVG = (
-    '<svg viewBox="0 0 280 230" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:268px;height:auto;display:block;">'
-    '<defs>'
-    '<linearGradient id="hlCardBg" x1="0" y1="0" x2="280" y2="230" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#1E293B" stop-opacity="0.88"/><stop offset="100%" stop-color="#0B1224" stop-opacity="0.95"/>'
-    '</linearGradient>'
-    '<linearGradient id="hlGlow" x1="0" y1="0" x2="1" y2="1">'
-    '<stop offset="0%" stop-color="#6366F1" stop-opacity="0.45"/><stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>'
-    '</linearGradient>'
-    '<linearGradient id="hlRing" x1="60" y1="50" x2="170" y2="160" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#38BDF8"/><stop offset="50%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#10B981"/>'
-    '</linearGradient>'
-    '</defs>'
-    '<rect x="8" y="8" width="264" height="214" rx="22" fill="url(#hlCardBg)" stroke="#334155" stroke-opacity="0.72" stroke-width="1.2"/>'
-    '<circle cx="62" cy="48" r="46" fill="url(#hlGlow)"/>'
-    '<circle cx="222" cy="186" r="36" fill="#3B82F6" fill-opacity="0.12"/>'
-    '<rect x="24" y="22" width="114" height="22" rx="11" fill="#0F172A" stroke="#3B82F6" stroke-opacity="0.45"/>'
-    '<circle cx="37" cy="33" r="4" fill="#38BDF8"/>'
-    '<text x="47" y="36.5" fill="#BAE6FD" font-size="8" font-family="Lexend,sans-serif" font-weight="700">CUSTOMER GRAPH</text>'
-    '<circle cx="114" cy="118" r="56" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 4"/>'
-    '<circle cx="114" cy="118" r="38" stroke="url(#hlRing)" stroke-opacity="0.55" stroke-width="1.6"/>'
-    '<circle cx="114" cy="118" r="22" fill="#0F172A" stroke="#60A5FA" stroke-width="2"/>'
-    '<circle cx="114" cy="112" r="6.5" fill="#93C5FD"/>'
-    '<path d="M103 128 C103 121.5 125 121.5 125 128" stroke="#93C5FD" stroke-width="2.3" stroke-linecap="round"/>'
-    '<circle cx="114" cy="62" r="10" fill="#1E3A8A" stroke="#3B82F6" stroke-width="1.6"/>'
-    '<text x="106.5" y="65.2" fill="#DBEAFE" font-size="7.8" font-family="Lexend,sans-serif" font-weight="800">VIP</text>'
-    '<circle cx="166" cy="96" r="9.5" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1.6"/>'
-    '<text x="163" y="99.2" fill="#E0F2FE" font-size="8.5" font-family="Lexend,sans-serif" font-weight="800">L</text>'
-    '<circle cx="152" cy="158" r="9.5" fill="#064E3B" stroke="#10B981" stroke-width="1.6"/>'
-    '<text x="149" y="161.2" fill="#D1FAE5" font-size="8.5" font-family="Lexend,sans-serif" font-weight="800">P</text>'
-    '<circle cx="72" cy="156" r="9.5" fill="#78350F" stroke="#F59E0B" stroke-width="1.6"/>'
-    '<text x="68.5" y="159.2" fill="#FEF3C7" font-size="8.5" font-family="Lexend,sans-serif" font-weight="800">R</text>'
-    '<circle cx="62" cy="96" r="9.5" fill="#881337" stroke="#F43F5E" stroke-width="1.6"/>'
-    '<text x="58.5" y="99.2" fill="#FFE4E6" font-size="8.5" font-family="Lexend,sans-serif" font-weight="800">X</text>'
-    '<rect x="180" y="54" width="80" height="44" rx="12" fill="#0F172A" stroke="#334155"/>'
-    '<text x="190" y="70" fill="#94A3B8" font-size="7.2" font-family="Lexend,sans-serif" font-weight="700">CLEAN DATA</text>'
-    '<text x="190" y="86" fill="#34D399" font-size="11.5" font-family="Lexend,sans-serif" font-weight="800">72.1% OK</text>'
-    '<rect x="180" y="108" width="80" height="44" rx="12" fill="#0F172A" stroke="#334155"/>'
-    '<text x="190" y="124" fill="#94A3B8" font-size="7.2" font-family="Lexend,sans-serif" font-weight="700">SEGMENTS</text>'
-    '<text x="190" y="140" fill="#60A5FA" font-size="11.5" font-family="Lexend,sans-serif" font-weight="800">5 GROUPS</text>'
-    '<rect x="24" y="182" width="232" height="26" rx="10" fill="#090F1E" stroke="#1E293B"/>'
-    '<text x="34" y="198" fill="#CBD5E1" font-size="7.8" font-family="Lexend,sans-serif" font-weight="700">ONLINE RETAIL II</text>'
-    '<rect x="122" y="191" width="122" height="7" rx="3.5" fill="#1E293B"/>'
-    '<rect x="122" y="191" width="90" height="7" rx="3.5" fill="#38BDF8"/>'
-    '</svg>'
-)
-
-SIDE_DECO_LEFT_SVG = (
-    '<svg width="74" height="520" viewBox="0 0 74 520" fill="none" xmlns="http://www.w3.org/2000/svg">'
-    '<defs>'
-    '<linearGradient id="sdlLine" x1="37" y1="0" x2="37" y2="520" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#3B82F6" stop-opacity="0"/><stop offset="25%" stop-color="#38BDF8" stop-opacity="0.55"/>'
-    '<stop offset="75%" stop-color="#6366F1" stop-opacity="0.55"/><stop offset="100%" stop-color="#10B981" stop-opacity="0"/>'
-    '</linearGradient>'
-    '</defs>'
-    '<line x1="37" y1="12" x2="37" y2="508" stroke="url(#sdlLine)" stroke-width="1.5" stroke-dasharray="4 6"/>'
-    '<rect x="12" y="62" width="50" height="50" rx="14" fill="#0F172A" fill-opacity="0.88" stroke="#3B82F6" stroke-opacity="0.45"/>'
-    '<rect x="22" y="90" width="6" height="12" rx="2" fill="#38BDF8"/>'
-    '<rect x="34" y="82" width="6" height="20" rx="2" fill="#3B82F6"/>'
-    '<rect x="46" y="74" width="6" height="28" rx="2" fill="#10B981"/>'
-    '<circle cx="37" cy="212" r="24" fill="#0F172A" fill-opacity="0.82" stroke="#38BDF8" stroke-opacity="0.35"/>'
-    '<circle cx="37" cy="212" r="14" stroke="#60A5FA" stroke-opacity="0.6" stroke-dasharray="3 3"/>'
-    '<circle cx="37" cy="212" r="5" fill="#38BDF8"/>'
-    '<rect x="15" y="308" width="44" height="84" rx="14" fill="#0F172A" fill-opacity="0.88" stroke="#334155"/>'
-    '<circle cx="37" cy="328" r="9" fill="#3B82F6" fill-opacity="0.22"/><text x="33.5" y="331.5" fill="#60A5FA" font-size="9" font-family="Lexend,sans-serif" font-weight="800">R</text>'
-    '<circle cx="37" cy="350" r="9" fill="#38BDF8" fill-opacity="0.22"/><text x="33.8" y="353.5" fill="#38BDF8" font-size="9" font-family="Lexend,sans-serif" font-weight="800">F</text>'
-    '<circle cx="37" cy="372" r="9" fill="#10B981" fill-opacity="0.22"/><text x="33" y="375.5" fill="#34D399" font-size="9" font-family="Lexend,sans-serif" font-weight="800">M</text>'
-    '<circle cx="37" cy="456" r="16" fill="#10B981" fill-opacity="0.1" stroke="#10B981" stroke-opacity="0.4"/>'
-    '<circle cx="37" cy="456" r="6" fill="#34D399"/>'
-    '</svg>'
-)
-
-SIDE_DECO_RIGHT_SVG = (
-    '<svg width="74" height="520" viewBox="0 0 74 520" fill="none" xmlns="http://www.w3.org/2000/svg">'
-    '<defs>'
-    '<linearGradient id="sdrLine" x1="37" y1="0" x2="37" y2="520" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#10B981" stop-opacity="0"/><stop offset="25%" stop-color="#10B981" stop-opacity="0.5"/>'
-    '<stop offset="75%" stop-color="#3B82F6" stop-opacity="0.5"/><stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>'
-    '</linearGradient>'
-    '</defs>'
-    '<line x1="37" y1="12" x2="37" y2="508" stroke="url(#sdrLine)" stroke-width="1.5" stroke-dasharray="4 6"/>'
-    '<rect x="12" y="68" width="50" height="50" rx="14" fill="#0F172A" fill-opacity="0.88" stroke="#10B981" stroke-opacity="0.45"/>'
-    '<path d="M37 80 L49 85 V95 C49 102 44 107 37 110 C30 107 25 102 25 95 V85 L37 80 Z" fill="#10B981" fill-opacity="0.2" stroke="#34D399" stroke-width="1.6"/>'
-    '<path d="M33 95 L36 98 L42 91" stroke="#6EE7B7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
-    '<rect x="12" y="182" width="50" height="56" rx="14" fill="#0F172A" fill-opacity="0.88" stroke="#334155"/>'
-    '<path d="M20 222 L29 211 L37 216 L46 200 L54 194" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
-    '<circle cx="54" cy="194" r="3" fill="#34D399"/>'
-    '<text x="23" y="232" fill="#94A3B8" font-size="7" font-family="Lexend,sans-serif" font-weight="700">Y2+%</text>'
-    '<rect x="16" y="302" width="42" height="92" rx="14" fill="#0F172A" fill-opacity="0.88" stroke="#334155"/>'
-    '<circle cx="37" cy="318" r="4.5" fill="#3B82F6"/>'
-    '<circle cx="37" cy="333" r="4.5" fill="#38BDF8"/>'
-    '<circle cx="37" cy="348" r="4.5" fill="#10B981"/>'
-    '<circle cx="37" cy="363" r="4.5" fill="#F59E0B"/>'
-    '<circle cx="37" cy="378" r="4.5" fill="#F43F5E"/>'
-    '<circle cx="37" cy="456" r="18" fill="#1E3A8A" fill-opacity="0.35" stroke="#60A5FA" stroke-opacity="0.5"/>'
-    '<polygon points="37,446 39.8,452.2 46.5,453 41.5,457.6 42.9,464.2 37,460.8 31.1,464.2 32.5,457.6 27.5,453 34.2,452.2" fill="#60A5FA"/>'
-    '</svg>'
-)
-
 GROUP_GROWTH_SVG = (
     '<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">'
     '<defs>'
@@ -252,168 +91,6 @@ GROUP_RISK_SVG = (
     '</svg>'
 )
 
-SEGMENT_BANNER_SVG = (
-    '<svg viewBox="0 0 360 155" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:350px;height:auto;display:block;">'
-    '<defs>'
-    '<linearGradient id="segBg" x1="0" y1="0" x2="360" y2="155" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#172554" stop-opacity="0.65"/><stop offset="100%" stop-color="#0F172A" stop-opacity="0.9"/>'
-    '</linearGradient>'
-    '</defs>'
-    '<rect x="4" y="4" width="352" height="147" rx="18" fill="url(#segBg)" stroke="#334155" stroke-opacity="0.7"/>'
-    # 3 RFM input badges on left
-    '<rect x="18" y="20" width="84" height="32" rx="9" fill="#0B1120" stroke="#3B82F6" stroke-opacity="0.6"/>'
-    '<circle cx="34" cy="36" r="7" fill="#3B82F6" fill-opacity="0.22"/><text x="30.5" y="39.5" fill="#60A5FA" font-size="9.5" font-family="Lexend,sans-serif" font-weight="800">R</text>'
-    '<text x="47" y="39.5" fill="#E2E8F0" font-size="9.5" font-family="Lexend,sans-serif" font-weight="700">Recency</text>'
-    '<rect x="18" y="61" width="84" height="32" rx="9" fill="#0B1120" stroke="#38BDF8" stroke-opacity="0.6"/>'
-    '<circle cx="34" cy="77" r="7" fill="#38BDF8" fill-opacity="0.22"/><text x="30.8" y="80.5" fill="#38BDF8" font-size="9.5" font-family="Lexend,sans-serif" font-weight="800">F</text>'
-    '<text x="47" y="80.5" fill="#E2E8F0" font-size="9.5" font-family="Lexend,sans-serif" font-weight="700">Frequency</text>'
-    '<rect x="18" y="102" width="84" height="32" rx="9" fill="#0B1120" stroke="#10B981" stroke-opacity="0.6"/>'
-    '<circle cx="34" cy="118" r="7" fill="#10B981" fill-opacity="0.22"/><text x="30" y="121.5" fill="#34D399" font-size="9.5" font-family="Lexend,sans-serif" font-weight="800">M</text>'
-    '<text x="47" y="121.5" fill="#E2E8F0" font-size="9.5" font-family="Lexend,sans-serif" font-weight="700">Monetary</text>'
-    # Connectors to 5x5 matrix
-    '<path d="M102 36 C125 36 125 77 146 77" stroke="#3B82F6" stroke-width="1.6" stroke-dasharray="3 3"/>'
-    '<path d="M102 77 L146 77" stroke="#38BDF8" stroke-width="1.8"/>'
-    '<path d="M102 118 C125 118 125 77 146 77" stroke="#10B981" stroke-width="1.6" stroke-dasharray="3 3"/>'
-    # 5x5 Color Matrix visual
-    '<rect x="148" y="22" width="112" height="112" rx="14" fill="#090F1E" stroke="#334155"/>'
-    # Row 1 (R=5)
-    '<rect x="158" y="32" width="16" height="16" rx="4" fill="#334155"/><rect x="177" y="32" width="16" height="16" rx="4" fill="#10B981"/>'
-    '<rect x="196" y="32" width="16" height="16" rx="4" fill="#10B981"/><rect x="215" y="32" width="16" height="16" rx="4" fill="#3B82F6"/>'
-    '<rect x="234" y="32" width="16" height="16" rx="4" fill="#2563EB"/>'
-    # Row 2 (R=4)
-    '<rect x="158" y="51" width="16" height="16" rx="4" fill="#334155"/><rect x="177" y="51" width="16" height="16" rx="4" fill="#10B981"/>'
-    '<rect x="196" y="51" width="16" height="16" rx="4" fill="#10B981"/><rect x="215" y="51" width="16" height="16" rx="4" fill="#3B82F6"/>'
-    '<rect x="234" y="51" width="16" height="16" rx="4" fill="#2563EB"/>'
-    # Row 3 (R=3)
-    '<rect x="158" y="70" width="16" height="16" rx="4" fill="#334155"/><rect x="177" y="70" width="16" height="16" rx="4" fill="#334155"/>'
-    '<rect x="196" y="70" width="16" height="16" rx="4" fill="#334155"/><rect x="215" y="70" width="16" height="16" rx="4" fill="#38BDF8"/>'
-    '<rect x="234" y="70" width="16" height="16" rx="4" fill="#0EA5E9"/>'
-    # Row 4 (R=2)
-    '<rect x="158" y="89" width="16" height="16" rx="4" fill="#F43F5E"/><rect x="177" y="89" width="16" height="16" rx="4" fill="#F43F5E"/>'
-    '<rect x="196" y="89" width="16" height="16" rx="4" fill="#F59E0B"/><rect x="215" y="89" width="16" height="16" rx="4" fill="#F59E0B"/>'
-    '<rect x="234" y="89" width="16" height="16" rx="4" fill="#F59E0B"/>'
-    # Row 5 (R=1)
-    '<rect x="158" y="108" width="16" height="16" rx="4" fill="#E11D48"/><rect x="177" y="108" width="16" height="16" rx="4" fill="#E11D48"/>'
-    '<rect x="196" y="108" width="16" height="16" rx="4" fill="#D97706"/><rect x="215" y="108" width="16" height="16" rx="4" fill="#D97706"/>'
-    '<rect x="234" y="108" width="16" height="16" rx="4" fill="#D97706"/>'
-    # Right legend pills
-    '<rect x="272" y="24" width="72" height="18" rx="6" fill="#3B82F6" fill-opacity="0.22"/><circle cx="282" cy="33" r="3.5" fill="#3B82F6"/><text x="290" y="36" fill="#DBEAFE" font-size="8" font-family="Lexend,sans-serif" font-weight="700">Champions</text>'
-    '<rect x="272" y="47" width="72" height="18" rx="6" fill="#38BDF8" fill-opacity="0.22"/><circle cx="282" cy="56" r="3.5" fill="#38BDF8"/><text x="290" y="59" fill="#E0F2FE" font-size="8" font-family="Lexend,sans-serif" font-weight="700">Loyal</text>'
-    '<rect x="272" y="70" width="72" height="18" rx="6" fill="#10B981" fill-opacity="0.22"/><circle cx="282" cy="79" r="3.5" fill="#10B981"/><text x="290" y="82" fill="#D1FAE5" font-size="8" font-family="Lexend,sans-serif" font-weight="700">Potential</text>'
-    '<rect x="272" y="93" width="72" height="18" rx="6" fill="#F59E0B" fill-opacity="0.22"/><circle cx="282" cy="102" r="3.5" fill="#F59E0B"/><text x="290" y="105" fill="#FEF3C7" font-size="8" font-family="Lexend,sans-serif" font-weight="700">At Risk</text>'
-    '<rect x="272" y="116" width="72" height="18" rx="6" fill="#F43F5E" fill-opacity="0.22"/><circle cx="282" cy="125" r="3.5" fill="#F43F5E"/><text x="290" y="128" fill="#FFE4E6" font-size="8" font-family="Lexend,sans-serif" font-weight="700">Lost</text>'
-    '</svg>'
-)
-
-VALIDATION_BANNER_SVG = (
-    '<svg viewBox="0 0 360 155" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:350px;height:auto;display:block;">'
-    '<defs>'
-    '<linearGradient id="valBg" x1="0" y1="0" x2="360" y2="155" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#064E3B" stop-opacity="0.45"/><stop offset="100%" stop-color="#0F172A" stop-opacity="0.92"/>'
-    '</linearGradient>'
-    '<linearGradient id="rocFill" x1="0" y1="30" x2="0" y2="128" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#10B981" stop-opacity="0.38"/><stop offset="100%" stop-color="#10B981" stop-opacity="0.02"/>'
-    '</linearGradient>'
-    '</defs>'
-    '<rect x="4" y="4" width="352" height="147" rx="18" fill="url(#valBg)" stroke="#334155" stroke-opacity="0.7"/>'
-    # ROC Curve panel
-    '<rect x="18" y="18" width="154" height="119" rx="14" fill="#090F1E" stroke="#1E293B"/>'
-    '<text x="30" y="34" fill="#94A3B8" font-size="8" font-family="Lexend,sans-serif" font-weight="700">ROC / AUC VALIDATION</text>'
-    '<line x1="34" y1="122" x2="154" y2="122" stroke="#334155" stroke-width="1.2"/>'
-    '<line x1="34" y1="44" x2="34" y2="122" stroke="#334155" stroke-width="1.2"/>'
-    '<line x1="34" y1="122" x2="154" y2="44" stroke="#475569" stroke-width="1.2" stroke-dasharray="3 3"/>'
-    '<path d="M34 122 C44 68 82 48 154 44 L154 122 Z" fill="url(#rocFill)"/>'
-    '<path d="M34 122 C44 68 82 48 154 44" stroke="#34D399" stroke-width="2.6" stroke-linecap="round"/>'
-    '<circle cx="72" cy="64" r="4.5" fill="#10B981" stroke="#090F1E" stroke-width="2"/>'
-    '<rect x="86" y="72" width="60" height="22" rx="7" fill="#064E3B" stroke="#10B981" stroke-opacity="0.5"/>'
-    '<text x="95" y="86" fill="#6EE7B7" font-size="9" font-family="Lexend,sans-serif" font-weight="700">Y1 → Y2</text>'
-    # Right side: Retention Bridge & Pareto card
-    '<rect x="186" y="18" width="156" height="54" rx="13" fill="#0F172A" stroke="#334155"/>'
-    '<text x="198" y="35" fill="#94A3B8" font-size="8" font-family="Lexend,sans-serif" font-weight="700">QUY LUẬT PARETO (20/80)</text>'
-    '<rect x="198" y="44" width="132" height="10" rx="5" fill="#1E293B"/>'
-    '<rect x="198" y="44" width="94" height="10" rx="5" fill="#3B82F6"/>'
-    '<rect x="296" y="44" width="34" height="10" rx="5" fill="#38BDF8" fill-opacity="0.45"/>'
-    '<text x="198" y="65" fill="#93C5FD" font-size="7.8" font-family="Lexend,sans-serif">VIP DRIVE MAJORITY Y2 REV</text>'
-    '<rect x="186" y="82" width="156" height="55" rx="13" fill="#0F172A" stroke="#334155"/>'
-    '<circle cx="208" cy="109" r="13" fill="#3B82F6" fill-opacity="0.18"/>'
-    '<path d="M203 112 L207 108 L210 111 L215 104" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
-    '<text x="228" y="104" fill="#F8FAFC" font-size="9.5" font-family="Lexend,sans-serif" font-weight="700">Mô phỏng ngân sách</text>'
-    '<text x="228" y="119" fill="#94A3B8" font-size="8" font-family="Nunito,sans-serif">Tối ưu ROI theo từng nhóm</text>'
-    '</svg>'
-)
-
-CRM360_BANNER_SVG = (
-    '<svg viewBox="0 0 360 155" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:350px;height:auto;display:block;">'
-    '<defs>'
-    '<linearGradient id="crmBg" x1="0" y1="0" x2="360" y2="155" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#312E81" stop-opacity="0.52"/><stop offset="100%" stop-color="#0F172A" stop-opacity="0.92"/>'
-    '</linearGradient>'
-    '</defs>'
-    '<rect x="4" y="4" width="352" height="147" rx="18" fill="url(#crmBg)" stroke="#334155" stroke-opacity="0.7"/>'
-    # Concentric 360 rings
-    '<circle cx="84" cy="78" r="52" stroke="#6366F1" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="4 4"/>'
-    '<circle cx="84" cy="78" r="36" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.4"/>'
-    '<circle cx="84" cy="78" r="22" fill="#1E293B" stroke="#60A5FA" stroke-width="2"/>'
-    # User icon in center
-    '<circle cx="84" cy="72" r="7" fill="#93C5FD"/>'
-    '<path d="M72 90 C72 83 96 83 96 90" stroke="#93C5FD" stroke-width="2.5" stroke-linecap="round"/>'
-    # Orbiting nodes
-    '<circle cx="122" cy="48" r="7" fill="#10B981"/><text x="119" y="51" fill="#FFFFFF" font-size="8" font-family="Lexend,sans-serif" font-weight="800">R</text>'
-    '<circle cx="132" cy="96" r="7" fill="#3B82F6"/><text x="129" y="99" fill="#FFFFFF" font-size="8" font-family="Lexend,sans-serif" font-weight="800">F</text>'
-    '<circle cx="44" cy="48" r="7" fill="#F59E0B"/><text x="40.5" y="51" fill="#FFFFFF" font-size="8" font-family="Lexend,sans-serif" font-weight="800">M</text>'
-    # Right profile card preview
-    '<rect x="160" y="20" width="182" height="115" rx="14" fill="#090F1E" stroke="#334155"/>'
-    '<rect x="174" y="34" width="34" height="34" rx="10" fill="#1E3A8A"/>'
-    '<path d="M185 45 L189 45 C190 45 190.5 45.8 190.8 47 L191.5 50 C191.7 50.8 191.2 51.4 190.5 51.8 L189.2 52.6 C190.3 54.6 191.8 56.1 193.8 57.2 L194.6 55.9 C195 55.2 195.6 54.7 196.4 54.9 L199.4 55.6 C200.6 55.9 201.4 56.4 201.4 57.4 L201.4 61 C201.4 62 200.5 62.8 199.4 62.7 C190.2 62 183 54.8 182.3 45.6 C182.2 44.5 183 43.6 184 43.6 Z" fill="#60A5FA" transform="translate(-1,-2) scale(0.95)"/>'
-    '<text x="218" y="47" fill="#F8FAFC" font-size="10" font-family="Lexend,sans-serif" font-weight="700">Customer 360°</text>'
-    '<text x="218" y="61" fill="#34D399" font-size="8.2" font-family="Lexend,sans-serif" font-weight="700">SĐT • RFM • HISTORY</text>'
-    '<rect x="174" y="80" width="154" height="18" rx="6" fill="#131F36"/>'
-    '<rect x="180" y="86" width="82" height="6" rx="3" fill="#3B82F6"/>'
-    '<rect x="272" y="86" width="48" height="6" rx="3" fill="#10B981"/>'
-    '<rect x="174" y="105" width="154" height="18" rx="6" fill="#131F36"/>'
-    '<rect x="180" y="111" width="58" height="6" rx="3" fill="#38BDF8"/>'
-    '<rect x="248" y="111" width="72" height="6" rx="3" fill="#6366F1"/>'
-    '</svg>'
-)
-
-DATA_VAULT_SVG = (
-    '<svg viewBox="0 0 360 155" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:350px;height:auto;display:block;">'
-    '<defs>'
-    '<linearGradient id="vaultBg" x1="0" y1="0" x2="360" y2="155" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#0C4A6E" stop-opacity="0.52"/><stop offset="100%" stop-color="#0F172A" stop-opacity="0.92"/>'
-    '</linearGradient>'
-    '<linearGradient id="shieldGrad" x1="150" y1="28" x2="210" y2="126" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#2563EB"/>'
-    '</linearGradient>'
-    '</defs>'
-    '<rect x="4" y="4" width="352" height="147" rx="18" fill="url(#vaultBg)" stroke="#334155" stroke-opacity="0.7"/>'
-    # File chips left
-    '<rect x="20" y="24" width="76" height="28" rx="8" fill="#090F1E" stroke="#38BDF8" stroke-opacity="0.55"/>'
-    '<text x="38" y="41.5" fill="#7DD3FC" font-size="10" font-family="Lexend,sans-serif" font-weight="700">.CSV</text>'
-    '<rect x="20" y="63" width="76" height="28" rx="8" fill="#090F1E" stroke="#10B981" stroke-opacity="0.55"/>'
-    '<text x="34" y="80.5" fill="#6EE7B7" font-size="10" font-family="Lexend,sans-serif" font-weight="700">.XLSX</text>'
-    '<rect x="20" y="102" width="76" height="28" rx="8" fill="#090F1E" stroke="#A78BFA" stroke-opacity="0.55"/>'
-    '<text x="38" y="119.5" fill="#C4B5FD" font-size="10" font-family="Lexend,sans-serif" font-weight="700">.ZIP</text>'
-    # Flow arrows into shield
-    '<path d="M96 38 L142 74" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="3 3"/>'
-    '<path d="M96 77 L142 77" stroke="#10B981" stroke-width="1.8"/>'
-    '<path d="M96 116 L142 80" stroke="#A78BFA" stroke-width="1.5" stroke-dasharray="3 3"/>'
-    # Center Audit Shield
-    '<path d="M180 30 L214 44 V78 C214 102 199 118 180 126 C161 118 146 102 146 78 V44 L180 30 Z" fill="url(#shieldGrad)" fill-opacity="0.22" stroke="#38BDF8" stroke-width="2"/>'
-    '<path d="M169 78 L177 86 L193 68" stroke="#67E8F9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>'
-    '<text x="155" y="142" fill="#94A3B8" font-size="7.5" font-family="Lexend,sans-serif" font-weight="700">6-STEP AUDIT</text>'
-    # Flow arrow to clean DB cylinder
-    '<path d="M216 77 L254 77" stroke="#34D399" stroke-width="2"/>'
-    '<polygon points="254,73 262,77 254,81" fill="#34D399"/>'
-    # Clean database cylinder right
-    '<ellipse cx="302" cy="48" rx="34" ry="11" fill="#1E3A8A" stroke="#60A5FA" stroke-width="1.6"/>'
-    '<path d="M268 48 V108 C268 114 283 119 302 119 C321 119 336 114 336 108 V48" fill="#0F172A" stroke="#60A5FA" stroke-width="1.6"/>'
-    '<path d="M268 68 C268 74 283 79 302 79 C321 79 336 74 336 68" stroke="#38BDF8" stroke-opacity="0.6" stroke-width="1.4"/>'
-    '<path d="M268 88 C268 94 283 99 302 99 C321 99 336 94 336 88" stroke="#34D399" stroke-opacity="0.6" stroke-width="1.4"/>'
-    '<text x="281" y="136" fill="#6EE7B7" font-size="8" font-family="Lexend,sans-serif" font-weight="700">CLEAN DB</text>'
-    '</svg>'
-)
-
 REPORT_SVG = (
     '<svg width="78" height="78" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">'
     '<defs>'
@@ -432,85 +109,14 @@ REPORT_SVG = (
     '</svg>'
 )
 
-PHONE_READY_SVG = (
-    '<svg width="160" height="110" viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">'
-    '<circle cx="90" cy="60" r="50" fill="#1E3A8A" fill-opacity="0.2" stroke="#3B82F6" stroke-opacity="0.25" stroke-dasharray="4 4"/>'
-    '<circle cx="90" cy="60" r="34" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.4"/>'
-    '<rect x="66" y="20" width="48" height="80" rx="12" fill="#111827" stroke="#60A5FA" stroke-width="1.8"/>'
-    '<rect x="82" y="26" width="16" height="3" rx="1.5" fill="#334155"/>'
-    '<circle cx="90" cy="52" r="11" fill="#1E3A8A"/>'
-    '<circle cx="90" cy="49" r="3.6" fill="#93C5FD"/>'
-    '<path d="M83 58 C83 54.5 97 54.5 97 58" stroke="#93C5FD" stroke-width="1.8" stroke-linecap="round"/>'
-    '<rect x="74" y="70" width="32" height="5" rx="2.5" fill="#38BDF8" fill-opacity="0.8"/>'
-    '<rect x="78" y="80" width="24" height="4" rx="2" fill="#475569"/>'
-    '<circle cx="128" cy="36" r="13" fill="#064E3B" stroke="#10B981" stroke-width="1.8"/>'
-    '<path d="M123 36 L126.5 39.5 L133.5 32.5" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
-    '</svg>'
-)
-
 UPLOAD_WELCOME_SVG = (
     '<svg width="170" height="120" viewBox="0 0 190 130" fill="none" xmlns="http://www.w3.org/2000/svg">'
     '<rect x="12" y="16" width="166" height="98" rx="20" fill="#0F172A" stroke="#334155" stroke-dasharray="5 5" stroke-width="1.5"/>'
     '<circle cx="95" cy="58" r="26" fill="#1E3A8A" fill-opacity="0.4" stroke="#3B82F6" stroke-width="1.6"/>'
     '<path d="M95 70 V48 M86 56 L95 47 L104 56" stroke="#60A5FA" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>'
-    '<rect x="46" y="94" width="28" height="11" rx="5.5" fill="#1E293B"/><text x="51" y="102" fill="#7DD3FC" font-size="6.8" font-family="Lexend,sans-serif" font-weight="700">CSV</text>'
-    '<rect x="81" y="94" width="28" height="11" rx="5.5" fill="#1E293B"/><text x="85" y="102" fill="#6EE7B7" font-size="6.8" font-family="Lexend,sans-serif" font-weight="700">XLSX</text>'
-    '<rect x="116" y="94" width="28" height="11" rx="5.5" fill="#1E293B"/><text x="122" y="102" fill="#C4B5FD" font-size="6.8" font-family="Lexend,sans-serif" font-weight="700">ZIP</text>'
-    '</svg>'
-)
-
-INTRO_WEB_SVG = (
-    '<svg viewBox="0 0 380 235" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:375px;height:auto;display:block;">'
-    '<defs>'
-    '<linearGradient id="iwFrame" x1="0" y1="0" x2="380" y2="235" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#1E293B" stop-opacity="0.9"/><stop offset="100%" stop-color="#0B1325" stop-opacity="0.96"/>'
-    '</linearGradient>'
-    '<linearGradient id="iwHalo" x1="0" y1="0" x2="1" y2="1">'
-    '<stop offset="0%" stop-color="#818CF8" stop-opacity="0.32"/><stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>'
-    '</linearGradient>'
-    '<linearGradient id="iwWave" x1="0" y1="120" x2="0" y2="196" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.32"/><stop offset="100%" stop-color="#5EEAD4" stop-opacity="0"/>'
-    '</linearGradient>'
-    '<linearGradient id="iwBtn" x1="0" y1="0" x2="1" y2="0">'
-    '<stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#818CF8"/>'
-    '</linearGradient>'
-    '</defs>'
-    '<rect x="8" y="8" width="364" height="219" rx="24" fill="url(#iwFrame)" stroke="#334155" stroke-opacity="0.65" stroke-width="1.2"/>'
-    '<circle cx="320" cy="48" r="54" fill="url(#iwHalo)"/>'
-    '<circle cx="58" cy="192" r="42" fill="#5EEAD4" fill-opacity="0.09"/>'
-    '<rect x="24" y="24" width="332" height="187" rx="18" fill="#0B1222" stroke="#334155" stroke-opacity="0.7"/>'
-    '<rect x="24" y="24" width="332" height="30" rx="18" fill="#131E35"/>'
-    '<rect x="24" y="42" width="332" height="12" fill="#131E35"/>'
-    '<circle cx="43" cy="39" r="4" fill="#FDA4AF"/><circle cx="57" cy="39" r="4" fill="#FCD34D"/><circle cx="71" cy="39" r="4" fill="#6EE7B7"/>'
-    '<rect x="92" y="33" width="142" height="12" rx="6" fill="#0B1222" stroke="#334155" stroke-width="0.8"/>'
-    '<text x="104" y="41.5" fill="#94A3B8" font-size="7.5" font-family="Nunito,sans-serif" font-weight="600">rfm-enterprise-crm.app</text>'
-    '<rect x="284" y="32" width="58" height="14" rx="7" fill="url(#iwBtn)" fill-opacity="0.24" stroke="#7DD3FC" stroke-opacity="0.45"/>'
-    '<text x="295" y="41.5" fill="#BAE6FD" font-size="7.2" font-family="Lexend,sans-serif" font-weight="600">ONLINE</text>'
-    '<rect x="38" y="66" width="96" height="56" rx="12" fill="#131F36" stroke="#38BDF8" stroke-opacity="0.32"/>'
-    '<circle cx="56" cy="84" r="9" fill="#38BDF8" fill-opacity="0.2"/>'
-    '<circle cx="56" cy="82" r="3" fill="#7DD3FC"/><path d="M51 89 C51 86.2 61 86.2 61 89" stroke="#7DD3FC" stroke-width="1.5" stroke-linecap="round"/>'
-    '<text x="70" y="83" fill="#94A3B8" font-size="7.2" font-family="Nunito,sans-serif" font-weight="600">Khách hàng</text>'
-    '<text x="70" y="95" fill="#F8FAFC" font-size="10.5" font-family="Lexend,sans-serif" font-weight="700">5.833 KH</text>'
-    '<rect x="48" y="106" width="76" height="5" rx="2.5" fill="#0B1222"/><rect x="48" y="106" width="56" height="5" rx="2.5" fill="#38BDF8"/>'
-    '<rect x="142" y="66" width="96" height="56" rx="12" fill="#131F36" stroke="#818CF8" stroke-opacity="0.32"/>'
-    '<circle cx="160" cy="84" r="9" fill="#818CF8" fill-opacity="0.22"/>'
-    '<path d="M156 86 L159 83 L161.5 85 L165 80.5" stroke="#A5B4FC" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>'
-    '<text x="174" y="83" fill="#94A3B8" font-size="7.2" font-family="Nunito,sans-serif" font-weight="600">Độ chính xác</text>'
-    '<text x="174" y="95" fill="#F8FAFC" font-size="10.5" font-family="Lexend,sans-serif" font-weight="700">AUC 0.78</text>'
-    '<rect x="152" y="106" width="76" height="5" rx="2.5" fill="#0B1222"/><rect x="152" y="106" width="60" height="5" rx="2.5" fill="#818CF8"/>'
-    '<rect x="246" y="66" width="96" height="56" rx="12" fill="#131F36" stroke="#34D399" stroke-opacity="0.32"/>'
-    '<circle cx="264" cy="84" r="9" fill="#34D399" fill-opacity="0.2"/>'
-    '<path d="M260.5 84 L263 86.5 L268 81.5" stroke="#6EE7B7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
-    '<text x="278" y="83" fill="#94A3B8" font-size="7.2" font-family="Nunito,sans-serif" font-weight="600">VIP Quay lại</text>'
-    '<text x="278" y="95" fill="#6EE7B7" font-size="10.5" font-family="Lexend,sans-serif" font-weight="700">91.3%</text>'
-    '<rect x="256" y="106" width="76" height="5" rx="2.5" fill="#0B1222"/><rect x="256" y="106" width="69" height="5" rx="2.5" fill="#34D399"/>'
-    '<rect x="38" y="132" width="304" height="68" rx="13" fill="#0E172B" stroke="#1E293B"/>'
-    '<text x="52" y="149" fill="#CBD5E1" font-size="8.2" font-family="Lexend,sans-serif" font-weight="600">Hành trình tự động hóa dữ liệu CRM</text>'
-    '<path d="M52 188 C86 184 102 162 142 166 C182 170 202 148 248 152 C282 155 304 140 328 138 L328 192 L52 192 Z" fill="url(#iwWave)"/>'
-    '<path d="M52 188 C86 184 102 162 142 166 C182 170 202 148 248 152 C282 155 304 140 328 138" stroke="#5EEAD4" stroke-width="2.4" stroke-linecap="round"/>'
-    '<circle cx="142" cy="166" r="3.8" fill="#0B1222" stroke="#7DD3FC" stroke-width="2"/>'
-    '<circle cx="248" cy="152" r="3.8" fill="#0B1222" stroke="#A5B4FC" stroke-width="2"/>'
-    '<circle cx="328" cy="138" r="4.5" fill="#5EEAD4" stroke="#0B1222" stroke-width="2"/>'
+    '<rect x="46" y="94" width="28" height="11" rx="5.5" fill="#1E293B"/><text x="51" y="102" fill="#7DD3FC" font-size="6.8" font-family="Nunito,sans-serif" font-weight="700">CSV</text>'
+    '<rect x="81" y="94" width="28" height="11" rx="5.5" fill="#1E293B"/><text x="85" y="102" fill="#6EE7B7" font-size="6.8" font-family="Nunito,sans-serif" font-weight="700">XLSX</text>'
+    '<rect x="116" y="94" width="28" height="11" rx="5.5" fill="#1E293B"/><text x="122" y="102" fill="#C4B5FD" font-size="6.8" font-family="Nunito,sans-serif" font-weight="700">ZIP</text>'
     '</svg>'
 )
 
@@ -571,7 +177,7 @@ BUDGET_SIM_SVG = (
     '<path d="M28 20 A14 14 0 0 1 42 34 H28 Z" fill="#818CF8" fill-opacity="0.72"/>'
     '<path d="M28 34 L38 44 A14 14 0 0 1 16 41 Z" fill="#5EEAD4" fill-opacity="0.58"/>'
     '<circle cx="46" cy="20" r="9" fill="#064E3B" stroke="#6EE7B7" stroke-width="1.6"/>'
-    '<text x="42.5" y="23.5" fill="#A7F3D0" font-size="10.5" font-family="Lexend,sans-serif" font-weight="700">£</text>'
+    '<text x="42.5" y="23.5" fill="#A7F3D0" font-size="10.5" font-family="Nunito,sans-serif" font-weight="700">£</text>'
     '</svg>'
 )
 
@@ -590,165 +196,9 @@ CHART_TREND_SVG = (
     '</svg>'
 )
 
-RFM_PILLARS_SVG = (
-    '<svg viewBox="0 0 360 110" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:350px;height:auto;display:block;">'
-    '<defs>'
-    '<linearGradient id="rpFrame" x1="0" y1="0" x2="360" y2="110" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#131E35"/><stop offset="100%" stop-color="#0B1222"/>'
-    '</linearGradient>'
-    '</defs>'
-    '<rect x="2" y="2" width="356" height="106" rx="16" fill="url(#rpFrame)" stroke="#334155" stroke-opacity="0.65"/>'
-    '<rect x="14" y="16" width="102" height="78" rx="12" fill="#0F172A" stroke="#60A5FA" stroke-opacity="0.4"/>'
-    '<circle cx="34" cy="37" r="11" fill="#3B82F6" fill-opacity="0.2"/><text x="29.5" y="41" fill="#93C5FD" font-size="11" font-family="Lexend,sans-serif" font-weight="700">R</text>'
-    '<text x="51" y="36" fill="#F1F5F9" font-size="9.5" font-family="Lexend,sans-serif" font-weight="600">Recency</text>'
-    '<text x="51" y="48" fill="#94A3B8" font-size="7.6" font-family="Nunito,sans-serif">Độ gần nhất</text>'
-    '<text x="23" y="76" fill="#BAE6FD" font-size="7.8" font-family="Nunito,sans-serif">Mua càng gần → điểm cao</text>'
-    '<rect x="129" y="16" width="102" height="78" rx="12" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.4"/>'
-    '<circle cx="149" cy="37" r="11" fill="#38BDF8" fill-opacity="0.2"/><text x="145" y="41" fill="#7DD3FC" font-size="11" font-family="Lexend,sans-serif" font-weight="700">F</text>'
-    '<text x="166" y="36" fill="#F1F5F9" font-size="9.5" font-family="Lexend,sans-serif" font-weight="600">Frequency</text>'
-    '<text x="166" y="48" fill="#94A3B8" font-size="7.6" font-family="Nunito,sans-serif">Tần suất mua</text>'
-    '<text x="138" y="76" fill="#BAE6FD" font-size="7.8" font-family="Nunito,sans-serif">Số đơn nhiều → trung thành</text>'
-    '<rect x="244" y="16" width="102" height="78" rx="12" fill="#0F172A" stroke="#5EEAD4" stroke-opacity="0.4"/>'
-    '<circle cx="264" cy="37" r="11" fill="#10B981" fill-opacity="0.2"/><text x="258.5" y="41" fill="#6EE7B7" font-size="11" font-family="Lexend,sans-serif" font-weight="700">M</text>'
-    '<text x="281" y="36" fill="#F1F5F9" font-size="9.5" font-family="Lexend,sans-serif" font-weight="600">Monetary</text>'
-    '<text x="281" y="48" fill="#94A3B8" font-size="7.6" font-family="Nunito,sans-serif">Giá trị chi</text>'
-    '<text x="253" y="76" fill="#A7F3D0" font-size="7.8" font-family="Nunito,sans-serif">Chi tiêu lớn → đóng góp cao</text>'
-    '</svg>'
-)
-
 # ==============================================================================
 # BỘ HÌNH MINH HỌA PHONG CÁCH ROBLOX (BLOCKY AVATARS, STUDS, VIP CROWN, ROBUX)
 # ==============================================================================
-
-ROBLOX_HERO_LEFT_SVG = (
-    '<svg viewBox="0 0 290 240" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:280px;height:auto;display:block;">'
-    '<defs>'
-    '<linearGradient id="rbxHlBg" x1="0" y1="0" x2="290" y2="240" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#1E293B" stop-opacity="0.9"/><stop offset="100%" stop-color="#0B1224" stop-opacity="0.96"/>'
-    '</linearGradient>'
-    '<linearGradient id="rbxNoobTorso" x1="0" y1="0" x2="0" y2="1">'
-    '<stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#2563EB"/>'
-    '</linearGradient>'
-    '<linearGradient id="rbxNoobHead" x1="0" y1="0" x2="0" y2="1">'
-    '<stop offset="0%" stop-color="#FDE047"/><stop offset="100%" stop-color="#FACC15"/>'
-    '</linearGradient>'
-    '<linearGradient id="rbxNoobLeg" x1="0" y1="0" x2="0" y2="1">'
-    '<stop offset="0%" stop-color="#4ADE80"/><stop offset="100%" stop-color="#16A34A"/>'
-    '</linearGradient>'
-    '<linearGradient id="rbxBase1" x1="0" y1="0" x2="1" y2="0">'
-    '<stop offset="0%" stop-color="#1E3A8A"/><stop offset="100%" stop-color="#312E81"/>'
-    '</linearGradient>'
-    '</defs>'
-    '<rect x="6" y="6" width="278" height="228" rx="24" fill="url(#rbxHlBg)" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1.3"/>'
-    '<circle cx="70" cy="54" r="46" fill="#38BDF8" fill-opacity="0.12"/>'
-    '<circle cx="226" cy="186" r="40" fill="#818CF8" fill-opacity="0.14"/>'
-    # Classic Roblox Stud Baseplate
-    '<rect x="26" y="196" width="238" height="18" rx="6" fill="url(#rbxBase1)" stroke="#60A5FA" stroke-opacity="0.4"/>'
-    '<rect x="40" y="191" width="16" height="5" rx="2" fill="#3B82F6"/>'
-    '<rect x="72" y="191" width="16" height="5" rx="2" fill="#3B82F6"/>'
-    '<rect x="104" y="191" width="16" height="5" rx="2" fill="#3B82F6"/>'
-    '<rect x="136" y="191" width="16" height="5" rx="2" fill="#3B82F6"/>'
-    '<rect x="168" y="191" width="16" height="5" rx="2" fill="#3B82F6"/>'
-    '<rect x="200" y="191" width="16" height="5" rx="2" fill="#3B82F6"/>'
-    '<rect x="232" y="191" width="16" height="5" rx="2" fill="#3B82F6"/>'
-    # Top badge (tilted Roblox cube + text)
-    '<rect x="22" y="20" width="136" height="24" rx="12" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.45"/>'
-    '<g transform="rotate(14 36 32)"><rect x="30" y="26" width="12" height="12" rx="2.5" fill="#F8FAFC"/><rect x="34" y="30" width="4" height="4" rx="0.8" fill="#1E3A8A"/></g>'
-    '<text x="50" y="35.5" fill="#BAE6FD" font-size="8.2" font-family="Lexend,sans-serif" font-weight="600">DATA ANALYST PRO</text>'
-    # Classic Blocky Roblox Noob Avatar (Left-Center)
-    # Legs (green)
-    '<rect x="76" y="148" width="21" height="44" rx="4" fill="url(#rbxNoobLeg)" stroke="#0F172A" stroke-width="1.6"/>'
-    '<rect x="100" y="148" width="21" height="44" rx="4" fill="url(#rbxNoobLeg)" stroke="#0F172A" stroke-width="1.6"/>'
-    # Left arm waving up (yellow)
-    '<g transform="rotate(-24 62 110)"><rect x="46" y="96" width="19" height="48" rx="5" fill="url(#rbxNoobHead)" stroke="#0F172A" stroke-width="1.6"/></g>'
-    # Torso (blue with mini bar chart emblem)
-    '<rect x="74" y="98" width="49" height="52" rx="6" fill="url(#rbxNoobTorso)" stroke="#0F172A" stroke-width="1.8"/>'
-    '<rect x="85" y="128" width="6" height="12" rx="2" fill="#E0F2FE"/>'
-    '<rect x="95" y="120" width="6" height="20" rx="2" fill="#BAE6FD"/>'
-    '<rect x="105" y="113" width="6" height="27" rx="2" fill="#5EEAD4"/>'
-    # Right arm holding RFM Tablet (yellow)
-    '<g transform="rotate(-18 134 114)"><rect x="124" y="98" width="19" height="46" rx="5" fill="url(#rbxNoobHead)" stroke="#0F172A" stroke-width="1.6"/></g>'
-    # Head (classic yellow Roblox head + cool cyber visor + smile)
-    '<rect x="81" y="56" width="35" height="38" rx="9" fill="url(#rbxNoobHead)" stroke="#0F172A" stroke-width="1.8"/>'
-    '<rect x="85" y="66" width="27" height="10" rx="4" fill="#0F172A" stroke="#38BDF8" stroke-width="1.2"/>'
-    '<line x1="89" y1="71" x2="96" y2="71" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>'
-    '<line x1="101" y1="71" x2="108" y2="71" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>'
-    '<path d="M92 83 Q98.5 88 105 83" stroke="#0F172A" stroke-width="2" stroke-linecap="round" fill="none"/>'
-    # Floating RFM Hologram Card held on right
-    '<rect x="150" y="72" width="118" height="84" rx="14" fill="#0F172A" stroke="#60A5FA" stroke-opacity="0.65" stroke-width="1.4"/>'
-    '<text x="162" y="91" fill="#7DD3FC" font-size="8.2" font-family="Lexend,sans-serif" font-weight="600">DATA CLEAN 6X</text>'
-    '<rect x="162" y="100" width="94" height="8" rx="4" fill="#1E293B"/><rect x="162" y="100" width="72" height="8" rx="4" fill="#34D399"/>'
-    '<text x="162" y="123" fill="#CBD5E1" font-size="8" font-family="Nunito,sans-serif">5 Nhóm RFM Ready</text>'
-    '<rect x="162" y="131" width="20" height="15" rx="4" fill="#3B82F6"/>'
-    '<rect x="186" y="131" width="20" height="15" rx="4" fill="#38BDF8"/>'
-    '<rect x="210" y="131" width="20" height="15" rx="4" fill="#10B981"/>'
-    '<rect x="234" y="131" width="22" height="15" rx="4" fill="#F59E0B"/>'
-    # Floating Robux-style Gold Hexagon Token
-    '<polygon points="244,32 257,39 257,53 244,60 231,53 231,39" fill="#F59E0B" fill-opacity="0.24" stroke="#FCD34D" stroke-width="1.8"/>'
-    '<rect x="239" y="41" width="10" height="10" rx="2" fill="#FDE047"/>'
-    '</svg>'
-)
-
-ROBLOX_HERO_RIGHT_SVG = (
-    '<svg viewBox="0 0 330 240" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:320px;height:auto;display:block;">'
-    '<defs>'
-    '<linearGradient id="rbxHrBg" x1="0" y1="0" x2="330" y2="240" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#1E293B" stop-opacity="0.9"/><stop offset="100%" stop-color="#0B1224" stop-opacity="0.96"/>'
-    '</linearGradient>'
-    '<linearGradient id="rbxVipSuit" x1="0" y1="0" x2="0" y2="1">'
-    '<stop offset="0%" stop-color="#6366F1"/><stop offset="100%" stop-color="#1E3A8A"/>'
-    '</linearGradient>'
-    '<linearGradient id="rbxGoldCrown" x1="0" y1="0" x2="1" y2="1">'
-    '<stop offset="0%" stop-color="#FEF08A"/><stop offset="100%" stop-color="#F59E0B"/>'
-    '</linearGradient>'
-    '<linearGradient id="rbxBar3d" x1="0" y1="0" x2="0" y2="1">'
-    '<stop offset="0%" stop-color="#5EEAD4"/><stop offset="100%" stop-color="#0EA5E9"/>'
-    '</linearGradient>'
-    '</defs>'
-    '<rect x="6" y="6" width="318" height="228" rx="24" fill="url(#rbxHrBg)" stroke="#818CF8" stroke-opacity="0.34" stroke-width="1.3"/>'
-    '<circle cx="264" cy="52" r="50" fill="#F59E0B" fill-opacity="0.12"/>'
-    '<circle cx="72" cy="184" r="40" fill="#34D399" fill-opacity="0.1"/>'
-    # Blocky 3D Bar Chart Window (Left side)
-    '<rect x="22" y="30" width="166" height="162" rx="16" fill="#090F1E" stroke="#334155" stroke-width="1.2"/>'
-    '<circle cx="38" cy="46" r="3.6" fill="#FDA4AF"/><circle cx="50" cy="46" r="3.6" fill="#FCD34D"/><circle cx="62" cy="46" r="3.6" fill="#6EE7B7"/>'
-    '<rect x="114" y="40" width="60" height="13" rx="6.5" fill="#1E3A8A"/><text x="122" y="49" fill="#BAE6FD" font-size="7" font-family="Lexend,sans-serif" font-weight="600">VIP PARETO</text>'
-    '<line x1="34" y1="168" x2="174" y2="168" stroke="#334155" stroke-width="1.4"/>'
-    # Studded blocky bars
-    '<rect x="40" y="136" width="22" height="32" rx="5" fill="#F43F5E"/>'
-    '<rect x="70" y="120" width="22" height="48" rx="5" fill="#F59E0B"/>'
-    '<rect x="100" y="106" width="22" height="62" rx="5" fill="#38BDF8"/>'
-    '<rect x="130" y="76" width="34" height="92" rx="6" fill="url(#rbxBar3d)"/>'
-    '<rect x="136" y="71" width="9" height="5" rx="2" fill="#5EEAD4"/><rect x="150" y="71" width="9" height="5" rx="2" fill="#5EEAD4"/>'
-    '<path d="M51 124 L81 108 L111 94 L147 64" stroke="#FDE047" stroke-width="2.4" stroke-linecap="round"/>'
-    '<circle cx="147" cy="64" r="4.5" fill="#FDE047" stroke="#090F1E" stroke-width="1.8"/>'
-    # Stud baseplate right
-    '<rect x="196" y="196" width="112" height="16" rx="5" fill="#1E3A8A" stroke="#60A5FA" stroke-opacity="0.45"/>'
-    '<rect x="208" y="191" width="14" height="5" rx="2" fill="#60A5FA"/><rect x="234" y="191" width="14" height="5" rx="2" fill="#60A5FA"/>'
-    '<rect x="260" y="191" width="14" height="5" rx="2" fill="#60A5FA"/><rect x="286" y="191" width="14" height="5" rx="2" fill="#60A5FA"/>'
-    # Roblox VIP Champion Avatar (Right side)
-    # Royal Cape behind
-    '<path d="M224 104 L208 172 L292 172 L276 104 Z" fill="#4F46E5" fill-opacity="0.45" stroke="#818CF8" stroke-opacity="0.5"/>'
-    # Legs
-    '<rect x="230" y="150" width="19" height="42" rx="4" fill="#1E293B" stroke="#0F172A" stroke-width="1.6"/>'
-    '<rect x="252" y="150" width="19" height="42" rx="4" fill="#1E293B" stroke="#0F172A" stroke-width="1.6"/>'
-    # Arms
-    '<rect x="206" y="102" width="17" height="46" rx="5" fill="#6366F1" stroke="#0F172A" stroke-width="1.6"/>'
-    '<g transform="rotate(-32 286 106)"><rect x="278" y="96" width="17" height="46" rx="5" fill="#6366F1" stroke="#0F172A" stroke-width="1.6"/></g>'
-    # Torso (VIP Suit + gold tie/star)
-    '<rect x="226" y="100" width="49" height="52" rx="6" fill="url(#rbxVipSuit)" stroke="#0F172A" stroke-width="1.8"/>'
-    '<polygon points="250.5,112 254,120 262,121 256,126 257.5,134 250.5,130 243.5,134 245,126 239,121 247,120" fill="#FDE047"/>'
-    # Head
-    '<rect x="233" y="58" width="35" height="38" rx="9" fill="#FDE68A" stroke="#0F172A" stroke-width="1.8"/>'
-    '<circle cx="244" cy="73" r="2.6" fill="#0F172A"/><circle cx="257" cy="73" r="2.6" fill="#0F172A"/>'
-    '<path d="M244 83 Q250.5 88 257 83" stroke="#0F172A" stroke-width="2" stroke-linecap="round" fill="none"/>'
-    # Golden Roblox Crown on top of head!
-    '<path d="M232 60 L236 42 L244 51 L250.5 38 L257 51 L265 42 L269 60 Z" fill="url(#rbxGoldCrown)" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>'
-    '<circle cx="250.5" cy="52" r="2.5" fill="#38BDF8"/>'
-    # Floating Badge bottom-left
-    '<rect x="22" y="198" width="166" height="24" rx="10" fill="#172554" stroke="#3B82F6" stroke-opacity="0.5"/>'
-    '<text x="35" y="213.5" fill="#DBEAFE" font-size="8.4" font-family="Lexend,sans-serif" font-weight="600">★ CHAMPIONS VIP • 91% Y2</text>'
-    '</svg>'
-)
 
 ROBLOX_SQUAD_BANNER_SVG = (
     '<svg viewBox="0 0 430 148" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:430px;height:auto;display:block;">'
@@ -758,7 +208,7 @@ ROBLOX_SQUAD_BANNER_SVG = (
     '</linearGradient>'
     '</defs>'
     '<rect x="2" y="2" width="426" height="144" rx="18" fill="url(#rbxSqBg)" stroke="#334155" stroke-opacity="0.7"/>'
-    '<text x="18" y="22" fill="#BAE6FD" font-size="8.8" font-family="Lexend,sans-serif" font-weight="600">BIỆT ĐỘI 5 PHÂN KHÚC KHÁCH HÀNG · RFM SQUAD</text>'
+    '<text x="18" y="22" fill="#BAE6FD" font-size="8.8" font-family="Nunito,sans-serif" font-weight="600">BIỆT ĐỘI 5 PHÂN KHÚC KHÁCH HÀNG · RFM SQUAD</text>'
     # Stud baseplate
     '<rect x="16" y="114" width="398" height="12" rx="4" fill="#1E293B" stroke="#334155"/>'
     # 1. Champions (Blue + Crown)
@@ -770,7 +220,7 @@ ROBLOX_SQUAD_BANNER_SVG = (
     '<circle cx="22" cy="18" r="1.8" fill="#0F172A"/><circle cx="32" cy="18" r="1.8" fill="#0F172A"/>'
     '<path d="M23 24 Q27 27 31 24" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/>'
     '<path d="M16 11 L19 2 L24 7 L27 0 L30 7 L35 2 L38 11 Z" fill="#FBBF24"/>'
-    '<text x="27" y="106" text-anchor="middle" fill="#93C5FD" font-size="8.2" font-family="Lexend,sans-serif" font-weight="600">Champions</text>'
+    '<text x="27" y="106" text-anchor="middle" fill="#93C5FD" font-size="8.2" font-family="Nunito,sans-serif" font-weight="600">Champions</text>'
     '</g>'
     # 2. Loyal Customers (Cyan + Star)
     '<g transform="translate(106,32)">'
@@ -781,7 +231,7 @@ ROBLOX_SQUAD_BANNER_SVG = (
     '<circle cx="22" cy="18" r="1.8" fill="#0F172A"/><circle cx="32" cy="18" r="1.8" fill="#0F172A"/>'
     '<path d="M23 24 Q27 27 31 24" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/>'
     '<polygon points="27,36 29,41 34,41.5 30,45 31,50 27,47.5 23,50 24,45 20,41.5 25,41" fill="#FFFFFF"/>'
-    '<text x="27" y="106" text-anchor="middle" fill="#7DD3FC" font-size="8.2" font-family="Lexend,sans-serif" font-weight="600">Loyal</text>'
+    '<text x="27" y="106" text-anchor="middle" fill="#7DD3FC" font-size="8.2" font-family="Nunito,sans-serif" font-weight="600">Loyal</text>'
     '</g>'
     # 3. Potential Loyalists (Emerald + Cap)
     '<g transform="translate(186,32)">'
@@ -792,7 +242,7 @@ ROBLOX_SQUAD_BANNER_SVG = (
     '<rect x="14" y="6" width="26" height="6" rx="3" fill="#059669"/><rect x="30" y="9" width="13" height="3.5" rx="1.5" fill="#34D399"/>'
     '<circle cx="22" cy="19" r="1.8" fill="#0F172A"/><circle cx="32" cy="19" r="1.8" fill="#0F172A"/>'
     '<path d="M23 25 Q27 28 31 25" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/>'
-    '<text x="27" y="106" text-anchor="middle" fill="#6EE7B7" font-size="8.2" font-family="Lexend,sans-serif" font-weight="600">Potential</text>'
+    '<text x="27" y="106" text-anchor="middle" fill="#6EE7B7" font-size="8.2" font-family="Nunito,sans-serif" font-weight="600">Potential</text>'
     '</g>'
     # 4. At Risk (Amber + Warning)
     '<g transform="translate(266,32)">'
@@ -802,8 +252,8 @@ ROBLOX_SQUAD_BANNER_SVG = (
     '<rect x="15" y="10" width="24" height="20" rx="6" fill="#FDE68A"/>'
     '<circle cx="22" cy="18" r="1.8" fill="#0F172A"/><circle cx="32" cy="18" r="1.8" fill="#0F172A"/>'
     '<line x1="23" y1="25" x2="31" y2="25" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round"/>'
-    '<circle cx="43" cy="10" r="6.5" fill="#F59E0B"/><text x="41.2" y="13" fill="#0F172A" font-size="9" font-family="Lexend,sans-serif" font-weight="800">!</text>'
-    '<text x="27" y="106" text-anchor="middle" fill="#FCD34D" font-size="8.2" font-family="Lexend,sans-serif" font-weight="600">At Risk</text>'
+    '<circle cx="43" cy="10" r="6.5" fill="#F59E0B"/><text x="41.2" y="13" fill="#0F172A" font-size="9" font-family="Nunito,sans-serif" font-weight="800">!</text>'
+    '<text x="27" y="106" text-anchor="middle" fill="#FCD34D" font-size="8.2" font-family="Nunito,sans-serif" font-weight="600">At Risk</text>'
     '</g>'
     # 5. Lost Customers (Rose + Zzz)
     '<g transform="translate(346,32)">'
@@ -814,8 +264,8 @@ ROBLOX_SQUAD_BANNER_SVG = (
     '<line x1="20" y1="18" x2="24" y2="18" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>'
     '<line x1="30" y1="18" x2="34" y2="18" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>'
     '<circle cx="27" cy="24.5" r="2" fill="#0F172A"/>'
-    '<text x="38" y="10" fill="#FDA4AF" font-size="8" font-family="Lexend,sans-serif" font-weight="700">Zzz</text>'
-    '<text x="27" y="106" text-anchor="middle" fill="#FDA4AF" font-size="8.2" font-family="Lexend,sans-serif" font-weight="600">Lost</text>'
+    '<text x="38" y="10" fill="#FDA4AF" font-size="8" font-family="Nunito,sans-serif" font-weight="700">Zzz</text>'
+    '<text x="27" y="106" text-anchor="middle" fill="#FDA4AF" font-size="8.2" font-family="Nunito,sans-serif" font-weight="600">Lost</text>'
     '</g>'
     '</svg>'
 )
@@ -858,7 +308,7 @@ ROBLOX_SEG_AVATARS = {
         '<rect x="12" y="12" width="16" height="15" rx="4.5" fill="#FDE68A" stroke="#0F172A" stroke-width="1.2"/>'
         '<circle cx="17" cy="18" r="1.5" fill="#0F172A"/><circle cx="23" cy="18" r="1.5" fill="#0F172A"/>'
         '<line x1="17" y1="23" x2="23" y2="23" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/>'
-        '<circle cx="31" cy="10" r="5" fill="#F59E0B"/><text x="29.6" y="12.8" fill="#0F172A" font-size="7.5" font-family="Lexend,sans-serif" font-weight="800">!</text>'
+        '<circle cx="31" cy="10" r="5" fill="#F59E0B"/><text x="29.6" y="12.8" fill="#0F172A" font-size="7.5" font-family="Nunito,sans-serif" font-weight="800">!</text>'
         '</svg>'
     ),
     "Lost Customers": (
@@ -869,7 +319,7 @@ ROBLOX_SEG_AVATARS = {
         '<line x1="15.5" y1="18" x2="18.5" y2="18" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/>'
         '<line x1="21.5" y1="18" x2="24.5" y2="18" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/>'
         '<circle cx="20" cy="22.8" r="1.6" fill="#0F172A"/>'
-        '<text x="26" y="11" fill="#FDA4AF" font-size="7" font-family="Lexend,sans-serif" font-weight="700">Zzz</text>'
+        '<text x="26" y="11" fill="#FDA4AF" font-size="7" font-family="Nunito,sans-serif" font-weight="700">Zzz</text>'
         '</svg>'
     ),
     "Others": (
@@ -926,7 +376,7 @@ ROBLOX_RFM_BASEPLATE_SVG = (
     '<stop offset="0%" stop-color="#172554" stop-opacity="0.72"/><stop offset="100%" stop-color="#0B1222"/>'
     '</linearGradient></defs>'
     '<rect x="2" y="2" width="236" height="134" rx="16" fill="url(#rbxBpBg)" stroke="#60A5FA" stroke-opacity="0.38"/>'
-    '<text x="16" y="22" fill="#BAE6FD" font-size="8.4" font-family="Lexend,sans-serif" font-weight="600">MÔ HÌNH PHÂN KHÚC RFM</text>'
+    '<text x="16" y="22" fill="#BAE6FD" font-size="8.4" font-family="Nunito,sans-serif" font-weight="600">MÔ HÌNH PHÂN KHÚC RFM</text>'
     # Studded tile floor
     '<rect x="16" y="102" width="208" height="16" rx="5" fill="#1E293B" stroke="#3B82F6" stroke-opacity="0.45"/>'
     '<rect x="26" y="98" width="12" height="4" rx="1.5" fill="#3B82F6"/><rect x="52" y="98" width="12" height="4" rx="1.5" fill="#38BDF8"/>'
@@ -959,14 +409,14 @@ ROBLOX_VALIDATION_SVG = (
     '<stop offset="0%" stop-color="#064E3B" stop-opacity="0.5"/><stop offset="100%" stop-color="#0B1222"/>'
     '</linearGradient></defs>'
     '<rect x="2" y="2" width="236" height="140" rx="16" fill="url(#rbxValBg)" stroke="#34D399" stroke-opacity="0.4"/>'
-    '<text x="16" y="22" fill="#A7F3D0" font-size="8.2" font-family="Lexend,sans-serif" font-weight="600">KIỂM CHỨNG THỰC NGHIỆM NĂM 2</text>'
+    '<text x="16" y="22" fill="#A7F3D0" font-size="8.2" font-family="Nunito,sans-serif" font-weight="600">KIỂM CHỨNG THỰC NGHIỆM NĂM 2</text>'
     # Mini ROC board on right
     '<rect x="114" y="34" width="110" height="86" rx="12" fill="#090F1E" stroke="#34D399" stroke-opacity="0.45"/>'
     '<line x1="126" y1="106" x2="212" y2="106" stroke="#334155"/><line x1="126" y1="48" x2="126" y2="106" stroke="#334155"/>'
     '<line x1="126" y1="106" x2="212" y2="48" stroke="#64748B" stroke-dasharray="3 3"/>'
     '<path d="M126 106 C138 64 170 52 212 48" stroke="#34D399" stroke-width="2.5" stroke-linecap="round"/>'
     '<circle cx="158" cy="64" r="4" fill="#34D399"/>'
-    '<text x="150" y="96" fill="#6EE7B7" font-size="9" font-family="Lexend,sans-serif" font-weight="700">AUC 0.78</text>'
+    '<text x="150" y="96" fill="#6EE7B7" font-size="9" font-family="Nunito,sans-serif" font-weight="700">AUC 0.78</text>'
     # Roblox Scientist Avatar (white coat + glasses) pointing right
     '<rect x="44" y="96" width="12" height="28" rx="3" fill="#1E293B"/><rect x="58" y="96" width="12" height="28" rx="3" fill="#1E293B"/>'
     '<rect x="40" y="66" width="34" height="32" rx="5" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.4"/>'
@@ -987,7 +437,7 @@ ROBLOX_CRM_AGENT_SVG = (
     '<stop offset="0%" stop-color="#312E81" stop-opacity="0.58"/><stop offset="100%" stop-color="#0B1222"/>'
     '</linearGradient></defs>'
     '<rect x="2" y="2" width="236" height="140" rx="16" fill="url(#rbxCrmBg)" stroke="#818CF8" stroke-opacity="0.4"/>'
-    '<text x="16" y="22" fill="#E0E7FF" font-size="8.2" font-family="Lexend,sans-serif" font-weight="600">HỖ TRỢ CSKH · CUSTOMER 360°</text>'
+    '<text x="16" y="22" fill="#E0E7FF" font-size="8.2" font-family="Nunito,sans-serif" font-weight="600">HỖ TRỢ CSKH · CUSTOMER 360°</text>'
     # Roblox Agent with Headset
     '<rect x="34" y="84" width="38" height="36" rx="6" fill="#6366F1" stroke="#0F172A" stroke-width="1.5"/>'
     '<rect x="40" y="54" width="26" height="27" rx="7" fill="#FDE68A" stroke="#0F172A" stroke-width="1.5"/>'
@@ -1000,8 +450,8 @@ ROBLOX_CRM_AGENT_SVG = (
     '<rect x="92" y="40" width="132" height="82" rx="13" fill="#090F1E" stroke="#60A5FA" stroke-opacity="0.5"/>'
     '<rect x="104" y="52" width="24" height="24" rx="7" fill="#1E3A8A"/>'
     '<rect x="110" y="57" width="12" height="11" rx="3" fill="#FDE047"/>'
-    '<text x="136" y="62" fill="#F8FAFC" font-size="9" font-family="Lexend,sans-serif" font-weight="600">KH #18102</text>'
-    '<text x="136" y="74" fill="#5EEAD4" font-size="7.6" font-family="Lexend,sans-serif">VIP • 5-5-5</text>'
+    '<text x="136" y="62" fill="#F8FAFC" font-size="9" font-family="Nunito,sans-serif" font-weight="600">KH #18102</text>'
+    '<text x="136" y="74" fill="#5EEAD4" font-size="7.6" font-family="Nunito,sans-serif">VIP • 5-5-5</text>'
     '<rect x="104" y="86" width="108" height="8" rx="4" fill="#1E293B"/><rect x="104" y="86" width="88" height="8" rx="4" fill="#38BDF8"/>'
     '<rect x="104" y="102" width="108" height="8" rx="4" fill="#1E293B"/><rect x="104" y="102" width="96" height="8" rx="4" fill="#34D399"/>'
     '</svg>'
@@ -1013,14 +463,14 @@ ROBLOX_VIP_PODIUM_SVG = (
     '<stop offset="0%" stop-color="#78350F" stop-opacity="0.46"/><stop offset="100%" stop-color="#0B1222"/>'
     '</linearGradient></defs>'
     '<rect x="2" y="2" width="236" height="134" rx="16" fill="url(#rbxPodBg)" stroke="#F59E0B" stroke-opacity="0.42"/>'
-    '<text x="16" y="22" fill="#FDE68A" font-size="8.4" font-family="Lexend,sans-serif" font-weight="600">BỤC VINH DANH TOP KHÁCH VIP</text>'
+    '<text x="16" y="22" fill="#FDE68A" font-size="8.4" font-family="Nunito,sans-serif" font-weight="600">BỤC VINH DANH TOP KHÁCH VIP</text>'
     # Podium blocks (#2 Silver, #1 Gold, #3 Bronze)
     '<rect x="26" y="88" width="56" height="36" rx="6" fill="#475569" stroke="#94A3B8"/>'
-    '<text x="48" y="112" fill="#E2E8F0" font-size="13" font-family="Lexend,sans-serif" font-weight="700">#2</text>'
+    '<text x="48" y="112" fill="#E2E8F0" font-size="13" font-family="Nunito,sans-serif" font-weight="700">#2</text>'
     '<rect x="90" y="70" width="60" height="54" rx="6" fill="#D97706" stroke="#FCD34D"/>'
-    '<text x="112" y="104" fill="#FEF08A" font-size="15" font-family="Lexend,sans-serif" font-weight="700">#1</text>'
+    '<text x="112" y="104" fill="#FEF08A" font-size="15" font-family="Nunito,sans-serif" font-weight="700">#1</text>'
     '<rect x="158" y="96" width="56" height="28" rx="6" fill="#7C2D12" stroke="#FB923C"/>'
-    '<text x="180" y="115" fill="#FED7AA" font-size="12" font-family="Lexend,sans-serif" font-weight="700">#3</text>'
+    '<text x="180" y="115" fill="#FED7AA" font-size="12" font-family="Nunito,sans-serif" font-weight="700">#3</text>'
     # Crowned Roblox Avatar standing on #1 Podium
     '<rect x="108" y="50" width="24" height="20" rx="4" fill="#3B82F6" stroke="#0F172A" stroke-width="1.2"/>'
     '<rect x="111" y="33" width="18" height="16" rx="4.5" fill="#FDE047" stroke="#0F172A" stroke-width="1.2"/>'
@@ -1041,7 +491,7 @@ ROBLOX_VAULT_KNIGHT_SVG = (
     '<stop offset="0%" stop-color="#0C4A6E" stop-opacity="0.56"/><stop offset="100%" stop-color="#0B1222"/>'
     '</linearGradient></defs>'
     '<rect x="2" y="2" width="236" height="140" rx="16" fill="url(#rbxKnBg)" stroke="#38BDF8" stroke-opacity="0.4"/>'
-    '<text x="16" y="22" fill="#BAE6FD" font-size="8.2" font-family="Lexend,sans-serif" font-weight="600">BẢO VỆ &amp; KIỂM ĐỊNH DỮ LIỆU</text>'
+    '<text x="16" y="22" fill="#BAE6FD" font-size="8.2" font-family="Nunito,sans-serif" font-weight="600">BẢO VỆ &amp; KIỂM ĐỊNH DỮ LIỆU</text>'
     # Roblox Knight Avatar (Left)
     '<rect x="40" y="96" width="12" height="24" rx="3" fill="#1E293B"/><rect x="54" y="96" width="12" height="24" rx="3" fill="#1E293B"/>'
     '<rect x="36" y="64" width="34" height="34" rx="5" fill="#2563EB" stroke="#0F172A" stroke-width="1.4"/>'
@@ -1052,9 +502,9 @@ ROBLOX_VAULT_KNIGHT_SVG = (
     '<path d="M98 44 L126 54 V78 C126 96 114 108 98 114 C82 108 70 96 70 78 V54 L98 44 Z" fill="#0F172A" stroke="#38BDF8" stroke-width="2.2"/>'
     '<path d="M88 78 L95 85 L109 69" stroke="#5EEAD4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
     # Stacked File Stud Blocks on right
-    '<rect x="148" y="44" width="70" height="22" rx="7" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.6"/><text x="168" y="58.5" fill="#7DD3FC" font-size="9" font-family="Lexend,sans-serif" font-weight="600">.CSV</text>'
-    '<rect x="148" y="72" width="70" height="22" rx="7" fill="#0F172A" stroke="#34D399" stroke-opacity="0.6"/><text x="164" y="86.5" fill="#6EE7B7" font-size="9" font-family="Lexend,sans-serif" font-weight="600">.XLSX</text>'
-    '<rect x="148" y="100" width="70" height="22" rx="7" fill="#0F172A" stroke="#A5B4FC" stroke-opacity="0.6"/><text x="169" y="114.5" fill="#C4B5FD" font-size="9" font-family="Lexend,sans-serif" font-weight="600">.ZIP</text>'
+    '<rect x="148" y="44" width="70" height="22" rx="7" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.6"/><text x="168" y="58.5" fill="#7DD3FC" font-size="9" font-family="Nunito,sans-serif" font-weight="600">.CSV</text>'
+    '<rect x="148" y="72" width="70" height="22" rx="7" fill="#0F172A" stroke="#34D399" stroke-opacity="0.6"/><text x="164" y="86.5" fill="#6EE7B7" font-size="9" font-family="Nunito,sans-serif" font-weight="600">.XLSX</text>'
+    '<rect x="148" y="100" width="70" height="22" rx="7" fill="#0F172A" stroke="#A5B4FC" stroke-opacity="0.6"/><text x="169" y="114.5" fill="#C4B5FD" font-size="9" font-family="Nunito,sans-serif" font-weight="600">.ZIP</text>'
     '</svg>'
 )
 
@@ -1077,14 +527,6 @@ ROBLOX_PHONE_GUY_SVG = (
     '<circle cx="144" cy="34" r="12" fill="#064E3B" stroke="#34D399" stroke-width="1.8"/>'
     '<path d="M139 34 L142.5 37.5 L149 30.5" stroke="#6EE7B7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
     '</svg>'
-)
-
-MINECRAFT_FOOTER_SVG = (
-    '<svg viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" style="width:100%;height:100%;display:block;"><defs><linearGradient id="mc9SkyGrad" x1="0" y1="0" x2="0" y2="180" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#080E1E" stop-opacity="0"/><stop offset="48%" stop-color="#0C1933" stop-opacity="0.72"/><stop offset="100%" stop-color="#13294B" stop-opacity="0.96"/></linearGradient><radialGradient id="mc9TorchGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FDE047" stop-opacity="0.58"/><stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/></radialGradient><pattern id="mc9GrassPat" width="48" height="12" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="12" height="12" fill="#5AA832"/><rect x="12" y="0" width="12" height="12" fill="#68BA3B"/><rect x="24" y="0" width="12" height="12" fill="#4F982B"/><rect x="36" y="0" width="12" height="12" fill="#73C644"/><rect x="0" y="0" width="48" height="3" fill="#82D850" fill-opacity="0.55"/><rect x="4" y="5" width="4" height="4" fill="#468A24" fill-opacity="0.45"/><rect x="28" y="4" width="4" height="4" fill="#73C644" fill-opacity="0.45"/></pattern><pattern id="mc9DirtPat" width="48" height="24" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="48" height="24" fill="#755237"/><rect x="0" y="0" width="12" height="12" fill="#6D4B32"/><rect x="24" y="0" width="12" height="12" fill="#865F42"/><rect x="12" y="12" width="12" height="12" fill="#63432B"/><rect x="36" y="12" width="12" height="12" fill="#7E593D"/><rect x="3" y="4" width="4" height="4" fill="#523622"/><rect x="27" y="15" width="4" height="4" fill="#9A785A"/><rect x="39" y="3" width="4" height="4" fill="#523622"/><rect x="16" y="6" width="3" height="3" fill="#8B8B8B" fill-opacity="0.5"/></pattern><pattern id="mc9OverhangPat" width="48" height="12" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="12" height="5" fill="#4A8C29"/><rect x="12" y="0" width="12" height="8" fill="#559D30"/><rect x="24" y="0" width="12" height="4" fill="#3F7B22"/><rect x="36" y="0" width="12" height="7" fill="#5AA832"/><rect x="4" y="5" width="4" height="3" fill="#4A8C29"/><rect x="28" y="4" width="4" height="3" fill="#3F7B22"/></pattern><pattern id="mc9StonePat" width="48" height="24" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="48" height="24" fill="#404652"/><rect x="0" y="0" width="12" height="12" fill="#4B5260"/><rect x="24" y="0" width="12" height="12" fill="#363B45"/><rect x="12" y="12" width="12" height="12" fill="#525A69"/><rect x="36" y="12" width="12" height="12" fill="#2D313B"/><rect x="0" y="12" width="12" height="12" fill="#343943"/></pattern></defs><rect x="0" y="0" width="1440" height="240" fill="url(#mc9SkyGrad)"/><rect x="51" y="27" width="6" height="6" fill="#E0F2FE" fill-opacity="0.75"/><rect x="135" y="51" width="6" height="6" fill="#E0F2FE" fill-opacity="0.5"/><rect x="231" y="15" width="6" height="6" fill="#E0F2FE" fill-opacity="0.8"/><rect x="351" y="39" width="6" height="6" fill="#E0F2FE" fill-opacity="0.6"/><rect x="459" y="27" width="6" height="6" fill="#E0F2FE" fill-opacity="0.9"/><rect x="567" y="63" width="6" height="6" fill="#E0F2FE" fill-opacity="0.55"/><rect x="651" y="15" width="6" height="6" fill="#E0F2FE" fill-opacity="0.75"/><rect x="783" y="51" width="6" height="6" fill="#E0F2FE" fill-opacity="0.65"/><rect x="891" y="27" width="6" height="6" fill="#E0F2FE" fill-opacity="0.85"/><rect x="999" y="63" width="6" height="6" fill="#E0F2FE" fill-opacity="0.5"/><rect x="1095" y="27" width="6" height="6" fill="#E0F2FE" fill-opacity="0.75"/><rect x="1251" y="15" width="6" height="6" fill="#E0F2FE" fill-opacity="0.6"/><rect x="1383" y="39" width="6" height="6" fill="#E0F2FE" fill-opacity="0.85"/><rect x="507" y="75" width="6" height="6" fill="#E0F2FE" fill-opacity="0.45"/><rect x="951" y="75" width="6" height="6" fill="#E0F2FE" fill-opacity="0.5"/><rect x="1020" y="0" width="72" height="72" fill="#93C5FD" fill-opacity="0.1"/><rect x="1032" y="12" width="48" height="48" fill="#F8FAFC" fill-opacity="0.92"/><rect x="1044" y="24" width="24" height="12" fill="#E2E8F0" fill-opacity="0.85"/><rect x="1056" y="36" width="12" height="12" fill="#CBD5E1" fill-opacity="0.85"/><rect x="288" y="36" width="108" height="12" fill="#CBD5E1" fill-opacity="0.14"/><rect x="312" y="24" width="60" height="12" fill="#CBD5E1" fill-opacity="0.14"/><rect x="744" y="24" width="132" height="12" fill="#CBD5E1" fill-opacity="0.14"/><rect x="780" y="12" width="60" height="12" fill="#CBD5E1" fill-opacity="0.14"/><rect x="1236" y="48" width="96" height="12" fill="#CBD5E1" fill-opacity="0.14"/><rect x="216" y="72" width="12" height="48" fill="#6B4423"/><rect x="220" y="72" width="4" height="48" fill="#543318"/><rect x="204" y="48" width="36" height="12" fill="#3A822E"/><rect x="192" y="60" width="60" height="24" fill="#2E6B27"/><rect x="204" y="60" width="36" height="12" fill="#489A36"/><rect x="192" y="72" width="24" height="12" fill="#3A822E"/><rect x="228" y="72" width="12" height="12" fill="#489A36"/><rect x="204" y="48" width="12" height="12" fill="#5CB842" fill-opacity="0.75"/><rect x="732" y="96" width="12" height="36" fill="#6B4423"/><rect x="736" y="96" width="4" height="36" fill="#543318"/><rect x="720" y="72" width="36" height="12" fill="#3A822E"/><rect x="708" y="84" width="60" height="24" fill="#2E6B27"/><rect x="720" y="84" width="36" height="12" fill="#489A36"/><rect x="708" y="96" width="24" height="12" fill="#3A822E"/><rect x="744" y="96" width="12" height="12" fill="#489A36"/><rect x="720" y="72" width="12" height="12" fill="#5CB842" fill-opacity="0.75"/><rect x="1236" y="72" width="12" height="48" fill="#6B4423"/><rect x="1240" y="72" width="4" height="48" fill="#543318"/><rect x="1224" y="48" width="36" height="12" fill="#3A822E"/><rect x="1212" y="60" width="60" height="24" fill="#2E6B27"/><rect x="1224" y="60" width="36" height="12" fill="#489A36"/><rect x="1212" y="72" width="24" height="12" fill="#3A822E"/><rect x="1248" y="72" width="12" height="12" fill="#489A36"/><rect x="1224" y="48" width="12" height="12" fill="#5CB842" fill-opacity="0.75"/><rect x="420" y="132" width="12" height="12" fill="#3DA336"/><rect x="432" y="132" width="12" height="12" fill="#2F8429"/><rect x="420" y="108" width="24" height="24" fill="#4AC441"/><rect x="420" y="84" width="24" height="24" fill="#57D44C"/><rect x="424" y="89" width="5" height="5" fill="#0B1222"/><rect x="435" y="89" width="5" height="5" fill="#0B1222"/><rect x="429" y="94" width="6" height="5" fill="#0B1222"/><rect x="426" y="97" width="4" height="7" fill="#0B1222"/><rect x="434" y="97" width="4" height="7" fill="#0B1222"/><rect x="1080" y="120" width="12" height="12" fill="#D6BFA8"/><rect x="1104" y="120" width="12" height="12" fill="#C4A88D"/><rect x="1080" y="96" width="36" height="24" fill="#F1F5F9"/><rect x="1092" y="96" width="12" height="12" fill="#E2E8F0"/><rect x="1068" y="96" width="12" height="12" fill="#E7CBB5"/><rect x="1070" y="99" width="3" height="3" fill="#0F172A"/><rect x="1075" y="99" width="3" height="3" fill="#0F172A"/><circle cx="330" cy="114" r="28" fill="url(#mc9TorchGlow)"/><rect x="328" y="117" width="5" height="15" fill="#7C5638"/><rect x="328" y="112" width="5" height="6" fill="#FDE047"/><rect x="329" y="114" width="3" height="3" fill="#F97316"/><circle cx="978" cy="126" r="28" fill="url(#mc9TorchGlow)"/><rect x="976" y="129" width="5" height="15" fill="#7C5638"/><rect x="976" y="124" width="5" height="6" fill="#FDE047"/><rect x="977" y="126" width="3" height="3" fill="#F97316"/><rect x="77" y="126" width="3" height="6" fill="#3F8F29"/><rect x="75" y="122" width="7" height="5" fill="#EF4444"/><rect x="77" y="121" width="3" height="2" fill="#EF4444"/><rect x="149" y="126" width="3" height="6" fill="#3F8F29"/><rect x="147" y="122" width="7" height="5" fill="#FACC15"/><rect x="149" y="121" width="3" height="2" fill="#FACC15"/><rect x="269" y="114" width="3" height="6" fill="#3F8F29"/><rect x="267" y="110" width="7" height="5" fill="#EF4444"/><rect x="269" y="109" width="3" height="2" fill="#EF4444"/><rect x="545" y="138" width="3" height="6" fill="#3F8F29"/><rect x="543" y="134" width="7" height="5" fill="#FACC15"/><rect x="545" y="133" width="3" height="2" fill="#FACC15"/><rect x="629" y="138" width="3" height="6" fill="#3F8F29"/><rect x="627" y="134" width="7" height="5" fill="#EF4444"/><rect x="629" y="133" width="3" height="2" fill="#EF4444"/><rect x="893" y="138" width="3" height="6" fill="#3F8F29"/><rect x="891" y="134" width="7" height="5" fill="#FACC15"/><rect x="893" y="133" width="3" height="2" fill="#FACC15"/><rect x="1157" y="126" width="3" height="6" fill="#3F8F29"/><rect x="1155" y="122" width="7" height="5" fill="#EF4444"/><rect x="1157" y="121" width="3" height="2" fill="#EF4444"/><rect x="1349" y="126" width="3" height="6" fill="#3F8F29"/><rect x="1347" y="122" width="7" height="5" fill="#FACC15"/><rect x="1349" y="121" width="3" height="2" fill="#FACC15"/><rect x="37" y="125" width="3" height="7" fill="#52A434"/><rect x="41" y="123" width="3" height="9" fill="#68BC44"/><rect x="45" y="126" width="2" height="6" fill="#3D8526"/><rect x="109" y="125" width="3" height="7" fill="#52A434"/><rect x="113" y="123" width="3" height="9" fill="#68BC44"/><rect x="117" y="126" width="2" height="6" fill="#3D8526"/><rect x="181" y="113" width="3" height="7" fill="#52A434"/><rect x="185" y="111" width="3" height="9" fill="#68BC44"/><rect x="189" y="114" width="2" height="6" fill="#3D8526"/><rect x="301" y="125" width="3" height="7" fill="#52A434"/><rect x="305" y="123" width="3" height="9" fill="#68BC44"/><rect x="309" y="126" width="2" height="6" fill="#3D8526"/><rect x="373" y="125" width="3" height="7" fill="#52A434"/><rect x="377" y="123" width="3" height="9" fill="#68BC44"/><rect x="381" y="126" width="2" height="6" fill="#3D8526"/><rect x="493" y="137" width="3" height="7" fill="#52A434"/><rect x="497" y="135" width="3" height="9" fill="#68BC44"/><rect x="501" y="138" width="2" height="6" fill="#3D8526"/><rect x="589" y="137" width="3" height="7" fill="#52A434"/><rect x="593" y="135" width="3" height="9" fill="#68BC44"/><rect x="597" y="138" width="2" height="6" fill="#3D8526"/><rect x="685" y="125" width="3" height="7" fill="#52A434"/><rect x="689" y="123" width="3" height="9" fill="#68BC44"/><rect x="693" y="126" width="2" height="6" fill="#3D8526"/><rect x="805" y="125" width="3" height="7" fill="#52A434"/><rect x="809" y="123" width="3" height="9" fill="#68BC44"/><rect x="813" y="126" width="2" height="6" fill="#3D8526"/><rect x="865" y="137" width="3" height="7" fill="#52A434"/><rect x="869" y="135" width="3" height="9" fill="#68BC44"/><rect x="873" y="138" width="2" height="6" fill="#3D8526"/><rect x="937" y="137" width="3" height="7" fill="#52A434"/><rect x="941" y="135" width="3" height="9" fill="#68BC44"/><rect x="945" y="138" width="2" height="6" fill="#3D8526"/><rect x="1033" y="125" width="3" height="7" fill="#52A434"/><rect x="1037" y="123" width="3" height="9" fill="#68BC44"/><rect x="1041" y="126" width="2" height="6" fill="#3D8526"/><rect x="1129" y="125" width="3" height="7" fill="#52A434"/><rect x="1133" y="123" width="3" height="9" fill="#68BC44"/><rect x="1137" y="126" width="2" height="6" fill="#3D8526"/><rect x="1201" y="113" width="3" height="7" fill="#52A434"/><rect x="1205" y="111" width="3" height="9" fill="#68BC44"/><rect x="1209" y="114" width="2" height="6" fill="#3D8526"/><rect x="1297" y="113" width="3" height="7" fill="#52A434"/><rect x="1301" y="111" width="3" height="9" fill="#68BC44"/><rect x="1305" y="114" width="2" height="6" fill="#3D8526"/><rect x="1393" y="125" width="3" height="7" fill="#52A434"/><rect x="1397" y="123" width="3" height="9" fill="#68BC44"/><rect x="1401" y="126" width="2" height="6" fill="#3D8526"/><rect x="0" y="144" width="180" height="96" fill="url(#mc9DirtPat)"/><rect x="0" y="132" width="180" height="12" fill="url(#mc9GrassPat)"/><rect x="0" y="144" width="180" height="12" fill="url(#mc9OverhangPat)"/><rect x="180" y="132" width="96" height="108" fill="url(#mc9DirtPat)"/><rect x="180" y="120" width="96" height="12" fill="url(#mc9GrassPat)"/><rect x="180" y="132" width="96" height="12" fill="url(#mc9OverhangPat)"/><rect x="276" y="144" width="108" height="96" fill="url(#mc9DirtPat)"/><rect x="276" y="132" width="108" height="12" fill="url(#mc9GrassPat)"/><rect x="276" y="144" width="108" height="12" fill="url(#mc9OverhangPat)"/><rect x="384" y="156" width="288" height="84" fill="url(#mc9DirtPat)"/><rect x="384" y="144" width="288" height="12" fill="url(#mc9GrassPat)"/><rect x="384" y="156" width="288" height="12" fill="url(#mc9OverhangPat)"/><rect x="672" y="144" width="156" height="96" fill="url(#mc9DirtPat)"/><rect x="672" y="132" width="156" height="12" fill="url(#mc9GrassPat)"/><rect x="672" y="144" width="156" height="12" fill="url(#mc9OverhangPat)"/><rect x="828" y="156" width="192" height="84" fill="url(#mc9DirtPat)"/><rect x="828" y="144" width="192" height="12" fill="url(#mc9GrassPat)"/><rect x="828" y="156" width="192" height="12" fill="url(#mc9OverhangPat)"/><rect x="1020" y="144" width="156" height="96" fill="url(#mc9DirtPat)"/><rect x="1020" y="132" width="156" height="12" fill="url(#mc9GrassPat)"/><rect x="1020" y="144" width="156" height="12" fill="url(#mc9OverhangPat)"/><rect x="1176" y="132" width="132" height="108" fill="url(#mc9DirtPat)"/><rect x="1176" y="120" width="132" height="12" fill="url(#mc9GrassPat)"/><rect x="1176" y="132" width="132" height="12" fill="url(#mc9OverhangPat)"/><rect x="1308" y="144" width="132" height="96" fill="url(#mc9DirtPat)"/><rect x="1308" y="132" width="132" height="12" fill="url(#mc9GrassPat)"/><rect x="1308" y="144" width="132" height="12" fill="url(#mc9OverhangPat)"/><rect x="0" y="216" width="1440" height="24" fill="url(#mc9StonePat)"/><rect x="96" y="216" width="36" height="12" fill="#6D4B32"/><rect x="264" y="216" width="36" height="12" fill="#6D4B32"/><rect x="468" y="216" width="36" height="12" fill="#6D4B32"/><rect x="648" y="216" width="36" height="12" fill="#6D4B32"/><rect x="804" y="216" width="36" height="12" fill="#6D4B32"/><rect x="984" y="216" width="36" height="12" fill="#6D4B32"/><rect x="1188" y="216" width="36" height="12" fill="#6D4B32"/><rect x="1356" y="216" width="36" height="12" fill="#6D4B32"/><rect x="170" y="219" width="4" height="4" fill="#38BDF8"/><rect x="175" y="222" width="3" height="3" fill="#67E8F9"/><rect x="578" y="219" width="4" height="4" fill="#38BDF8"/><rect x="583" y="222" width="3" height="3" fill="#67E8F9"/><rect x="1058" y="219" width="4" height="4" fill="#38BDF8"/><rect x="1063" y="222" width="3" height="3" fill="#67E8F9"/><rect x="1334" y="219" width="4" height="4" fill="#38BDF8"/><rect x="1339" y="222" width="3" height="3" fill="#67E8F9"/><rect x="351" y="218" width="4" height="4" fill="#34D399"/><rect x="354" y="223" width="3" height="3" fill="#6EE7B7"/><rect x="855" y="218" width="4" height="4" fill="#34D399"/><rect x="858" y="223" width="3" height="3" fill="#6EE7B7"/></svg>'
-)
-
-MINECRAFT_FULL_BG_B64 = (
-    'PHN2ZyB2aWV3Qm94PSIwIDAgMTYwMCA5MDAiIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWF4IHNsaWNlIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHNoYXBlLXJlbmRlcmluZz0iY3Jpc3BFZGdlcyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJtY0Z1bGxTa3kiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSI2ODAiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMDYwQzFCIi8+PHN0b3Agb2Zmc2V0PSIzMiUiIHN0b3AtY29sb3I9IiMwQjE4MzQiLz48c3RvcCBvZmZzZXQ9IjY4JSIgc3RvcC1jb2xvcj0iIzEzMkI1NyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzFENDM3OCIvPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJtY01vb25IYWxvIiBjeD0iNTAlIiBjeT0iNTAlIiByPSI1MCUiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNCQUU2RkQiIHN0b3Atb3BhY2l0eT0iMC4yOCIvPjxzdG9wIG9mZnNldD0iNTUlIiBzdG9wLWNvbG9yPSIjNjBBNUZBIiBzdG9wLW9wYWNpdHk9IjAuMDgiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMzQjgyRjYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJtY1RvcmNoSGFsbyIgY3g9IjUwJSIgY3k9IjUwJSIgcj0iNTAlIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRkRFMDQ3IiBzdG9wLW9wYWNpdHk9IjAuNjIiLz48c3RvcCBvZmZzZXQ9IjUwJSIgc3RvcC1jb2xvcj0iI0Y1OUUwQiIgc3RvcC1vcGFjaXR5PSIwLjIyIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjRjU5RTBCIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjxwYXR0ZXJuIGlkPSJtY0Z1bGxHcmFzcyIgd2lkdGg9IjY0IiBoZWlnaHQ9IjE2IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIGZpbGw9IiM1QUE4MzIiLz48cmVjdCB4PSIxNiIgeT0iMCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiBmaWxsPSIjNjhCQTNCIi8+PHJlY3QgeD0iMzIiIHk9IjAiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgZmlsbD0iIzRGOTgyQiIvPjxyZWN0IHg9IjQ4IiB5PSIwIiB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIGZpbGw9IiM3M0M2NDQiLz48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNjQiIGhlaWdodD0iNCIgZmlsbD0iIzkyRTA1RSIgZmlsbC1vcGFjaXR5PSIwLjU4Ii8+PHJlY3QgeD0iNCIgeT0iNiIgd2lkdGg9IjUiIGhlaWdodD0iNSIgZmlsbD0iIzQ2OEEyNCIgZmlsbC1vcGFjaXR5PSIwLjQ1Ii8+PHJlY3QgeD0iMzYiIHk9IjUiIHdpZHRoPSI1IiBoZWlnaHQ9IjUiIGZpbGw9IiM3M0M2NDQiIGZpbGwtb3BhY2l0eT0iMC40NSIvPjwvcGF0dGVybj48cGF0dGVybiBpZD0ibWNGdWxsT3ZlcmhhbmciIHdpZHRoPSI2NCIgaGVpZ2h0PSIxNiIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjciIGZpbGw9IiM0QThDMjkiLz48cmVjdCB4PSIxNiIgeT0iMCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjExIiBmaWxsPSIjNTU5RDMwIi8+PHJlY3QgeD0iMzIiIHk9IjAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI1IiBmaWxsPSIjM0Y3QjIyIi8+PHJlY3QgeD0iNDgiIHk9IjAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI5IiBmaWxsPSIjNUFBODMyIi8+PHJlY3QgeD0iNSIgeT0iNyIgd2lkdGg9IjYiIGhlaWdodD0iNCIgZmlsbD0iIzRBOEMyOSIvPjxyZWN0IHg9IjM3IiB5PSI1IiB3aWR0aD0iNSIgaGVpZ2h0PSI0IiBmaWxsPSIjM0Y3QjIyIi8+PC9wYXR0ZXJuPjxwYXR0ZXJuIGlkPSJtY0Z1bGxEaXJ0IiB3aWR0aD0iNjQiIGhlaWdodD0iMzIiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI2NCIgaGVpZ2h0PSIzMiIgZmlsbD0iIzc1NTIzNyIvPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgZmlsbD0iIzZENEIzMiIvPjxyZWN0IHg9IjMyIiB5PSIwIiB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIGZpbGw9IiM4NjVGNDIiLz48cmVjdCB4PSIxNiIgeT0iMTYiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgZmlsbD0iIzYzNDMyQiIvPjxyZWN0IHg9IjQ4IiB5PSIxNiIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiBmaWxsPSIjN0U1OTNEIi8+PHJlY3QgeD0iNCIgeT0iNSIgd2lkdGg9IjUiIGhlaWdodD0iNSIgZmlsbD0iIzUyMzYyMiIvPjxyZWN0IHg9IjM2IiB5PSIyMCIgd2lkdGg9IjUiIGhlaWdodD0iNSIgZmlsbD0iIzlBNzg1QSIvPjxyZWN0IHg9IjUyIiB5PSI0IiB3aWR0aD0iNSIgaGVpZ2h0PSI1IiBmaWxsPSIjNTIzNjIyIi8+PHJlY3QgeD0iMjEiIHk9IjgiIHdpZHRoPSI0IiBoZWlnaHQ9IjQiIGZpbGw9IiM4QjhCOEIiIGZpbGwtb3BhY2l0eT0iMC40NSIvPjwvcGF0dGVybj48cGF0dGVybiBpZD0ibWNGdWxsU3RvbmUiIHdpZHRoPSI2NCIgaGVpZ2h0PSIzMiIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjMyIiBmaWxsPSIjM0Y0NTUyIi8+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiBmaWxsPSIjNEI1MjYwIi8+PHJlY3QgeD0iMzIiIHk9IjAiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgZmlsbD0iIzM1M0E0NSIvPjxyZWN0IHg9IjE2IiB5PSIxNiIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiBmaWxsPSIjNTA1ODY4Ii8+PHJlY3QgeD0iNDgiIHk9IjE2IiB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIGZpbGw9IiMyRTMzM0QiLz48cmVjdCB4PSIwIiB5PSIxNiIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiBmaWxsPSIjMzYzQjQ2Ii8+PHJlY3QgeD0iMjAiIHk9IjQiIHdpZHRoPSI2IiBoZWlnaHQ9IjQiIGZpbGw9IiM1RTY2NzYiIGZpbGwtb3BhY2l0eT0iMC40NSIvPjxyZWN0IHg9IjUwIiB5PSIyMiIgd2lkdGg9IjYiIGhlaWdodD0iNCIgZmlsbD0iIzIzMjcyRiIgZmlsbC1vcGFjaXR5PSIwLjYiLz48L3BhdHRlcm4+PHBhdHRlcm4gaWQ9Im1jRnVsbEJlZHJvY2siIHdpZHRoPSI2NCIgaGVpZ2h0PSIxNiIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjE2IiBmaWxsPSIjMUMyMDI5Ii8+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiBmaWxsPSIjMjcyQzM3Ii8+PHJlY3QgeD0iMzIiIHk9IjAiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgZmlsbD0iIzE1MTgyMCIvPjxyZWN0IHg9IjQ4IiB5PSIwIiB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIGZpbGw9IiMyQjMwM0MiLz48cmVjdCB4PSIxNiIgeT0iOCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjgiIGZpbGw9IiMxMjE1MUMiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjkwMCIgZmlsbD0idXJsKCNtY0Z1bGxTa3kpIi8+PHJlY3QgeD0iNTIiIHk9IjM2IiB3aWR0aD0iNiIgaGVpZ2h0PSI2IiBmaWxsPSIjRTBGMkZFIiBmaWxsLW9wYWNpdHk9IjAuOCIvPjxyZWN0IHg9IjEzMiIgeT0iMTAwIiB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjRTBGMkZFIiBmaWxsLW9wYWNpdHk9IjAuNTUiLz48cmVjdCB4PSIyMjgiIHk9IjUyIiB3aWR0aD0iNiIgaGVpZ2h0PSI2IiBmaWxsPSIjRTBGMkZFIiBmaWxsLW9wYWNpdHk9IjAuNzUiLz48cmVjdCB4PSIzNDAiIHk9IjEzMiIgd2lkdGg9IjQiIGhlaWdodD0iNCIgZmlsbD0iI0UwRjJGRSIgZmlsbC1vcGFjaXR5PSIwLjUiLz48cmVjdCB4PSI0MzYiIHk9IjM2IiB3aWR0aD0iNiIgaGVpZ2h0PSI2IiBmaWxsPSIjRTBGMkZFIiBmaWxsLW9wYWNpdHk9IjAuODUiLz48cmVjdCB4PSI1NDgiIHk9Ijg0IiB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjRTBGMkZFIiBmaWxsLW9wYWNpdHk9IjAuNjUiLz48cmVjdCB4PSI2NjAiIHk9IjIwIiB3aWR0aD0iNiIgaGVpZ2h0PSI2IiBmaWxsPSIjRTBGMkZFIiBmaWxsLW9wYWNpdHk9IjAuOSIvPjxyZWN0IHg9Ijc1NiIgeT0iMTE2IiB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjRTBGMkZFIiBmaWxsLW9wYWNpdHk9IjAuNTUiLz48cmVjdCB4PSI4NTIiIHk9IjUyIiB3aWR0aD0iNiIgaGVpZ2h0PSI2IiBmaWxsPSIjRTBGMkZFIiBmaWxsLW9wYWNpdHk9IjAuNyIvPjxyZWN0IHg9Ijk2NCIgeT0iMTAwIiB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjRTBGMkZFIiBmaWxsLW9wYWNpdHk9IjAuNiIvPjxyZWN0IHg9IjEwNzYiIHk9IjM2IiB3aWR0aD0iNiIgaGVpZ2h0PSI2IiBmaWxsPSIjRTBGMkZFIiBmaWxsLW9wYWNpdHk9IjAuOCIvPjxyZWN0IHg9IjExNzIiIHk9IjEzMiIgd2lkdGg9IjQiIGhlaWdodD0iNCIgZmlsbD0iI0UwRjJGRSIgZmlsbC1vcGFjaXR5PSIwLjUiLz48cmVjdCB4PSIxNDI4IiB5PSI1MiIgd2lkdGg9IjYiIGhlaWdodD0iNiIgZmlsbD0iI0UwRjJGRSIgZmlsbC1vcGFjaXR5PSIwLjg1Ii8+PHJlY3QgeD0iMTUyNCIgeT0iMTAwIiB3aWR0aD0iNiIgaGVpZ2h0PSI2IiBmaWxsPSIjRTBGMkZFIiBmaWxsLW9wYWNpdHk9IjAuNyIvPjxyZWN0IHg9Ijg0IiB5PSIxOTYiIHdpZHRoPSI0IiBoZWlnaHQ9IjQiIGZpbGw9IiNFMEYyRkUiIGZpbGwtb3BhY2l0eT0iMC40NSIvPjxyZWN0IHg9IjI5MiIgeT0iMjI4IiB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjRTBGMkZFIiBmaWxsLW9wYWNpdHk9IjAuNSIvPjxyZWN0IHg9IjUwMCIgeT0iMTgwIiB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjRTBGMkZFIiBmaWxsLW9wYWNpdHk9IjAuNDUiLz48cmVjdCB4PSI3ODgiIHk9IjIxMiIgd2lkdGg9IjQiIGhlaWdodD0iNCIgZmlsbD0iI0UwRjJGRSIgZmlsbC1vcGFjaXR5PSIwLjQiLz48cmVjdCB4PSIxMDI4IiB5PSIxOTYiIHdpZHRoPSI0IiBoZWlnaHQ9IjQiIGZpbGw9IiNFMEYyRkUiIGZpbGwtb3BhY2l0eT0iMC41Ii8+PHJlY3QgeD0iMTQ3NiIgeT0iMTk2IiB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjRTBGMkZFIiBmaWxsLW9wYWNpdHk9IjAuNiIvPjxyZWN0IHg9IjE4MCIgeT0iMjkyIiB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjRTBGMkZFIiBmaWxsLW9wYWNpdHk9IjAuMzUiLz48cmVjdCB4PSIxMzgwIiB5PSIyNzYiIHdpZHRoPSI0IiBoZWlnaHQ9IjQiIGZpbGw9IiNFMEYyRkUiIGZpbGwtb3BhY2l0eT0iMC40NSIvPjxyZWN0IHg9IjE1NTYiIHk9IjI0NCIgd2lkdGg9IjQiIGhlaWdodD0iNCIgZmlsbD0iI0UwRjJGRSIgZmlsbC1vcGFjaXR5PSIwLjU1Ii8+PHJlY3QgeD0iMzYiIHk9IjMyNCIgd2lkdGg9IjQiIGhlaWdodD0iNCIgZmlsbD0iI0UwRjJGRSIgZmlsbC1vcGFjaXR5PSIwLjQiLz48Y2lyY2xlIGN4PSIxMzEyIiBjeT0iMTEyIiByPSIxNDUiIGZpbGw9InVybCgjbWNNb29uSGFsbykiLz48cmVjdCB4PSIxMjY0IiB5PSI2NCIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiBmaWxsPSIjRjhGQUZDIiBmaWxsLW9wYWNpdHk9IjAuOTQiLz48cmVjdCB4PSIxMjgwIiB5PSI4MCIgd2lkdGg9IjMyIiBoZWlnaHQ9IjE2IiBmaWxsPSIjRTJFOEYwIiBmaWxsLW9wYWNpdHk9IjAuOSIvPjxyZWN0IHg9IjEzMTIiIHk9Ijk2IiB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIGZpbGw9IiNDQkQ1RTEiIGZpbGwtb3BhY2l0eT0iMC44MiIvPjxyZWN0IHg9IjEyODAiIHk9IjEyOCIgd2lkdGg9IjMyIiBoZWlnaHQ9IjE2IiBmaWxsPSIjQ0JENUUxIiBmaWxsLW9wYWNpdHk9IjAuOCIvPjxyZWN0IHg9Ijk2IiB5PSIxNDQiIHdpZHRoPSIxOTIiIGhlaWdodD0iMzIiIGZpbGw9IiNDQkQ1RTEiIGZpbGwtb3BhY2l0eT0iMC4xNCIvPjxyZWN0IHg9IjE0NCIgeT0iMTI4IiB3aWR0aD0iOTYiIGhlaWdodD0iMTYiIGZpbGw9IiNDQkQ1RTEiIGZpbGwtb3BhY2l0eT0iMC4xNCIvPjxyZWN0IHg9IjU3NiIgeT0iMTEyIiB3aWR0aD0iMjI0IiBoZWlnaHQ9IjMyIiBmaWxsPSIjQ0JENUUxIiBmaWxsLW9wYWNpdHk9IjAuMTIiLz48cmVjdCB4PSI2NDAiIHk9Ijk2IiB3aWR0aD0iOTYiIGhlaWdodD0iMTYiIGZpbGw9IiNDQkQ1RTEiIGZpbGwtb3BhY2l0eT0iMC4xMiIvPjxyZWN0IHg9IjEwMjQiIHk9IjE3NiIgd2lkdGg9IjE3NiIgaGVpZ2h0PSIzMiIgZmlsbD0iI0NCRDVFMSIgZmlsbC1vcGFjaXR5PSIwLjExIi8+PHJlY3QgeD0iMTA3MiIgeT0iMTYwIiB3aWR0aD0iODAiIGhlaWdodD0iMTYiIGZpbGw9IiNDQkQ1RTEiIGZpbGwtb3BhY2l0eT0iMC4xMSIvPjxyZWN0IHg9IjI1NiIgeT0iMzA0IiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjE2IiBmaWxsPSIjQ0JENUUxIiBmaWxsLW9wYWNpdHk9IjAuMDkiLz48cmVjdCB4PSI4MzIiIHk9IjI3MiIgd2lkdGg9IjIwOCIgaGVpZ2h0PSIxNiIgZmlsbD0iI0NCRDVFMSIgZmlsbC1vcGFjaXR5PSIwLjA4Ii8+PHJlY3QgeD0iMTM3NiIgeT0iMjU2IiB3aWR0aD0iMTc2IiBoZWlnaHQ9IjMyIiBmaWxsPSIjQ0JENUUxIiBmaWxsLW9wYWNpdHk9IjAuMTIiLz48cmVjdCB4PSIwIiB5PSI0OTYiIHdpZHRoPSIyNTYiIGhlaWdodD0iMTkyIiBmaWxsPSIjMTYzNTVGIiBmaWxsLW9wYWNpdHk9IjAuNjIiLz48cmVjdCB4PSIwIiB5PSI0OTYiIHdpZHRoPSIyNTYiIGhlaWdodD0iMTYiIGZpbGw9IiMyQTVFNTYiIGZpbGwtb3BhY2l0eT0iMC40OCIvPjxyZWN0IHg9IjY0IiB5PSI0NDgiIHdpZHRoPSIxNDQiIGhlaWdodD0iNDgiIGZpbGw9IiMxNjM1NUYiIGZpbGwtb3BhY2l0eT0iMC42MiIvPjxyZWN0IHg9IjY0IiB5PSI0NDgiIHdpZHRoPSIxNDQiIGhlaWdodD0iMTYiIGZpbGw9IiMyQTVFNTYiIGZpbGwtb3BhY2l0eT0iMC40OCIvPjxyZWN0IHg9IjI4OCIgeT0iNTQ0IiB3aWR0aD0iMjg4IiBoZWlnaHQ9IjE0NCIgZmlsbD0iIzE2MzU1RiIgZmlsbC1vcGFjaXR5PSIwLjYyIi8+PHJlY3QgeD0iMjg4IiB5PSI1NDQiIHdpZHRoPSIyODgiIGhlaWdodD0iMTYiIGZpbGw9IiMyQTVFNTYiIGZpbGwtb3BhY2l0eT0iMC40OCIvPjxyZWN0IHg9IjM2OCIgeT0iNDk2IiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjQ4IiBmaWxsPSIjMTYzNTVGIiBmaWxsLW9wYWNpdHk9IjAuNjIiLz48cmVjdCB4PSIzNjgiIHk9IjQ5NiIgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxNiIgZmlsbD0iIzJBNUU1NiIgZmlsbC1vcGFjaXR5PSIwLjQ4Ii8+PHJlY3QgeD0iNjcyIiB5PSI1NjAiIHdpZHRoPSIzMjAiIGhlaWdodD0iMTI4IiBmaWxsPSIjMTYzNTVGIiBmaWxsLW9wYWNpdHk9IjAuNjIiLz48cmVjdCB4PSI2NzIiIHk9IjU2MCIgd2lkdGg9IjMyMCIgaGVpZ2h0PSIxNiIgZmlsbD0iIzJBNUU1NiIgZmlsbC1vcGFjaXR5PSIwLjQ4Ii8+PHJlY3QgeD0iNzY4IiB5PSI1MTIiIHdpZHRoPSIxNDQiIGhlaWdodD0iNDgiIGZpbGw9IiMxNjM1NUYiIGZpbGwtb3BhY2l0eT0iMC42MiIvPjxyZWN0IHg9Ijc2OCIgeT0iNTEyIiB3aWR0aD0iMTQ0IiBoZWlnaHQ9IjE2IiBmaWxsPSIjMkE1RTU2IiBmaWxsLW9wYWNpdHk9IjAuNDgiLz48cmVjdCB4PSIxMDU2IiB5PSI1MjgiIHdpZHRoPSIyNTYiIGhlaWdodD0iMTYwIiBmaWxsPSIjMTYzNTVGIiBmaWxsLW9wYWNpdHk9IjAuNjIiLz48cmVjdCB4PSIxMDU2IiB5PSI1MjgiIHdpZHRoPSIyNTYiIGhlaWdodD0iMTYiIGZpbGw9IiMyQTVFNTYiIGZpbGwtb3BhY2l0eT0iMC40OCIvPjxyZWN0IHg9IjExMzYiIHk9IjQ4MCIgd2lkdGg9IjEyOCIgaGVpZ2h0PSI0OCIgZmlsbD0iIzE2MzU1RiIgZmlsbC1vcGFjaXR5PSIwLjYyIi8+PHJlY3QgeD0iMTEzNiIgeT0iNDgwIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjE2IiBmaWxsPSIjMkE1RTU2IiBmaWxsLW9wYWNpdHk9IjAuNDgiLz48cmVjdCB4PSIxMzEyIiB5PSI0NjQiIHdpZHRoPSIyODgiIGhlaWdodD0iMjI0IiBmaWxsPSIjMTYzNTVGIiBmaWxsLW9wYWNpdHk9IjAuNjIiLz48cmVjdCB4PSIxMzEyIiB5PSI0NjQiIHdpZHRoPSIyODgiIGhlaWdodD0iMTYiIGZpbGw9IiMyQTVFNTYiIGZpbGwtb3BhY2l0eT0iMC40OCIvPjxyZWN0IHg9IjEzOTIiIHk9IjQxNiIgd2lkdGg9IjE0NCIgaGVpZ2h0PSI0OCIgZmlsbD0iIzE2MzU1RiIgZmlsbC1vcGFjaXR5PSIwLjYyIi8+PHJlY3QgeD0iMTM5MiIgeT0iNDE2IiB3aWR0aD0iMTQ0IiBoZWlnaHQ9IjE2IiBmaWxsPSIjMkE1RTU2IiBmaWxsLW9wYWNpdHk9IjAuNDgiLz48cmVjdCB4PSIwIiB5PSI1NDQiIHdpZHRoPSIxOTIiIGhlaWdodD0iMTQ0IiBmaWxsPSIjMUIzRDRBIiBmaWxsLW9wYWNpdHk9IjAuNzIiLz48cmVjdCB4PSIwIiB5PSI1NDQiIHdpZHRoPSIxOTIiIGhlaWdodD0iMTYiIGZpbGw9IiMzNTZFNDIiIGZpbGwtb3BhY2l0eT0iMC41NSIvPjxyZWN0IHg9IjE5MiIgeT0iNTc2IiB3aWR0aD0iMjI0IiBoZWlnaHQ9IjExMiIgZmlsbD0iIzFCM0Q0QSIgZmlsbC1vcGFjaXR5PSIwLjcyIi8+PHJlY3QgeD0iMTkyIiB5PSI1NzYiIHdpZHRoPSIyMjQiIGhlaWdodD0iMTYiIGZpbGw9IiMzNTZFNDIiIGZpbGwtb3BhY2l0eT0iMC41NSIvPjxyZWN0IHg9IjU0NCIgeT0iNjA4IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjgwIiBmaWxsPSIjMUIzRDRBIiBmaWxsLW9wYWNpdHk9IjAuNzIiLz48cmVjdCB4PSI1NDQiIHk9IjYwOCIgd2lkdGg9IjI1NiIgaGVpZ2h0PSIxNiIgZmlsbD0iIzM1NkU0MiIgZmlsbC1vcGFjaXR5PSIwLjU1Ii8+PHJlY3QgeD0iOTYwIiB5PSI1OTIiIHdpZHRoPSIyNDAiIGhlaWdodD0iOTYiIGZpbGw9IiMxQjNENEEiIGZpbGwtb3BhY2l0eT0iMC43MiIvPjxyZWN0IHg9Ijk2MCIgeT0iNTkyIiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjE2IiBmaWxsPSIjMzU2RTQyIiBmaWxsLW9wYWNpdHk9IjAuNTUiLz48cmVjdCB4PSIxMjAwIiB5PSI1NDQiIHdpZHRoPSI0MDAiIGhlaWdodD0iMTQ0IiBmaWxsPSIjMUIzRDRBIiBmaWxsLW9wYWNpdHk9IjAuNzIiLz48cmVjdCB4PSIxMjAwIiB5PSI1NDQiIHdpZHRoPSI0MDAiIGhlaWdodD0iMTYiIGZpbGw9IiMzNTZFNDIiIGZpbGwtb3BhY2l0eT0iMC41NSIvPjxyZWN0IHg9IjMyIiB5PSI1MTIiIHdpZHRoPSI5NiIgaGVpZ2h0PSI2NCIgZmlsbD0iIzdDNTIzMCIvPjxyZWN0IHg9IjMyIiB5PSI1MTIiIHdpZHRoPSIxNiIgaGVpZ2h0PSI2NCIgZmlsbD0iIzVBMzgxRCIvPjxyZWN0IHg9IjExMiIgeT0iNTEyIiB3aWR0aD0iMTYiIGhlaWdodD0iNjQiIGZpbGw9IiM1QTM4MUQiLz48cmVjdCB4PSIxNiIgeT0iNDk2IiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjE2IiBmaWxsPSIjNEUzNDJFIi8+PHJlY3QgeD0iMzIiIHk9IjQ4MCIgd2lkdGg9Ijk2IiBoZWlnaHQ9IjE2IiBmaWxsPSIjM0UyNzIzIi8+PHJlY3QgeD0iNDgiIHk9IjQ2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjE2IiBmaWxsPSIjM0UyNzIzIi8+PGNpcmNsZSBjeD0iODguMCIgY3k9IjU0NCIgcj0iNDIiIGZpbGw9InVybCgjbWNUb3JjaEhhbG8pIi8+PHJlY3QgeD0iNDgiIHk9IjUyOCIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiBmaWxsPSIjRkRFMDQ3IiBmaWxsLW9wYWNpdHk9IjAuOSIvPjxyZWN0IHg9IjYyIiB5PSI1MjgiIHdpZHRoPSI0IiBoZWlnaHQ9IjMyIiBmaWxsPSIjN0M1MjMwIi8+PHJlY3QgeD0iNDgiIHk9IjU0MiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjQiIGZpbGw9IiM3QzUyMzAiLz48cmVjdCB4PSI4MCIgeT0iNTQ0IiB3aWR0aD0iMTYiIGhlaWdodD0iMzIiIGZpbGw9IiM0QTJFMTciLz48cmVjdCB4PSIxNzYiIHk9IjUxMiIgd2lkdGg9IjE2IiBoZWlnaHQ9IjgwIiBmaWxsPSIjNkI0NDIzIi8+PHJlY3QgeD0iMTgxIiB5PSI1MTIiIHdpZHRoPSI1IiBoZWlnaHQ9IjgwIiBmaWxsPSIjNTIzMTE3Ii8+PHJlY3QgeD0iMTYwIiB5PSI0ODAiIHdpZHRoPSI0OCIgaGVpZ2h0PSIxNiIgZmlsbD0iIzM4ODIyRCIvPjxyZWN0IHg9IjE0NCIgeT0iNDk2IiB3aWR0aD0iODAiIGhlaWdodD0iMzIiIGZpbGw9IiMyQTY2MjQiLz48cmVjdCB4PSIxNjAiIHk9IjQ5NiIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjE2IiBmaWxsPSIjNERBMTNCIi8+PHJlY3QgeD0iMTQ0IiB5PSI1MTIiIHdpZHRoPSIzMiIgaGVpZ2h0PSIxNiIgZmlsbD0iIzM4ODIyRCIvPjxyZWN0IHg9IjE5MiIgeT0iNTEyIiB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIGZpbGw9IiM0REExM0IiLz48cmVjdCB4PSIxNjAiIHk9IjQ4MCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiBmaWxsPSIjN0FEOTVCIiBmaWxsLW9wYWNpdHk9IjAuNjgiLz48cmVjdCB4PSIyODgiIHk9IjU2MCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjY0IiBmaWxsPSIjRTJFOEYwIi8+PHJlY3QgeD0iMjkwIiB5PSI1NjQiIHdpZHRoPSI2IiBoZWlnaHQ9IjMiIGZpbGw9IiMzMzQxNTUiLz48cmVjdCB4PSIyOTciIHk9IjU3MCIgd2lkdGg9IjUiIGhlaWdodD0iMyIgZmlsbD0iIzQ3NTU2OSIvPjxyZWN0IHg9IjI5MCIgeT0iNTgwIiB3aWR0aD0iNiIgaGVpZ2h0PSIzIiBmaWxsPSIjMzM0MTU1Ii8+PHJlY3QgeD0iMjk3IiB5PSI1ODYiIHdpZHRoPSI1IiBoZWlnaHQ9IjMiIGZpbGw9IiM0NzU1NjkiLz48cmVjdCB4PSIyOTAiIHk9IjU5NiIgd2lkdGg9IjYiIGhlaWdodD0iMyIgZmlsbD0iIzMzNDE1NSIvPjxyZWN0IHg9IjI5NyIgeT0iNjAyIiB3aWR0aD0iNSIgaGVpZ2h0PSIzIiBmaWxsPSIjNDc1NTY5Ii8+PHJlY3QgeD0iMjkwIiB5PSI2MTIiIHdpZHRoPSI2IiBoZWlnaHQ9IjMiIGZpbGw9IiMzMzQxNTUiLz48cmVjdCB4PSIyOTciIHk9IjYxOCIgd2lkdGg9IjUiIGhlaWdodD0iMyIgZmlsbD0iIzQ3NTU2OSIvPjxyZWN0IHg9IjI3MiIgeT0iNTI4IiB3aWR0aD0iNDgiIGhlaWdodD0iMTYiIGZpbGw9IiM0Q0E4NDQiLz48cmVjdCB4PSIyNTYiIHk9IjU0NCIgd2lkdGg9IjgwIiBoZWlnaHQ9IjMyIiBmaWxsPSIjM0E4RjM2Ii8+PHJlY3QgeD0iMjcyIiB5PSI1NDQiIHdpZHRoPSI0OCIgaGVpZ2h0PSIxNiIgZmlsbD0iIzY2QzI1NSIvPjxyZWN0IHg9IjI1NiIgeT0iNTYwIiB3aWR0aD0iMzIiIGhlaWdodD0iMTYiIGZpbGw9IiM0Q0E4NDQiLz48cmVjdCB4PSIzMDQiIHk9IjU2MCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiBmaWxsPSIjNjZDMjU1Ii8+PHJlY3QgeD0iMjcyIiB5PSI1MjgiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgZmlsbD0iIzdBRDk1QiIgZmlsbC1vcGFjaXR5PSIwLjY4Ii8+PHJlY3QgeD0iODAwIiB5PSI1OTIiIHdpZHRoPSIxNiIgaGVpZ2h0PSI2NCIgZmlsbD0iIzZCNDQyMyIvPjxyZWN0IHg9IjgwNSIgeT0iNTkyIiB3aWR0aD0iNSIgaGVpZ2h0PSI2NCIgZmlsbD0iIzUyMzExNyIvPjxyZWN0IHg9Ijc4NCIgeT0iNTYwIiB3aWR0aD0iNDgiIGhlaWdodD0iMTYiIGZpbGw9IiMzODgyMkQiLz48cmVjdCB4PSI3NjgiIHk9IjU3NiIgd2lkdGg9IjgwIiBoZWlnaHQ9IjMyIiBmaWxsPSIjMkE2NjI0Ii8+PHJlY3QgeD0iNzg0IiB5PSI1NzYiIHdpZHRoPSI0OCIgaGVpZ2h0PSIxNiIgZmlsbD0iIzREQTEzQiIvPjxyZWN0IHg9Ijc2OCIgeT0iNTkyIiB3aWR0aD0iMzIiIGhlaWdodD0iMTYiIGZpbGw9IiMzODgyMkQiLz48cmVjdCB4PSI4MTYiIHk9IjU5MiIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiBmaWxsPSIjNERBMTNCIi8+PHJlY3QgeD0iNzg0IiB5PSI1NjAiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgZmlsbD0iIzdBRDk1QiIgZmlsbC1vcGFjaXR5PSIwLjY4Ii8+PHJlY3QgeD0iMTMxMiIgeT0iNTI4IiB3aWR0aD0iMTYiIGhlaWdodD0iODAiIGZpbGw9IiNFMkU4RjAiLz48cmVjdCB4PSIxMzE0IiB5PSI1MzIiIHdpZHRoPSI2IiBoZWlnaHQ9IjMiIGZpbGw9IiMzMzQxNTUiLz48cmVjdCB4PSIxMzIxIiB5PSI1MzgiIHdpZHRoPSI1IiBoZWlnaHQ9IjMiIGZpbGw9IiM0NzU1NjkiLz48cmVjdCB4PSIxMzE0IiB5PSI1NDgiIHdpZHRoPSI2IiBoZWlnaHQ9IjMiIGZpbGw9IiMzMzQxNTUiLz48cmVjdCB4PSIxMzIxIiB5PSI1NTQiIHdpZHRoPSI1IiBoZWlnaHQ9IjMiIGZpbGw9IiM0NzU1NjkiLz48cmVjdCB4PSIxMzE0IiB5PSI1NjQiIHdpZHRoPSI2IiBoZWlnaHQ9IjMiIGZpbGw9IiMzMzQxNTUiLz48cmVjdCB4PSIxMzIxIiB5PSI1NzAiIHdpZHRoPSI1IiBoZWlnaHQ9IjMiIGZpbGw9IiM0NzU1NjkiLz48cmVjdCB4PSIxMzE0IiB5PSI1ODAiIHdpZHRoPSI2IiBoZWlnaHQ9IjMiIGZpbGw9IiMzMzQxNTUiLz48cmVjdCB4PSIxMzIxIiB5PSI1ODYiIHdpZHRoPSI1IiBoZWlnaHQ9IjMiIGZpbGw9IiM0NzU1NjkiLz48cmVjdCB4PSIxMzE0IiB5PSI1OTYiIHdpZHRoPSI2IiBoZWlnaHQ9IjMiIGZpbGw9IiMzMzQxNTUiLz48cmVjdCB4PSIxMzIxIiB5PSI2MDIiIHdpZHRoPSI1IiBoZWlnaHQ9IjMiIGZpbGw9IiM0NzU1NjkiLz48cmVjdCB4PSIxMjk2IiB5PSI0OTYiIHdpZHRoPSI0OCIgaGVpZ2h0PSIxNiIgZmlsbD0iIzRDQTg0NCIvPjxyZWN0IHg9IjEyODAiIHk9IjUxMiIgd2lkdGg9IjgwIiBoZWlnaHQ9IjMyIiBmaWxsPSIjM0E4RjM2Ii8+PHJlY3QgeD0iMTI5NiIgeT0iNTEyIiB3aWR0aD0iNDgiIGhlaWdodD0iMTYiIGZpbGw9IiM2NkMyNTUiLz48cmVjdCB4PSIxMjgwIiB5PSI1MjgiIHdpZHRoPSIzMiIgaGVpZ2h0PSIxNiIgZmlsbD0iIzRDQTg0NCIvPjxyZWN0IHg9IjEzMjgiIHk9IjUyOCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiBmaWxsPSIjNjZDMjU1Ii8+PHJlY3QgeD0iMTI5NiIgeT0iNDk2IiB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIGZpbGw9IiM3QUQ5NUIiIGZpbGwtb3BhY2l0eT0iMC42OCIvPjxyZWN0IHg9IjE0NDAiIHk9IjQ5NiIgd2lkdGg9IjE2IiBoZWlnaHQ9IjgwIiBmaWxsPSIjNkI0NDIzIi8+PHJlY3QgeD0iMTQ0NSIgeT0iNDk2IiB3aWR0aD0iNSIgaGVpZ2h0PSI4MCIgZmlsbD0iIzUyMzExNyIvPjxyZWN0IHg9IjE0MjQiIHk9IjQ2NCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjE2IiBmaWxsPSIjMzg4MjJEIi8+PHJlY3QgeD0iMTQwOCIgeT0iNDgwIiB3aWR0aD0iODAiIGhlaWdodD0iMzIiIGZpbGw9IiMyQTY2MjQiLz48cmVjdCB4PSIxNDI0IiB5PSI0ODAiIHdpZHRoPSI0OCIgaGVpZ2h0PSIxNiIgZmlsbD0iIzREQTEzQiIvPjxyZWN0IHg9IjE0MDgiIHk9IjQ5NiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjE2IiBmaWxsPSIjMzg4MjJEIi8+PHJlY3QgeD0iMTQ1NiIgeT0iNDk2IiB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIGZpbGw9IiM0REExM0IiLz48cmVjdCB4PSIxNDI0IiB5PSI0NjQiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgZmlsbD0iIzdBRDk1QiIgZmlsbC1vcGFjaXR5PSIwLjY4Ii8+PHJlY3QgeD0iMTUzNiIgeT0iNDk2IiB3aWR0aD0iMTYiIGhlaWdodD0iNjQiIGZpbGw9IiM2QjQ0MjMiLz48cmVjdCB4PSIxNTQxIiB5PSI0OTYiIHdpZHRoPSI1IiBoZWlnaHQ9IjY0IiBmaWxsPSIjNTIzMTE3Ii8+PHJlY3QgeD0iMTUyMCIgeT0iNDY0IiB3aWR0aD0iNDgiIGhlaWdodD0iMTYiIGZpbGw9IiMzODgyMkQiLz48cmVjdCB4PSIxNTA0IiB5PSI0ODAiIHdpZHRoPSI4MCIgaGVpZ2h0PSIzMiIgZmlsbD0iIzJBNjYyNCIvPjxyZWN0IHg9IjE1MjAiIHk9IjQ4MCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjE2IiBmaWxsPSIjNERBMTNCIi8+PHJlY3QgeD0iMTUwNCIgeT0iNDk2IiB3aWR0aD0iMzIiIGhlaWdodD0iMTYiIGZpbGw9IiMzODgyMkQiLz48cmVjdCB4PSIxNTUyIiB5PSI0OTYiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgZmlsbD0iIzREQTEzQiIvPjxyZWN0IHg9IjE1MjAiIHk9IjQ2NCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiBmaWxsPSIjN0FEOTVCIiBmaWxsLW9wYWNpdHk9IjAuNjgiLz48Y2lyY2xlIGN4PSIxNTIiIGN5PSI1NjgiIHI9IjQyIiBmaWxsPSJ1cmwoI21jVG9yY2hIYWxvKSIvPjxyZWN0IHg9IjE0OSIgeT0iNTczIiB3aWR0aD0iNiIgaGVpZ2h0PSIxOSIgZmlsbD0iIzdDNTYzOCIvPjxyZWN0IHg9IjE0OSIgeT0iNTY2IiB3aWR0aD0iNiIgaGVpZ2h0PSI4IiBmaWxsPSIjRkRFMDQ3Ii8+PHJlY3QgeD0iMTUwIiB5PSI1NjkiIHdpZHRoPSI0IiBoZWlnaHQ9IjQiIGZpbGw9IiNGOTczMTYiLz48Y2lyY2xlIGN4PSI0MDgiIGN5PSI2MzIiIHI9IjQyIiBmaWxsPSJ1cmwoI21jVG9yY2hIYWxvKSIvPjxyZWN0IHg9IjQwNSIgeT0iNjM3IiB3aWR0aD0iNiIgaGVpZ2h0PSIxOSIgZmlsbD0iIzdDNTYzOCIvPjxyZWN0IHg9IjQwNSIgeT0iNjMwIiB3aWR0aD0iNiIgaGVpZ2h0PSI4IiBmaWxsPSIjRkRFMDQ3Ii8+PHJlY3QgeD0iNDA2IiB5PSI2MzMiIHdpZHRoPSI0IiBoZWlnaHQ9IjQiIGZpbGw9IiNGOTczMTYiLz48Y2lyY2xlIGN4PSI4NzIiIGN5PSI2MzIiIHI9IjQyIiBmaWxsPSJ1cmwoI21jVG9yY2hIYWxvKSIvPjxyZWN0IHg9Ijg2OSIgeT0iNjM3IiB3aWR0aD0iNiIgaGVpZ2h0PSIxOSIgZmlsbD0iIzdDNTYzOCIvPjxyZWN0IHg9Ijg2OSIgeT0iNjMwIiB3aWR0aD0iNiIgaGVpZ2h0PSI4IiBmaWxsPSIjRkRFMDQ3Ii8+PHJlY3QgeD0iODcwIiB5PSI2MzMiIHdpZHRoPSI0IiBoZWlnaHQ9IjQiIGZpbGw9IiNGOTczMTYiLz48Y2lyY2xlIGN4PSIxMjQwIiBjeT0iNjE2IiByPSI0MiIgZmlsbD0idXJsKCNtY1RvcmNoSGFsbykiLz48cmVjdCB4PSIxMjM3IiB5PSI2MjEiIHdpZHRoPSI2IiBoZWlnaHQ9IjE5IiBmaWxsPSIjN0M1NjM4Ii8+PHJlY3QgeD0iMTIzNyIgeT0iNjE0IiB3aWR0aD0iNiIgaGVpZ2h0PSI4IiBmaWxsPSIjRkRFMDQ3Ii8+PHJlY3QgeD0iMTIzOCIgeT0iNjE3IiB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjRjk3MzE2Ii8+PGNpcmNsZSBjeD0iMTQwMCIgY3k9IjU1MiIgcj0iNDIiIGZpbGw9InVybCgjbWNUb3JjaEhhbG8pIi8+PHJlY3QgeD0iMTM5NyIgeT0iNTU3IiB3aWR0aD0iNiIgaGVpZ2h0PSIxOSIgZmlsbD0iIzdDNTYzOCIvPjxyZWN0IHg9IjEzOTciIHk9IjU1MCIgd2lkdGg9IjYiIGhlaWdodD0iOCIgZmlsbD0iI0ZERTA0NyIvPjxyZWN0IHg9IjEzOTgiIHk9IjU1MyIgd2lkdGg9IjQiIGhlaWdodD0iNCIgZmlsbD0iI0Y5NzMxNiIvPjxyZWN0IHg9IjI0MCIgeT0iNjA4IiB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIGZpbGw9IiMzREEzMzYiLz48cmVjdCB4PSIyNTYiIHk9IjYwOCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiBmaWxsPSIjMkY4NDI5Ii8+PHJlY3QgeD0iMjQwIiB5PSI1NzYiIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgZmlsbD0iIzRBQzQ0MSIvPjxyZWN0IHg9IjI0MCIgeT0iNTQ0IiB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIGZpbGw9IiM1N0Q0NEMiLz48cmVjdCB4PSIyNDUiIHk9IjU1MCIgd2lkdGg9IjciIGhlaWdodD0iNyIgZmlsbD0iIzBCMTIyMiIvPjxyZWN0IHg9IjI2MCIgeT0iNTUwIiB3aWR0aD0iNyIgaGVpZ2h0PSI3IiBmaWxsPSIjMEIxMjIyIi8+PHJlY3QgeD0iMjUyIiB5PSI1NTciIHdpZHRoPSI4IiBoZWlnaHQ9IjYiIGZpbGw9IiMwQjEyMjIiLz48cmVjdCB4PSIyNDgiIHk9IjU2MSIgd2lkdGg9IjUiIGhlaWdodD0iOSIgZmlsbD0iIzBCMTIyMiIvPjxyZWN0IHg9IjI1OSIgeT0iNTYxIiB3aWR0aD0iNSIgaGVpZ2h0PSI5IiBmaWxsPSIjMEIxMjIyIi8+PHJlY3QgeD0iMTM0NCIgeT0iNTkyIiB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIGZpbGw9IiNENkJGQTgiLz48cmVjdCB4PSIxMzc2IiB5PSI1OTIiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgZmlsbD0iI0M0QTg4RCIvPjxyZWN0IHg9IjEzNDQiIHk9IjU2MCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjMyIiBmaWxsPSIjRjFGNUY5Ii8+PHJlY3QgeD0iMTM2MCIgeT0iNTYwIiB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIGZpbGw9IiNFMkU4RjAiLz48cmVjdCB4PSIxMzI4IiB5PSI1NjAiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgZmlsbD0iI0U3Q0JCNSIvPjxyZWN0IHg9IjEzMzEiIHk9IjU2NCIgd2lkdGg9IjQiIGhlaWdodD0iNCIgZmlsbD0iIzBGMTcyQSIvPjxyZWN0IHg9IjEzMzciIHk9IjU2NCIgd2lkdGg9IjQiIGhlaWdodD0iNCIgZmlsbD0iIzBGMTcyQSIvPjxyZWN0IHg9IjExODgiIHk9IjU1NCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjYiIGZpbGw9IiNFMEYyRkUiIGZpbGwtb3BhY2l0eT0iMC43OCIvPjxyZWN0IHg9IjExODQiIHk9IjU2MCIgd2lkdGg9IjIyIiBoZWlnaHQ9IjEyIiBmaWxsPSIjRkFDQzE1Ii8+PHJlY3QgeD0iMTE5MCIgeT0iNTYwIiB3aWR0aD0iNCIgaGVpZ2h0PSIxMiIgZmlsbD0iIzFFMjkzQiIvPjxyZWN0IHg9IjExOTgiIHk9IjU2MCIgd2lkdGg9IjQiIGhlaWdodD0iMTIiIGZpbGw9IiMxRTI5M0IiLz48cmVjdCB4PSIxMTg1IiB5PSI1NjMiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiMzOEJERjgiLz48cmVjdCB4PSIyMTQiIHk9IjU4NCIgd2lkdGg9IjQiIGhlaWdodD0iOCIgZmlsbD0iIzNGOEYyOSIvPjxyZWN0IHg9IjIxMiIgeT0iNTc5IiB3aWR0aD0iOCIgaGVpZ2h0PSI2IiBmaWxsPSIjRUY0NDQ0Ii8+PHJlY3QgeD0iMjE0IiB5PSI1NzciIHdpZHRoPSI0IiBoZWlnaHQ9IjMiIGZpbGw9IiNFRjQ0NDQiLz48cmVjdCB4PSIzMjYiIHk9IjYxNiIgd2lkdGg9IjQiIGhlaWdodD0iOCIgZmlsbD0iIzNGOEYyOSIvPjxyZWN0IHg9IjMyNCIgeT0iNjExIiB3aWR0aD0iOCIgaGVpZ2h0PSI2IiBmaWxsPSIjRkFDQzE1Ii8+PHJlY3QgeD0iMzI2IiB5PSI2MDkiIHdpZHRoPSI0IiBoZWlnaHQ9IjMiIGZpbGw9IiNGQUNDMTUiLz48cmVjdCB4PSI0MzgiIHk9IjY0OCIgd2lkdGg9IjQiIGhlaWdodD0iOCIgZmlsbD0iIzNGOEYyOSIvPjxyZWN0IHg9IjQzNiIgeT0iNjQzIiB3aWR0aD0iOCIgaGVpZ2h0PSI2IiBmaWxsPSIjMzhCREY4Ii8+PHJlY3QgeD0iNDM4IiB5PSI2NDEiIHdpZHRoPSI0IiBoZWlnaHQ9IjMiIGZpbGw9IiMzOEJERjgiLz48cmVjdCB4PSI1NjYiIHk9IjY2NCIgd2lkdGg9IjQiIGhlaWdodD0iOCIgZmlsbD0iIzNGOEYyOSIvPjxyZWN0IHg9IjU2NCIgeT0iNjU5IiB3aWR0aD0iOCIgaGVpZ2h0PSI2IiBmaWxsPSIjRUY0NDQ0Ii8+PHJlY3QgeD0iNTY2IiB5PSI2NTciIHdpZHRoPSI0IiBoZWlnaHQ9IjMiIGZpbGw9IiNFRjQ0NDQiLz48cmVjdCB4PSI3NDIiIHk9IjY0OCIgd2lkdGg9IjQiIGhlaWdodD0iOCIgZmlsbD0iIzNGOEYyOSIvPjxyZWN0IHg9Ijc0MCIgeT0iNjQzIiB3aWR0aD0iOCIgaGVpZ2h0PSI2IiBmaWxsPSIjRkFDQzE1Ii8+PHJlY3QgeD0iNzQyIiB5PSI2NDEiIHdpZHRoPSI0IiBoZWlnaHQ9IjMiIGZpbGw9IiNGQUNDMTUiLz48cmVjdCB4PSI5MzQiIHk9IjY2NCIgd2lkdGg9IjQiIGhlaWdodD0iOCIgZmlsbD0iIzNGOEYyOSIvPjxyZWN0IHg9IjkzMiIgeT0iNjU5IiB3aWR0aD0iOCIgaGVpZ2h0PSI2IiBmaWxsPSIjMzhCREY4Ii8+PHJlY3QgeD0iOTM0IiB5PSI2NTciIHdpZHRoPSI0IiBoZWlnaHQ9IjMiIGZpbGw9IiMzOEJERjgiLz48cmVjdCB4PSIxMTEwIiB5PSI2NjQiIHdpZHRoPSI0IiBoZWlnaHQ9IjgiIGZpbGw9IiMzRjhGMjkiLz48cmVjdCB4PSIxMTA4IiB5PSI2NTkiIHdpZHRoPSI4IiBoZWlnaHQ9IjYiIGZpbGw9IiNFRjQ0NDQiLz48cmVjdCB4PSIxMTEwIiB5PSI2NTciIHdpZHRoPSI0IiBoZWlnaHQ9IjMiIGZpbGw9IiNFRjQ0NDQiLz48cmVjdCB4PSIxMjA2IiB5PSI2MzIiIHdpZHRoPSI0IiBoZWlnaHQ9IjgiIGZpbGw9IiMzRjhGMjkiLz48cmVjdCB4PSIxMjA0IiB5PSI2MjciIHdpZHRoPSI4IiBoZWlnaHQ9IjYiIGZpbGw9IiNGQUNDMTUiLz48cmVjdCB4PSIxMjA2IiB5PSI2MjUiIHdpZHRoPSI0IiBoZWlnaHQ9IjMiIGZpbGw9IiNGQUNDMTUiLz48cmVjdCB4PSIxMzAyIiB5PSI2MDAiIHdpZHRoPSI0IiBoZWlnaHQ9IjgiIGZpbGw9IiMzRjhGMjkiLz48cmVjdCB4PSIxMzAwIiB5PSI1OTUiIHdpZHRoPSI4IiBoZWlnaHQ9IjYiIGZpbGw9IiNFRjQ0NDQiLz48cmVjdCB4PSIxMzAyIiB5PSI1OTMiIHdpZHRoPSI0IiBoZWlnaHQ9IjMiIGZpbGw9IiNFRjQ0NDQiLz48cmVjdCB4PSIxNDk0IiB5PSI1NjgiIHdpZHRoPSI0IiBoZWlnaHQ9IjgiIGZpbGw9IiMzRjhGMjkiLz48cmVjdCB4PSIxNDkyIiB5PSI1NjMiIHdpZHRoPSI4IiBoZWlnaHQ9IjYiIGZpbGw9IiNGQUNDMTUiLz48cmVjdCB4PSIxNDk0IiB5PSI1NjEiIHdpZHRoPSI0IiBoZWlnaHQ9IjMiIGZpbGw9IiNGQUNDMTUiLz48cmVjdCB4PSIxNyIgeT0iNTY3IiB3aWR0aD0iNCIgaGVpZ2h0PSI5IiBmaWxsPSIjNTJBNDM0Ii8+PHJlY3QgeD0iMjIiIHk9IjU2NCIgd2lkdGg9IjQiIGhlaWdodD0iMTIiIGZpbGw9IiM2OEJDNDQiLz48cmVjdCB4PSIyNyIgeT0iNTY4IiB3aWR0aD0iMyIgaGVpZ2h0PSI4IiBmaWxsPSIjM0Q4NTI2Ii8+PHJlY3QgeD0iMTYxIiB5PSI1ODMiIHdpZHRoPSI0IiBoZWlnaHQ9IjkiIGZpbGw9IiM1MkE0MzQiLz48cmVjdCB4PSIxNjYiIHk9IjU4MCIgd2lkdGg9IjQiIGhlaWdodD0iMTIiIGZpbGw9IiM2OEJDNDQiLz48cmVjdCB4PSIxNzEiIHk9IjU4NCIgd2lkdGg9IjMiIGhlaWdodD0iOCIgZmlsbD0iIzNEODUyNiIvPjxyZWN0IHg9IjIyNSIgeT0iNTgzIiB3aWR0aD0iNCIgaGVpZ2h0PSI5IiBmaWxsPSIjNTJBNDM0Ii8+PHJlY3QgeD0iMjMwIiB5PSI1ODAiIHdpZHRoPSI0IiBoZWlnaHQ9IjEyIiBmaWxsPSIjNjhCQzQ0Ii8+PHJlY3QgeD0iMjM1IiB5PSI1ODQiIHdpZHRoPSIzIiBoZWlnaHQ9IjgiIGZpbGw9IiMzRDg1MjYiLz48cmVjdCB4PSIzNTMiIHk9IjY0NyIgd2lkdGg9IjQiIGhlaWdodD0iOSIgZmlsbD0iIzUyQTQzNCIvPjxyZWN0IHg9IjM1OCIgeT0iNjQ0IiB3aWR0aD0iNCIgaGVpZ2h0PSIxMiIgZmlsbD0iIzY4QkM0NCIvPjxyZWN0IHg9IjM2MyIgeT0iNjQ4IiB3aWR0aD0iMyIgaGVpZ2h0PSI4IiBmaWxsPSIjM0Q4NTI2Ii8+PHJlY3QgeD0iNDY1IiB5PSI2NjMiIHdpZHRoPSI0IiBoZWlnaHQ9IjkiIGZpbGw9IiM1MkE0MzQiLz48cmVjdCB4PSI0NzAiIHk9IjY2MCIgd2lkdGg9IjQiIGhlaWdodD0iMTIiIGZpbGw9IiM2OEJDNDQiLz48cmVjdCB4PSI0NzUiIHk9IjY2NCIgd2lkdGg9IjMiIGhlaWdodD0iOCIgZmlsbD0iIzNEODUyNiIvPjxyZWN0IHg9IjUyOSIgeT0iNjYzIiB3aWR0aD0iNCIgaGVpZ2h0PSI5IiBmaWxsPSIjNTJBNDM0Ii8+PHJlY3QgeD0iNTM0IiB5PSI2NjAiIHdpZHRoPSI0IiBoZWlnaHQ9IjEyIiBmaWxsPSIjNjhCQzQ0Ii8+PHJlY3QgeD0iNTM5IiB5PSI2NjQiIHdpZHRoPSIzIiBoZWlnaHQ9IjgiIGZpbGw9IiMzRDg1MjYiLz48cmVjdCB4PSI2MjUiIHk9IjY2MyIgd2lkdGg9IjQiIGhlaWdodD0iOSIgZmlsbD0iIzUyQTQzNCIvPjxyZWN0IHg9IjYzMCIgeT0iNjYwIiB3aWR0aD0iNCIgaGVpZ2h0PSIxMiIgZmlsbD0iIzY4QkM0NCIvPjxyZWN0IHg9IjYzNSIgeT0iNjY0IiB3aWR0aD0iMyIgaGVpZ2h0PSI4IiBmaWxsPSIjM0Q4NTI2Ii8+PHJlY3QgeD0iNzA1IiB5PSI2NjMiIHdpZHRoPSI0IiBoZWlnaHQ9IjkiIGZpbGw9IiM1MkE0MzQiLz48cmVjdCB4PSI3MTAiIHk9IjY2MCIgd2lkdGg9IjQiIGhlaWdodD0iMTIiIGZpbGw9IiM2OEJDNDQiLz48cmVjdCB4PSI3MTUiIHk9IjY2NCIgd2lkdGg9IjMiIGhlaWdodD0iOCIgZmlsbD0iIzNEODUyNiIvPjxyZWN0IHg9Ijc2OSIgeT0iNjQ3IiB3aWR0aD0iNCIgaGVpZ2h0PSI5IiBmaWxsPSIjNTJBNDM0Ii8+PHJlY3QgeD0iNzc0IiB5PSI2NDQiIHdpZHRoPSI0IiBoZWlnaHQ9IjEyIiBmaWxsPSIjNjhCQzQ0Ii8+PHJlY3QgeD0iNzc5IiB5PSI2NDgiIHdpZHRoPSIzIiBoZWlnaHQ9IjgiIGZpbGw9IiMzRDg1MjYiLz48cmVjdCB4PSI4OTciIHk9IjY2MyIgd2lkdGg9IjQiIGhlaWdodD0iOSIgZmlsbD0iIzUyQTQzNCIvPjxyZWN0IHg9IjkwMiIgeT0iNjYwIiB3aWR0aD0iNCIgaGVpZ2h0PSIxMiIgZmlsbD0iIzY4QkM0NCIvPjxyZWN0IHg9IjkwNyIgeT0iNjY0IiB3aWR0aD0iMyIgaGVpZ2h0PSI4IiBmaWxsPSIjM0Q4NTI2Ii8+PHJlY3QgeD0iMTAwOSIgeT0iNjYzIiB3aWR0aD0iNCIgaGVpZ2h0PSI5IiBmaWxsPSIjNTJBNDM0Ii8+PHJlY3QgeD0iMTAxNCIgeT0iNjYwIiB3aWR0aD0iNCIgaGVpZ2h0PSIxMiIgZmlsbD0iIzY4QkM0NCIvPjxyZWN0IHg9IjEwMTkiIHk9IjY2NCIgd2lkdGg9IjMiIGhlaWdodD0iOCIgZmlsbD0iIzNEODUyNiIvPjxyZWN0IHg9IjEwNzMiIHk9IjY2MyIgd2lkdGg9IjQiIGhlaWdodD0iOSIgZmlsbD0iIzUyQTQzNCIvPjxyZWN0IHg9IjEwNzgiIHk9IjY2MCIgd2lkdGg9IjQiIGhlaWdodD0iMTIiIGZpbGw9IiM2OEJDNDQiLz48cmVjdCB4PSIxMDgzIiB5PSI2NjQiIHdpZHRoPSIzIiBoZWlnaHQ9IjgiIGZpbGw9IiMzRDg1MjYiLz48cmVjdCB4PSIxMTY5IiB5PSI2MzEiIHdpZHRoPSI0IiBoZWlnaHQ9IjkiIGZpbGw9IiM1MkE0MzQiLz48cmVjdCB4PSIxMTc0IiB5PSI2MjgiIHdpZHRoPSI0IiBoZWlnaHQ9IjEyIiBmaWxsPSIjNjhCQzQ0Ii8+PHJlY3QgeD0iMTE3OSIgeT0iNjMyIiB3aWR0aD0iMyIgaGVpZ2h0PSI4IiBmaWxsPSIjM0Q4NTI2Ii8+PHJlY3QgeD0iMTI2NSIgeT0iNTk5IiB3aWR0aD0iNCIgaGVpZ2h0PSI5IiBmaWxsPSIjNTJBNDM0Ii8+PHJlY3QgeD0iMTI3MCIgeT0iNTk2IiB3aWR0aD0iNCIgaGVpZ2h0PSIxMiIgZmlsbD0iIzY4QkM0NCIvPjxyZWN0IHg9IjEyNzUiIHk9IjYwMCIgd2lkdGg9IjMiIGhlaWdodD0iOCIgZmlsbD0iIzNEODUyNiIvPjxyZWN0IHg9IjE0MDkiIHk9IjU2NyIgd2lkdGg9IjQiIGhlaWdodD0iOSIgZmlsbD0iIzUyQTQzNCIvPjxyZWN0IHg9IjE0MTQiIHk9IjU2NCIgd2lkdGg9IjQiIGhlaWdodD0iMTIiIGZpbGw9IiM2OEJDNDQiLz48cmVjdCB4PSIxNDE5IiB5PSI1NjgiIHdpZHRoPSIzIiBoZWlnaHQ9IjgiIGZpbGw9IiMzRDg1MjYiLz48cmVjdCB4PSIxNTA1IiB5PSI1NTEiIHdpZHRoPSI0IiBoZWlnaHQ9IjkiIGZpbGw9IiM1MkE0MzQiLz48cmVjdCB4PSIxNTEwIiB5PSI1NDgiIHdpZHRoPSI0IiBoZWlnaHQ9IjEyIiBmaWxsPSIjNjhCQzQ0Ii8+PHJlY3QgeD0iMTUxNSIgeT0iNTUyIiB3aWR0aD0iMyIgaGVpZ2h0PSI4IiBmaWxsPSIjM0Q4NTI2Ii8+PHJlY3QgeD0iMTU2OSIgeT0iNTUxIiB3aWR0aD0iNCIgaGVpZ2h0PSI5IiBmaWxsPSIjNTJBNDM0Ii8+PHJlY3QgeD0iMTU3NCIgeT0iNTQ4IiB3aWR0aD0iNCIgaGVpZ2h0PSIxMiIgZmlsbD0iIzY4QkM0NCIvPjxyZWN0IHg9IjE1NzkiIHk9IjU1MiIgd2lkdGg9IjMiIGhlaWdodD0iOCIgZmlsbD0iIzNEODUyNiIvPjxyZWN0IHg9IjAiIHk9IjU5MiIgd2lkdGg9IjEyOCIgaGVpZ2h0PSIzMDgiIGZpbGw9InVybCgjbWNGdWxsRGlydCkiLz48cmVjdCB4PSIwIiB5PSI1NzYiIHdpZHRoPSIxMjgiIGhlaWdodD0iMTYiIGZpbGw9InVybCgjbWNGdWxsR3Jhc3MpIi8+PHJlY3QgeD0iMCIgeT0iNTkyIiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjE2IiBmaWxsPSJ1cmwoI21jRnVsbE92ZXJoYW5nKSIvPjxyZWN0IHg9IjEyOCIgeT0iNjA4IiB3aWR0aD0iMTEyIiBoZWlnaHQ9IjI5MiIgZmlsbD0idXJsKCNtY0Z1bGxEaXJ0KSIvPjxyZWN0IHg9IjEyOCIgeT0iNTkyIiB3aWR0aD0iMTEyIiBoZWlnaHQ9IjE2IiBmaWxsPSJ1cmwoI21jRnVsbEdyYXNzKSIvPjxyZWN0IHg9IjEyOCIgeT0iNjA4IiB3aWR0aD0iMTEyIiBoZWlnaHQ9IjE2IiBmaWxsPSJ1cmwoI21jRnVsbE92ZXJoYW5nKSIvPjxyZWN0IHg9IjI0MCIgeT0iNjQwIiB3aWR0aD0iMTEyIiBoZWlnaHQ9IjI2MCIgZmlsbD0idXJsKCNtY0Z1bGxEaXJ0KSIvPjxyZWN0IHg9IjI0MCIgeT0iNjI0IiB3aWR0aD0iMTEyIiBoZWlnaHQ9IjE2IiBmaWxsPSJ1cmwoI21jRnVsbEdyYXNzKSIvPjxyZWN0IHg9IjI0MCIgeT0iNjQwIiB3aWR0aD0iMTEyIiBoZWlnaHQ9IjE2IiBmaWxsPSJ1cmwoI21jRnVsbE92ZXJoYW5nKSIvPjxyZWN0IHg9IjM1MiIgeT0iNjcyIiB3aWR0aD0iMTEyIiBoZWlnaHQ9IjIyOCIgZmlsbD0idXJsKCNtY0Z1bGxEaXJ0KSIvPjxyZWN0IHg9IjM1MiIgeT0iNjU2IiB3aWR0aD0iMTEyIiBoZWlnaHQ9IjE2IiBmaWxsPSJ1cmwoI21jRnVsbEdyYXNzKSIvPjxyZWN0IHg9IjM1MiIgeT0iNjcyIiB3aWR0aD0iMTEyIiBoZWlnaHQ9IjE2IiBmaWxsPSJ1cmwoI21jRnVsbE92ZXJoYW5nKSIvPjxyZWN0IHg9IjQ2NCIgeT0iNjg4IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjIxMiIgZmlsbD0idXJsKCNtY0Z1bGxEaXJ0KSIvPjxyZWN0IHg9IjQ2NCIgeT0iNjcyIiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjE2IiBmaWxsPSJ1cmwoI21jRnVsbEdyYXNzKSIvPjxyZWN0IHg9IjQ2NCIgeT0iNjg4IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjE2IiBmaWxsPSJ1cmwoI21jRnVsbE92ZXJoYW5nKSIvPjxyZWN0IHg9IjcyMCIgeT0iNjcyIiB3aWR0aD0iMTc2IiBoZWlnaHQ9IjIyOCIgZmlsbD0idXJsKCNtY0Z1bGxEaXJ0KSIvPjxyZWN0IHg9IjcyMCIgeT0iNjU2IiB3aWR0aD0iMTc2IiBoZWlnaHQ9IjE2IiBmaWxsPSJ1cmwoI21jRnVsbEdyYXNzKSIvPjxyZWN0IHg9IjcyMCIgeT0iNjcyIiB3aWR0aD0iMTc2IiBoZWlnaHQ9IjE2IiBmaWxsPSJ1cmwoI21jRnVsbE92ZXJoYW5nKSIvPjxyZWN0IHg9Ijg5NiIgeT0iNjg4IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjIxMiIgZmlsbD0idXJsKCNtY0Z1bGxEaXJ0KSIvPjxyZWN0IHg9Ijg5NiIgeT0iNjcyIiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjE2IiBmaWxsPSJ1cmwoI21jRnVsbEdyYXNzKSIvPjxyZWN0IHg9Ijg5NiIgeT0iNjg4IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjE2IiBmaWxsPSJ1cmwoI21jRnVsbE92ZXJoYW5nKSIvPjxyZWN0IHg9IjExNTIiIHk9IjY1NiIgd2lkdGg9IjExMiIgaGVpZ2h0PSIyNDQiIGZpbGw9InVybCgjbWNGdWxsRGlydCkiLz48cmVjdCB4PSIxMTUyIiB5PSI2NDAiIHdpZHRoPSIxMTIiIGhlaWdodD0iMTYiIGZpbGw9InVybCgjbWNGdWxsR3Jhc3MpIi8+PHJlY3QgeD0iMTE1MiIgeT0iNjU2IiB3aWR0aD0iMTEyIiBoZWlnaHQ9IjE2IiBmaWxsPSJ1cmwoI21jRnVsbE92ZXJoYW5nKSIvPjxyZWN0IHg9IjEyNjQiIHk9IjYyNCIgd2lkdGg9IjEyOCIgaGVpZ2h0PSIyNzYiIGZpbGw9InVybCgjbWNGdWxsRGlydCkiLz48cmVjdCB4PSIxMjY0IiB5PSI2MDgiIHdpZHRoPSIxMjgiIGhlaWdodD0iMTYiIGZpbGw9InVybCgjbWNGdWxsR3Jhc3MpIi8+PHJlY3QgeD0iMTI2NCIgeT0iNjI0IiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjE2IiBmaWxsPSJ1cmwoI21jRnVsbE92ZXJoYW5nKSIvPjxyZWN0IHg9IjEzOTIiIHk9IjU5MiIgd2lkdGg9IjExMiIgaGVpZ2h0PSIzMDgiIGZpbGw9InVybCgjbWNGdWxsRGlydCkiLz48cmVjdCB4PSIxMzkyIiB5PSI1NzYiIHdpZHRoPSIxMTIiIGhlaWdodD0iMTYiIGZpbGw9InVybCgjbWNGdWxsR3Jhc3MpIi8+PHJlY3QgeD0iMTM5MiIgeT0iNTkyIiB3aWR0aD0iMTEyIiBoZWlnaHQ9IjE2IiBmaWxsPSJ1cmwoI21jRnVsbE92ZXJoYW5nKSIvPjxyZWN0IHg9IjE1MDQiIHk9IjU3NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9IjMyNCIgZmlsbD0idXJsKCNtY0Z1bGxEaXJ0KSIvPjxyZWN0IHg9IjE1MDQiIHk9IjU2MCIgd2lkdGg9Ijk2IiBoZWlnaHQ9IjE2IiBmaWxsPSJ1cmwoI21jRnVsbEdyYXNzKSIvPjxyZWN0IHg9IjE1MDQiIHk9IjU3NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9IjE2IiBmaWxsPSJ1cmwoI21jRnVsbE92ZXJoYW5nKSIvPjxyZWN0IHg9IjAiIHk9Ijc2OCIgd2lkdGg9IjE2MDAiIGhlaWdodD0iMTMyIiBmaWxsPSJ1cmwoI21jRnVsbFN0b25lKSIvPjxyZWN0IHg9IjY0IiB5PSI3NjgiIHdpZHRoPSI4MCIgaGVpZ2h0PSIxNiIgZmlsbD0iIzZENEIzMiIvPjxyZWN0IHg9IjI0MCIgeT0iNzY4IiB3aWR0aD0iNjQiIGhlaWdodD0iMTYiIGZpbGw9IiM2RDRCMzIiLz48cmVjdCB4PSI0MzIiIHk9Ijc2OCIgd2lkdGg9Ijk2IiBoZWlnaHQ9IjE2IiBmaWxsPSIjNkQ0QjMyIi8+PHJlY3QgeD0iNjU2IiB5PSI3NjgiIHdpZHRoPSI2NCIgaGVpZ2h0PSIxNiIgZmlsbD0iIzZENEIzMiIvPjxyZWN0IHg9Ijg4MCIgeT0iNzY4IiB3aWR0aD0iODAiIGhlaWdodD0iMTYiIGZpbGw9IiM2RDRCMzIiLz48cmVjdCB4PSIxMDg4IiB5PSI3NjgiIHdpZHRoPSI2NCIgaGVpZ2h0PSIxNiIgZmlsbD0iIzZENEIzMiIvPjxyZWN0IHg9IjEyODAiIHk9Ijc2OCIgd2lkdGg9Ijk2IiBoZWlnaHQ9IjE2IiBmaWxsPSIjNkQ0QjMyIi8+PHJlY3QgeD0iMTQ3MiIgeT0iNzY4IiB3aWR0aD0iODAiIGhlaWdodD0iMTYiIGZpbGw9IiM2RDRCMzIiLz48cmVjdCB4PSIxMTQiIHk9IjgwMyIgd2lkdGg9IjYiIGhlaWdodD0iNSIgZmlsbD0iIzM4QkRGOCIvPjxyZWN0IHg9IjEyMSIgeT0iODA4IiB3aWR0aD0iNSIgaGVpZ2h0PSI1IiBmaWxsPSIjNjdFOEY5Ii8+PHJlY3QgeD0iMzU0IiB5PSI4MTkiIHdpZHRoPSI2IiBoZWlnaHQ9IjUiIGZpbGw9IiMzOEJERjgiLz48cmVjdCB4PSIzNjEiIHk9IjgyNCIgd2lkdGg9IjUiIGhlaWdodD0iNSIgZmlsbD0iIzY3RThGOSIvPjxyZWN0IHg9IjczOCIgeT0iODAzIiB3aWR0aD0iNiIgaGVpZ2h0PSI1IiBmaWxsPSIjMzhCREY4Ii8+PHJlY3QgeD0iNzQ1IiB5PSI4MDgiIHdpZHRoPSI1IiBoZWlnaHQ9IjUiIGZpbGw9IiM2N0U4RjkiLz48cmVjdCB4PSIxMTg2IiB5PSI4MTkiIHdpZHRoPSI2IiBoZWlnaHQ9IjUiIGZpbGw9IiMzOEJERjgiLz48cmVjdCB4PSIxMTkzIiB5PSI4MjQiIHdpZHRoPSI1IiBoZWlnaHQ9IjUiIGZpbGw9IiM2N0U4RjkiLz48cmVjdCB4PSIxNDU4IiB5PSI4MDMiIHdpZHRoPSI2IiBoZWlnaHQ9IjUiIGZpbGw9IiMzOEJERjgiLz48cmVjdCB4PSIxNDY1IiB5PSI4MDgiIHdpZHRoPSI1IiBoZWlnaHQ9IjUiIGZpbGw9IiM2N0U4RjkiLz48cmVjdCB4PSIyMTEiIHk9IjgzNCIgd2lkdGg9IjYiIGhlaWdodD0iNiIgZmlsbD0iIzM0RDM5OSIvPjxyZWN0IHg9IjIxNyIgeT0iODQxIiB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjNkVFN0I3Ii8+PHJlY3QgeD0iNjExIiB5PSI4MTgiIHdpZHRoPSI2IiBoZWlnaHQ9IjYiIGZpbGw9IiMzNEQzOTkiLz48cmVjdCB4PSI2MTciIHk9IjgyNSIgd2lkdGg9IjQiIGhlaWdodD0iNCIgZmlsbD0iIzZFRTdCNyIvPjxyZWN0IHg9IjEwMTEiIHk9IjgwMiIgd2lkdGg9IjYiIGhlaWdodD0iNiIgZmlsbD0iIzM0RDM5OSIvPjxyZWN0IHg9IjEwMTciIHk9IjgwOSIgd2lkdGg9IjQiIGhlaWdodD0iNCIgZmlsbD0iIzZFRTdCNyIvPjxyZWN0IHg9IjEzNDciIHk9IjgzNCIgd2lkdGg9IjYiIGhlaWdodD0iNiIgZmlsbD0iIzM0RDM5OSIvPjxyZWN0IHg9IjEzNTMiIHk9Ijg0MSIgd2lkdGg9IjQiIGhlaWdodD0iNCIgZmlsbD0iIzZFRTdCNyIvPjxyZWN0IHg9IjQ4MyIgeT0iODA0IiB3aWR0aD0iNiIgaGVpZ2h0PSI1IiBmaWxsPSIjRkFDQzE1Ii8+PHJlY3QgeD0iNDg5IiB5PSI4MDkiIHdpZHRoPSI1IiBoZWlnaHQ9IjQiIGZpbGw9IiNGRUYwOEEiLz48cmVjdCB4PSI5MzEiIHk9IjgzNiIgd2lkdGg9IjYiIGhlaWdodD0iNSIgZmlsbD0iI0ZBQ0MxNSIvPjxyZWN0IHg9IjkzNyIgeT0iODQxIiB3aWR0aD0iNSIgaGVpZ2h0PSI0IiBmaWxsPSIjRkVGMDhBIi8+PHJlY3QgeD0iMTUzOSIgeT0iODIwIiB3aWR0aD0iNiIgaGVpZ2h0PSI1IiBmaWxsPSIjRkFDQzE1Ii8+PHJlY3QgeD0iMTU0NSIgeT0iODI1IiB3aWR0aD0iNSIgaGVpZ2h0PSI0IiBmaWxsPSIjRkVGMDhBIi8+PHJlY3QgeD0iMjkxIiB5PSI4MDQiIHdpZHRoPSI1IiBoZWlnaHQ9IjUiIGZpbGw9IiNGNDNGNUUiLz48cmVjdCB4PSIyOTciIHk9IjgwOCIgd2lkdGg9IjQiIGhlaWdodD0iNCIgZmlsbD0iI0ZEQTRBRiIvPjxyZWN0IHg9IjExMDciIHk9IjgzNiIgd2lkdGg9IjUiIGhlaWdodD0iNSIgZmlsbD0iI0Y0M0Y1RSIvPjxyZWN0IHg9IjExMTMiIHk9Ijg0MCIgd2lkdGg9IjQiIGhlaWdodD0iNCIgZmlsbD0iI0ZEQTRBRiIvPjxyZWN0IHg9IjAiIHk9Ijg2NCIgd2lkdGg9IjE2MDAiIGhlaWdodD0iMzYiIGZpbGw9InVybCgjbWNGdWxsQmVkcm9jaykiLz48cmVjdCB4PSIzMiIgeT0iODY0IiB3aWR0aD0iNDgiIGhlaWdodD0iMTYiIGZpbGw9IiMzNTNBNDUiLz48cmVjdCB4PSIxNzYiIHk9Ijg2NCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjE2IiBmaWxsPSIjMzUzQTQ1Ii8+PHJlY3QgeD0iMzg0IiB5PSI4NjQiIHdpZHRoPSI0OCIgaGVpZ2h0PSIxNiIgZmlsbD0iIzM1M0E0NSIvPjxyZWN0IHg9IjU3NiIgeT0iODY0IiB3aWR0aD0iNDgiIGhlaWdodD0iMTYiIGZpbGw9IiMzNTNBNDUiLz48cmVjdCB4PSI3ODQiIHk9Ijg2NCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjE2IiBmaWxsPSIjMzUzQTQ1Ii8+PHJlY3QgeD0iOTc2IiB5PSI4NjQiIHdpZHRoPSI0OCIgaGVpZ2h0PSIxNiIgZmlsbD0iIzM1M0E0NSIvPjxyZWN0IHg9IjEyMDAiIHk9Ijg2NCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjE2IiBmaWxsPSIjMzUzQTQ1Ii8+PHJlY3QgeD0iMTM3NiIgeT0iODY0IiB3aWR0aD0iNDgiIGhlaWdodD0iMTYiIGZpbGw9IiMzNTNBNDUiLz48cmVjdCB4PSIxNTIwIiB5PSI4NjQiIHdpZHRoPSI0OCIgaGVpZ2h0PSIxNiIgZmlsbD0iIzM1M0E0NSIvPjwvc3ZnPg=='
 )
 
 NEXT_TAB_ICON_B64 = (
@@ -1125,240 +567,6 @@ FUNNEL_ART_SVG = (
     '</svg>'
 )
 
-DONUT_ART_SVG = (
-    '<svg width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">'
-    '<defs><linearGradient id="da6Bg" x1="0" y1="0" x2="52" y2="52" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#818CF8" stop-opacity="0.24"/><stop offset="100%" stop-color="#34D399" stop-opacity="0.18"/>'
-    '</linearGradient></defs>'
-    '<rect x="2" y="2" width="48" height="48" rx="14" fill="url(#da6Bg)" stroke="#A5B4FC" stroke-opacity="0.38" stroke-width="1.1"/>'
-    '<circle cx="26" cy="26" r="13" stroke="#1E293B" stroke-width="6"/>'
-    '<path d="M26 13 A13 13 0 0 1 39 26" stroke="#3B82F6" stroke-width="6" stroke-linecap="round"/>'
-    '<path d="M39 26 A13 13 0 0 1 26 39" stroke="#38BDF8" stroke-width="6" stroke-linecap="round"/>'
-    '<path d="M26 39 A13 13 0 0 1 13 26" stroke="#34D399" stroke-width="6" stroke-linecap="round"/>'
-    '<path d="M13 26 A13 13 0 0 1 23 13.4" stroke="#F59E0B" stroke-width="6" stroke-linecap="round"/>'
-    '</svg>'
-)
-
-RFM_GUIDE_SVG = (
-    '<svg viewBox="0 0 240 142" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">'
-    '<defs><linearGradient id="rg6Bg" x1="0" y1="0" x2="240" y2="142" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#16223C"/><stop offset="100%" stop-color="#0B1222"/>'
-    '</linearGradient></defs>'
-    '<rect x="2" y="2" width="236" height="138" rx="16" fill="url(#rg6Bg)" stroke="#334155" stroke-opacity="0.65"/>'
-    '<text x="16" y="24" fill="#7DD3FC" font-size="8.5" font-family="Lexend,sans-serif" font-weight="600">THANG ĐIỂM PHÂN VỊ 1–5</text>'
-    '<rect x="16" y="34" width="208" height="28" rx="9" fill="#0F172A" stroke="#3B82F6" stroke-opacity="0.4"/>'
-    '<circle cx="32" cy="48" r="9" fill="#3B82F6" fill-opacity="0.22"/><text x="28.5" y="51.2" fill="#93C5FD" font-size="9.5" font-family="Lexend,sans-serif" font-weight="700">R</text>'
-    '<text x="48" y="46" fill="#F1F5F9" font-size="8.8" font-family="Lexend,sans-serif" font-weight="600">Recency</text>'
-    '<text x="48" y="56.5" fill="#94A3B8" font-size="7.4" font-family="Nunito,sans-serif">Số ngày từ lần mua cuối</text>'
-    '<rect x="166" y="43" width="46" height="10" rx="5" fill="#1E293B"/><rect x="166" y="43" width="38" height="10" rx="5" fill="#60A5FA"/>'
-    '<rect x="16" y="68" width="208" height="28" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.4"/>'
-    '<circle cx="32" cy="82" r="9" fill="#38BDF8" fill-opacity="0.22"/><text x="29" y="85.2" fill="#7DD3FC" font-size="9.5" font-family="Lexend,sans-serif" font-weight="700">F</text>'
-    '<text x="48" y="80" fill="#F1F5F9" font-size="8.8" font-family="Lexend,sans-serif" font-weight="600">Frequency</text>'
-    '<text x="48" y="90.5" fill="#94A3B8" font-size="7.4" font-family="Nunito,sans-serif">Tổng số hóa đơn hợp lệ</text>'
-    '<rect x="166" y="77" width="46" height="10" rx="5" fill="#1E293B"/><rect x="166" y="77" width="32" height="10" rx="5" fill="#38BDF8"/>'
-    '<rect x="16" y="102" width="208" height="28" rx="9" fill="#0F172A" stroke="#34D399" stroke-opacity="0.4"/>'
-    '<circle cx="32" cy="116" r="9" fill="#10B981" fill-opacity="0.22"/><text x="27.5" y="119.2" fill="#6EE7B7" font-size="9.5" font-family="Lexend,sans-serif" font-weight="700">M</text>'
-    '<text x="48" y="114" fill="#F1F5F9" font-size="8.8" font-family="Lexend,sans-serif" font-weight="600">Monetary</text>'
-    '<text x="48" y="124.5" fill="#94A3B8" font-size="7.4" font-family="Nunito,sans-serif">Tổng doanh thu đóng góp</text>'
-    '<rect x="166" y="111" width="46" height="10" rx="5" fill="#1E293B"/><rect x="166" y="111" width="42" height="10" rx="5" fill="#5EEAD4"/>'
-    '</svg>'
-)
-
-MATRIX_MINI_SVG = (
-    '<svg viewBox="0 0 240 132" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">'
-    '<defs><linearGradient id="mm6Bg" x1="0" y1="0" x2="240" y2="132" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#131F36"/><stop offset="100%" stop-color="#0B1222"/>'
-    '</linearGradient></defs>'
-    '<rect x="2" y="2" width="236" height="128" rx="16" fill="url(#mm6Bg)" stroke="#334155" stroke-opacity="0.65"/>'
-    '<text x="16" y="22" fill="#94A3B8" font-size="8.2" font-family="Lexend,sans-serif" font-weight="600">BẢN ĐỒ QUY TẮC R × F</text>'
-    '<g transform="translate(18,30)">'
-    '<rect x="0" y="0" width="16" height="15" rx="3.5" fill="#334155"/><rect x="19" y="0" width="16" height="15" rx="3.5" fill="#10B981"/><rect x="38" y="0" width="16" height="15" rx="3.5" fill="#10B981"/><rect x="57" y="0" width="16" height="15" rx="3.5" fill="#3B82F6"/><rect x="76" y="0" width="16" height="15" rx="3.5" fill="#2563EB"/>'
-    '<rect x="0" y="18" width="16" height="15" rx="3.5" fill="#334155"/><rect x="19" y="18" width="16" height="15" rx="3.5" fill="#10B981"/><rect x="38" y="18" width="16" height="15" rx="3.5" fill="#10B981"/><rect x="57" y="18" width="16" height="15" rx="3.5" fill="#3B82F6"/><rect x="76" y="18" width="16" height="15" rx="3.5" fill="#2563EB"/>'
-    '<rect x="0" y="36" width="16" height="15" rx="3.5" fill="#334155"/><rect x="19" y="36" width="16" height="15" rx="3.5" fill="#334155"/><rect x="38" y="36" width="16" height="15" rx="3.5" fill="#334155"/><rect x="57" y="36" width="16" height="15" rx="3.5" fill="#38BDF8"/><rect x="76" y="36" width="16" height="15" rx="3.5" fill="#0EA5E9"/>'
-    '<rect x="0" y="54" width="16" height="15" rx="3.5" fill="#F43F5E"/><rect x="19" y="54" width="16" height="15" rx="3.5" fill="#F43F5E"/><rect x="38" y="54" width="16" height="15" rx="3.5" fill="#F59E0B"/><rect x="57" y="54" width="16" height="15" rx="3.5" fill="#F59E0B"/><rect x="76" y="54" width="16" height="15" rx="3.5" fill="#F59E0B"/>'
-    '<rect x="0" y="72" width="16" height="15" rx="3.5" fill="#E11D48"/><rect x="19" y="72" width="16" height="15" rx="3.5" fill="#E11D48"/><rect x="38" y="72" width="16" height="15" rx="3.5" fill="#D97706"/><rect x="57" y="72" width="16" height="15" rx="3.5" fill="#D97706"/><rect x="76" y="72" width="16" height="15" rx="3.5" fill="#D97706"/>'
-    '</g>'
-    '<g transform="translate(122,32)">'
-    '<circle cx="6" cy="7" r="4" fill="#3B82F6"/><text x="15" y="10" fill="#E2E8F0" font-size="8" font-family="Nunito,sans-serif" font-weight="600">Champions (R≥4, F≥4)</text>'
-    '<circle cx="6" cy="24" r="4" fill="#38BDF8"/><text x="15" y="27" fill="#E2E8F0" font-size="8" font-family="Nunito,sans-serif" font-weight="600">Loyal (R=3, F≥4)</text>'
-    '<circle cx="6" cy="41" r="4" fill="#10B981"/><text x="15" y="44" fill="#E2E8F0" font-size="8" font-family="Nunito,sans-serif" font-weight="600">Potential (R≥4, F2–3)</text>'
-    '<circle cx="6" cy="58" r="4" fill="#F59E0B"/><text x="15" y="61" fill="#E2E8F0" font-size="8" font-family="Nunito,sans-serif" font-weight="600">At Risk (R≤2, F≥3)</text>'
-    '<circle cx="6" cy="75" r="4" fill="#F43F5E"/><text x="15" y="78" fill="#E2E8F0" font-size="8" font-family="Nunito,sans-serif" font-weight="600">Lost (R≤2, F≤2)</text>'
-    '</g>'
-    '</svg>'
-)
-
-PARETO_MINI_SVG = (
-    '<svg viewBox="0 0 240 135" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">'
-    '<defs>'
-    '<linearGradient id="pm6Bg" x1="0" y1="0" x2="240" y2="135" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#172554" stop-opacity="0.72"/><stop offset="100%" stop-color="#0B1222"/>'
-    '</linearGradient>'
-    '<linearGradient id="pm6Fill" x1="0" y1="36" x2="0" y2="112" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#38BDF8" stop-opacity="0.34"/><stop offset="100%" stop-color="#38BDF8" stop-opacity="0.02"/>'
-    '</linearGradient>'
-    '</defs>'
-    '<rect x="2" y="2" width="236" height="131" rx="16" fill="url(#pm6Bg)" stroke="#3B82F6" stroke-opacity="0.35"/>'
-    '<text x="16" y="23" fill="#BAE6FD" font-size="8.5" font-family="Lexend,sans-serif" font-weight="600">QUY LUẬT PARETO 20 / 80</text>'
-    '<line x1="20" y1="112" x2="220" y2="112" stroke="#334155" stroke-width="1.2"/>'
-    '<rect x="28" y="48" width="32" height="64" rx="6" fill="#3B82F6"/>'
-    '<rect x="68" y="88" width="26" height="24" rx="5" fill="#38BDF8" fill-opacity="0.85"/>'
-    '<rect x="102" y="96" width="26" height="16" rx="5" fill="#10B981" fill-opacity="0.85"/>'
-    '<rect x="136" y="86" width="26" height="26" rx="5" fill="#F59E0B" fill-opacity="0.85"/>'
-    '<rect x="170" y="102" width="26" height="10" rx="4" fill="#F43F5E" fill-opacity="0.85"/>'
-    '<path d="M44 46 C72 34 118 32 212 31 L212 112 L44 112 Z" fill="url(#pm6Fill)"/>'
-    '<path d="M44 46 C72 34 118 32 212 31" stroke="#5EEAD4" stroke-width="2.2" stroke-linecap="round"/>'
-    '<circle cx="44" cy="46" r="4.5" fill="#5EEAD4" stroke="#0B1222" stroke-width="2"/>'
-    '<rect x="118" y="42" width="96" height="24" rx="8" fill="#0F172A" stroke="#5EEAD4" stroke-opacity="0.45"/>'
-    '<text x="128" y="57" fill="#A7F3D0" font-size="8.2" font-family="Lexend,sans-serif" font-weight="600">VIP TẠO ~64% DT</text>'
-    '</svg>'
-)
-
-INSIGHT_SPARK_SVG = (
-    '<svg viewBox="0 0 240 118" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">'
-    '<defs><linearGradient id="is6Bg" x1="0" y1="0" x2="240" y2="118" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#1E1B4B" stop-opacity="0.62"/><stop offset="100%" stop-color="#0B1222"/>'
-    '</linearGradient></defs>'
-    '<rect x="2" y="2" width="236" height="114" rx="16" fill="url(#is6Bg)" stroke="#818CF8" stroke-opacity="0.35"/>'
-    '<circle cx="44" cy="59" r="24" fill="#818CF8" fill-opacity="0.16" stroke="#A5B4FC" stroke-opacity="0.45"/>'
-    '<path d="M44 44 C37.5 44 33 49 33 55 C33 59.5 35.8 62.4 38 65 V68 H50 V65 C52.2 62.4 55 59.5 55 55 C55 49 50.5 44 44 44 Z" fill="#FDE68A" fill-opacity="0.22" stroke="#FCD34D" stroke-width="1.8"/>'
-    '<line x1="39" y1="73" x2="49" y2="73" stroke="#FCD34D" stroke-width="2" stroke-linecap="round"/>'
-    '<text x="80" y="42" fill="#E0E7FF" font-size="9.5" font-family="Lexend,sans-serif" font-weight="600">Gợi ý khai thác nhanh</text>'
-    '<text x="80" y="59" fill="#CBD5E1" font-size="8" font-family="Nunito,sans-serif">Bấm trực tiếp vào bất kỳ phân</text>'
-    '<text x="80" y="72" fill="#CBD5E1" font-size="8" font-family="Nunito,sans-serif">khúc nào để mở danh sách KH,</text>'
-    '<text x="80" y="85" fill="#93C5FD" font-size="8" font-family="Nunito,sans-serif" font-weight="700">lọc theo quốc gia &amp; tải CSV.</text>'
-    '</svg>'
-)
-
-ROC_MINI_SVG = (
-    '<svg viewBox="0 0 240 138" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">'
-    '<defs>'
-    '<linearGradient id="rm6Bg" x1="0" y1="0" x2="240" y2="138" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#064E3B" stop-opacity="0.48"/><stop offset="100%" stop-color="#0B1222"/>'
-    '</linearGradient>'
-    '<linearGradient id="rm6Area" x1="0" y1="36" x2="0" y2="116" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#34D399" stop-opacity="0.38"/><stop offset="100%" stop-color="#34D399" stop-opacity="0.02"/>'
-    '</linearGradient>'
-    '</defs>'
-    '<rect x="2" y="2" width="236" height="134" rx="16" fill="url(#rm6Bg)" stroke="#10B981" stroke-opacity="0.38"/>'
-    '<text x="16" y="23" fill="#6EE7B7" font-size="8.5" font-family="Lexend,sans-serif" font-weight="600">ĐƯỜNG CONG KIỂM CHỨNG ROC</text>'
-    '<line x1="24" y1="116" x2="216" y2="116" stroke="#334155" stroke-width="1.2"/>'
-    '<line x1="24" y1="36" x2="24" y2="116" stroke="#334155" stroke-width="1.2"/>'
-    '<line x1="24" y1="116" x2="216" y2="36" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4 4"/>'
-    '<path d="M24 116 C38 62 96 42 216 36 L216 116 Z" fill="url(#rm6Area)"/>'
-    '<path d="M24 116 C38 62 96 42 216 36" stroke="#34D399" stroke-width="2.6" stroke-linecap="round"/>'
-    '<circle cx="80" cy="59" r="5" fill="#34D399" stroke="#0B1222" stroke-width="2"/>'
-    '<rect x="116" y="68" width="88" height="32" rx="9" fill="#0F172A" stroke="#34D399" stroke-opacity="0.45"/>'
-    '<text x="126" y="82" fill="#94A3B8" font-size="7.2" font-family="Nunito,sans-serif">Độ phân tách</text>'
-    '<text x="126" y="94" fill="#6EE7B7" font-size="10" font-family="Lexend,sans-serif" font-weight="700">AUC ≈ 0.78</text>'
-    '</svg>'
-)
-
-CAMPAIGN_MINI_SVG = (
-    '<svg viewBox="0 0 240 132" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">'
-    '<defs><linearGradient id="cm6Bg" x1="0" y1="0" x2="240" y2="132" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#1E3A8A" stop-opacity="0.52"/><stop offset="100%" stop-color="#0B1222"/>'
-    '</linearGradient></defs>'
-    '<rect x="2" y="2" width="236" height="128" rx="16" fill="url(#cm6Bg)" stroke="#60A5FA" stroke-opacity="0.35"/>'
-    '<circle cx="52" cy="66" r="28" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="3 3"/>'
-    '<circle cx="52" cy="66" r="18" stroke="#60A5FA" stroke-opacity="0.65" stroke-width="1.8"/>'
-    '<circle cx="52" cy="66" r="7" fill="#34D399"/>'
-    '<path d="M52 66 L76 42" stroke="#FCD34D" stroke-width="2.2" stroke-linecap="round"/>'
-    '<polygon points="73,39 81,38 79,46" fill="#FCD34D"/>'
-    '<text x="96" y="42" fill="#F8FAFC" font-size="9.5" font-family="Lexend,sans-serif" font-weight="600">Chiến dịch trúng đích</text>'
-    '<rect x="96" y="52" width="126" height="18" rx="6" fill="#0F172A"/><circle cx="106" cy="61" r="3.5" fill="#3B82F6"/><text x="115" y="64" fill="#CBD5E1" font-size="7.8" font-family="Nunito,sans-serif">VIP: Quà độc quyền</text>'
-    '<rect x="96" y="75" width="126" height="18" rx="6" fill="#0F172A"/><circle cx="106" cy="84" r="3.5" fill="#F59E0B"/><text x="115" y="87" fill="#CBD5E1" font-size="7.8" font-family="Nunito,sans-serif">At Risk: Nhắc chu kỳ</text>'
-    '<rect x="96" y="98" width="126" height="18" rx="6" fill="#0F172A"/><circle cx="106" cy="107" r="3.5" fill="#F43F5E"/><text x="115" y="110" fill="#CBD5E1" font-size="7.8" font-family="Nunito,sans-serif">Lost: Cắt chi lãng phí</text>'
-    '</svg>'
-)
-
-CRM_SIDE_SVG = (
-    '<svg viewBox="0 0 240 144" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">'
-    '<defs><linearGradient id="cs6Bg" x1="0" y1="0" x2="240" y2="144" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#312E81" stop-opacity="0.56"/><stop offset="100%" stop-color="#0B1222"/>'
-    '</linearGradient></defs>'
-    '<rect x="2" y="2" width="236" height="140" rx="16" fill="url(#cs6Bg)" stroke="#818CF8" stroke-opacity="0.38"/>'
-    '<circle cx="120" cy="54" r="34" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1.4" stroke-dasharray="4 4"/>'
-    '<circle cx="120" cy="54" r="22" fill="#0F172A" stroke="#60A5FA" stroke-width="2"/>'
-    '<circle cx="120" cy="48" r="6.5" fill="#93C5FD"/>'
-    '<path d="M109 64 C109 58 131 58 131 64" stroke="#93C5FD" stroke-width="2.2" stroke-linecap="round"/>'
-    '<circle cx="80" cy="42" r="8" fill="#10B981"/><text x="77" y="45" fill="#FFFFFF" font-size="8" font-family="Lexend,sans-serif" font-weight="700">R</text>'
-    '<circle cx="160" cy="42" r="8" fill="#3B82F6"/><text x="157" y="45" fill="#FFFFFF" font-size="8" font-family="Lexend,sans-serif" font-weight="700">F</text>'
-    '<circle cx="154" cy="76" r="8" fill="#F59E0B"/><text x="150.5" y="79" fill="#FFFFFF" font-size="8" font-family="Lexend,sans-serif" font-weight="700">M</text>'
-    '<rect x="24" y="100" width="192" height="28" rx="10" fill="#0F172A" stroke="#334155"/>'
-    '<text x="38" y="117.5" fill="#BAE6FD" font-size="8.6" font-family="Lexend,sans-serif" font-weight="600">HỒ SƠ 360° · SĐT · RADAR RFM</text>'
-    '</svg>'
-)
-
-VIP_TROPHY_SVG = (
-    '<svg viewBox="0 0 240 122" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">'
-    '<defs><linearGradient id="vt6Bg" x1="0" y1="0" x2="240" y2="122" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#78350F" stop-opacity="0.4"/><stop offset="100%" stop-color="#0B1222"/>'
-    '</linearGradient></defs>'
-    '<rect x="2" y="2" width="236" height="118" rx="16" fill="url(#vt6Bg)" stroke="#F59E0B" stroke-opacity="0.38"/>'
-    '<circle cx="52" cy="61" r="28" fill="#F59E0B" fill-opacity="0.14" stroke="#FBBF24" stroke-opacity="0.45"/>'
-    '<path d="M40 46 H64 V57 C64 64 58.6 69 52 69 C45.4 69 40 64 40 57 V46 Z" fill="#FBBF24" fill-opacity="0.28" stroke="#FCD34D" stroke-width="2"/>'
-    '<path d="M40 50 H35 C35 56 37 59 40 59 M64 50 H69 C69 56 67 59 64 59" stroke="#FCD34D" stroke-width="1.8" stroke-linecap="round"/>'
-    '<line x1="52" y1="69" x2="52" y2="76" stroke="#FCD34D" stroke-width="2"/>'
-    '<line x1="44" y1="76" x2="60" y2="76" stroke="#FCD34D" stroke-width="2.2" stroke-linecap="round"/>'
-    '<text x="92" y="45" fill="#FDE68A" font-size="9.8" font-family="Lexend,sans-serif" font-weight="600">Top Khách hàng VIP</text>'
-    '<text x="92" y="63" fill="#CBD5E1" font-size="8.2" font-family="Nunito,sans-serif">Bảng xếp hạng những khách hàng</text>'
-    '<text x="92" y="76" fill="#CBD5E1" font-size="8.2" font-family="Nunito,sans-serif">đóng góp doanh thu lớn nhất hệ</text>'
-    '<text x="92" y="89" fill="#5EEAD4" font-size="8.2" font-family="Nunito,sans-serif" font-weight="700">thống trong dữ liệu Năm 1.</text>'
-    '</svg>'
-)
-
-DATA_SHIELD_SVG = (
-    '<svg viewBox="0 0 240 142" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">'
-    '<defs><linearGradient id="ds6Bg" x1="0" y1="0" x2="240" y2="142" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#0C4A6E" stop-opacity="0.54"/><stop offset="100%" stop-color="#0B1222"/>'
-    '</linearGradient></defs>'
-    '<rect x="2" y="2" width="236" height="138" rx="16" fill="url(#ds6Bg)" stroke="#38BDF8" stroke-opacity="0.38"/>'
-    '<path d="M120 20 L154 33 V64 C154 88 139 103 120 111 C101 103 86 88 86 64 V33 L120 20 Z" fill="#38BDF8" fill-opacity="0.18" stroke="#7DD3FC" stroke-width="2"/>'
-    '<path d="M108 64 L116.5 72.5 L133 54" stroke="#5EEAD4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>'
-    '<rect x="22" y="114" width="54" height="16" rx="6" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.5"/><text x="36" y="125" fill="#7DD3FC" font-size="8" font-family="Lexend,sans-serif" font-weight="600">.CSV</text>'
-    '<rect x="93" y="114" width="54" height="16" rx="6" fill="#0F172A" stroke="#34D399" stroke-opacity="0.5"/><text x="104" y="125" fill="#6EE7B7" font-size="8" font-family="Lexend,sans-serif" font-weight="600">.XLSX</text>'
-    '<rect x="164" y="114" width="54" height="16" rx="6" fill="#0F172A" stroke="#A5B4FC" stroke-opacity="0.5"/><text x="179" y="125" fill="#C4B5FD" font-size="8" font-family="Lexend,sans-serif" font-weight="600">.ZIP</text>'
-    '</svg>'
-)
-
-MARKET_GLOBE_SVG = (
-    '<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">'
-    '<defs>'
-    '<linearGradient id="mg7Bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#38BDF8" stop-opacity="0.3"/><stop offset="100%" stop-color="#6366F1" stop-opacity="0.22"/>'
-    '</linearGradient>'
-    '<linearGradient id="mg7Line" x1="16" y1="16" x2="48" y2="48" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#7DD3FC"/><stop offset="100%" stop-color="#5EEAD4"/>'
-    '</linearGradient>'
-    '</defs>'
-    '<rect x="2" y="2" width="60" height="60" rx="18" fill="url(#mg7Bg)" stroke="#7DD3FC" stroke-opacity="0.45" stroke-width="1.3"/>'
-    '<circle cx="32" cy="32" r="16" stroke="url(#mg7Line)" stroke-width="2"/>'
-    '<ellipse cx="32" cy="32" rx="7.5" ry="16" stroke="#7DD3FC" stroke-opacity="0.75" stroke-width="1.6"/>'
-    '<line x1="16" y1="32" x2="48" y2="32" stroke="#7DD3FC" stroke-opacity="0.75" stroke-width="1.6"/>'
-    '<path d="M19 23.5 C24 25.5 40 25.5 45 23.5" stroke="#5EEAD4" stroke-opacity="0.65" stroke-width="1.4"/>'
-    '<path d="M19 40.5 C24 38.5 40 38.5 45 40.5" stroke="#5EEAD4" stroke-opacity="0.65" stroke-width="1.4"/>'
-    '<circle cx="44" cy="20" r="4" fill="#34D399" stroke="#080E1E" stroke-width="1.8"/>'
-    '</svg>'
-)
-
-PRODUCT_STAR_SVG = (
-    '<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">'
-    '<defs>'
-    '<linearGradient id="ps7Bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#818CF8" stop-opacity="0.3"/><stop offset="100%" stop-color="#34D399" stop-opacity="0.22"/>'
-    '</linearGradient>'
-    '<linearGradient id="ps7Box" x1="18" y1="18" x2="46" y2="48" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#A5B4FC"/><stop offset="100%" stop-color="#5EEAD4"/>'
-    '</linearGradient>'
-    '</defs>'
-    '<rect x="2" y="2" width="60" height="60" rx="18" fill="url(#ps7Bg)" stroke="#A5B4FC" stroke-opacity="0.45" stroke-width="1.3"/>'
-    '<path d="M32 16 L46 23.5 V39.5 L32 47 L18 39.5 V23.5 L32 16 Z" fill="url(#ps7Box)" fill-opacity="0.18" stroke="url(#ps7Box)" stroke-width="2" stroke-linejoin="round"/>'
-    '<path d="M18 23.5 L32 31 L46 23.5 M32 31 V47" stroke="#BAE6FD" stroke-width="1.8" stroke-linejoin="round"/>'
-    '<circle cx="46" cy="18" r="5" fill="#FBBF24" stroke="#080E1E" stroke-width="1.8"/>'
-    '</svg>'
-)
-
 WEEKDAY_PULSE_SVG = (
     '<svg width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">'
     '<defs><linearGradient id="wp7Bg" x1="0" y1="0" x2="52" y2="52" gradientUnits="userSpaceOnUse">'
@@ -1373,1023 +581,6 @@ WEEKDAY_PULSE_SVG = (
     '<rect x="24" y="24" width="4" height="11" rx="1.5" fill="#5EEAD4"/>'
     '<rect x="32" y="26" width="4" height="9" rx="1.5" fill="#818CF8"/>'
     '</svg>'
-)
-
-HEALTH_GAUGE_SVG = (
-    '<svg viewBox="0 0 240 132" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">'
-    '<defs>'
-    '<linearGradient id="hg6Bg" x1="0" y1="0" x2="240" y2="132" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#064E3B" stop-opacity="0.45"/><stop offset="100%" stop-color="#0B1222"/>'
-    '</linearGradient>'
-    '<linearGradient id="hg6Arc" x1="46" y1="92" x2="194" y2="92" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#34D399"/>'
-    '</linearGradient>'
-    '</defs>'
-    '<rect x="2" y="2" width="236" height="128" rx="16" fill="url(#hg6Bg)" stroke="#34D399" stroke-opacity="0.38"/>'
-    '<text x="16" y="22" fill="#A7F3D0" font-size="8.2" font-family="Lexend,sans-serif" font-weight="600">CHỈ SỐ SỨC KHỎE DỮ LIỆU</text>'
-    '<path d="M50 98 A70 70 0 0 1 190 98" stroke="#1E293B" stroke-width="11" stroke-linecap="round"/>'
-    '<path d="M50 98 A70 70 0 0 1 174 54" stroke="url(#hg6Arc)" stroke-width="11" stroke-linecap="round"/>'
-    '<circle cx="174" cy="54" r="6" fill="#5EEAD4" stroke="#0B1222" stroke-width="2.2"/>'
-    '<text x="90" y="90" fill="#F8FAFC" font-size="16" font-family="Lexend,sans-serif" font-weight="700">SẠCH</text>'
-    '<text x="72" y="109" fill="#94A3B8" font-size="8" font-family="Nunito,sans-serif">Đạt chuẩn phân tích RFM</text>'
-    '</svg>'
-)
-
-# ==============================================================================
-# DESIGN SYSTEM — TAB 1 FULL-WIDTH + CÁC TÍNH NĂNG PHÍA SAU CHIA 3 PHẦN
-# FONT NHẸ NHÀNG & TO RÕ: LEXEND + NUNITO
-# ==============================================================================
-
-st.markdown(
-    """
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Nunito:wght@400;500;600;700&display=swap');
-
-:root {
-    --font-display: 'Lexend', 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-body: 'Nunito', 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-num: 'Lexend', 'Nunito', -apple-system, sans-serif;
-    --bg-base: #080E1E;
-    --border-subtle: rgba(148, 163, 184, 0.16);
-    --border-bright: rgba(125, 211, 252, 0.44);
-    --text-primary: #F1F5F9;
-    --text-secondary: #94A3B8;
-}
-
-html, body, [class*="css"] {
-    font-family: var(--font-body) !important;
-    font-size: 16px;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-}
-
-.stApp {
-    background-color: #060C1B !important;
-    background-attachment: fixed !important;
-    background-position: center bottom !important;
-    background-repeat: no-repeat !important;
-    background-size: cover !important;
-    color: var(--text-primary) !important;
-}
-
-section[data-testid="stSidebar"],
-button[data-testid="collapsedControl"],
-#MainMenu, footer, header {
-    display: none !important;
-    visibility: hidden !important;
-}
-
-.block-container {
-    padding: 1rem 1.4rem 0.6rem 1.4rem !important;
-    max-width: 1640px !important;
-}
-
-label, .stMarkdown p, .stSelectbox label, .stTextInput label, .stNumberInput label, .stRadio label {
-    font-family: var(--font-body) !important;
-    font-size: 0.96rem !important;
-}
-
-/* Glass Containers */
-div[data-testid="stVerticalBlockBorderWrapper"] {
-    background: linear-gradient(180deg, rgba(13, 21, 40, 0.80) 0%, rgba(9, 16, 32, 0.85) 100%) !important;
-    border: 1px solid var(--border-subtle) !important;
-    border-radius: 20px !important;
-    padding: 20px 24px !important;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
-    backdrop-filter: blur(12px);
-}
-
-/* Top Navigation Bar */
-.crm-topbar {
-    background: linear-gradient(90deg, rgba(12, 20, 38, 0.84) 0%, rgba(16, 26, 48, 0.82) 100%);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(148, 163, 184, 0.18);
-    border-radius: 20px;
-    padding: 12px 22px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 14px;
-    margin-bottom: 12px;
-    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
-.crm-brand { display: flex; align-items: center; gap: 14px; }
-.crm-brand-title {
-    font-family: var(--font-display);
-    font-size: 1.28rem;
-    font-weight: 600;
-    color: #F8FAFC;
-    letter-spacing: -0.015em;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-}
-.crm-ver-tag {
-    font-family: var(--font-num);
-    font-size: 0.7rem;
-    font-weight: 600;
-    color: #BAE6FD;
-    background: rgba(56, 189, 248, 0.16);
-    border: 1px solid rgba(125, 211, 252, 0.35);
-    padding: 2px 9px;
-    border-radius: 999px;
-}
-.crm-brand-sub { font-size: 0.87rem; color: #94A3B8; font-weight: 500; margin-top: 2px; }
-.crm-badges { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.crm-pill {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: rgba(30, 41, 59, 0.72); color: #E2E8F0;
-    border: 1px solid rgba(148, 163, 184, 0.22);
-    border-radius: 999px; padding: 6px 14px; font-size: 0.84rem; font-weight: 600;
-}
-.crm-pill-live {
-    background: rgba(45, 212, 191, 0.12);
-    color: #5EEAD4;
-    border-color: rgba(94, 234, 212, 0.36);
-    font-family: var(--font-num);
-    font-variant-numeric: tabular-nums;
-}
-@keyframes pulseDot {
-    0%, 100% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(1.32); opacity: 0.65; }
-}
-.crm-dot {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: #2DD4BF;
-    box-shadow: 0 0 10px #2DD4BF;
-    animation: pulseDot 2.2s ease-in-out infinite;
-}
-
-/* Fixed Ambient Side Illustrations on Tab 1 for Ultra-Wide Screens */
-.side-deco {
-    position: fixed;
-    top: 130px;
-    width: 74px;
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.82;
-    display: none;
-}
-.side-deco-left { left: 8px; }
-.side-deco-right { right: 8px; }
-@media (min-width: 1760px) {
-    .side-deco { display: block; }
-}
-
-/* Tab 1 Symmetrical 3-Column Hero Banner */
-.crm-hero-dual {
-    background: linear-gradient(125deg, rgba(12, 21, 42, 0.84) 0%, rgba(22, 36, 76, 0.80) 50%, rgba(10, 22, 44, 0.85) 100%);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(125, 211, 252, 0.28);
-    border-radius: 26px;
-    padding: 28px 30px;
-    margin-bottom: 20px;
-    display: grid;
-    grid-template-columns: minmax(210px, 0.82fr) minmax(320px, 1.38fr) minmax(240px, 0.98fr);
-    align-items: center;
-    gap: 24px;
-    position: relative;
-    overflow: hidden;
-    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-@media (max-width: 1080px) {
-    .crm-hero-dual { grid-template-columns: 1fr; text-align: center; }
-    .hero-side-art { justify-content: center !important; }
-    .hero-center-tags { justify-content: center !important; }
-}
-.hero-side-art { display: flex; align-items: center; justify-content: center; }
-.hero-center-col { text-align: center; display: flex; flex-direction: column; align-items: center; }
-.hero-center-tags { display: flex; gap: 9px; flex-wrap: wrap; justify-content: center; }
-
-/* Section Banners (Tabs 2-5 Center Panel) */
-.crm-section-banner {
-    background: linear-gradient(120deg, rgba(17, 26, 48, 0.95) 0%, rgba(24, 38, 76, 0.88) 60%, rgba(13, 21, 40, 0.95) 100%);
-    border: 1px solid rgba(148, 163, 184, 0.2);
-    border-radius: 22px;
-    padding: 20px 24px;
-    margin-bottom: 16px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    flex-wrap: wrap;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
-.hero-left { flex: 1.35; min-width: 240px; }
-.hero-right { flex: 0.9; min-width: 210px; display: flex; justify-content: flex-end; }
-.hero-chip {
-    display: inline-flex; align-items: center; gap: 6px;
-    background: rgba(56, 189, 248, 0.14); color: #BAE6FD;
-    border: 1px solid rgba(125, 211, 252, 0.34);
-    font-family: var(--font-display);
-    font-size: 0.77rem; font-weight: 500;
-    padding: 5px 13px; border-radius: 999px;
-    margin-bottom: 10px; letter-spacing: 0.04em;
-}
-.hero-h1 {
-    font-family: var(--font-display);
-    font-size: 2.18rem; font-weight: 600; color: #F8FAFC;
-    margin: 0 0 12px 0; line-height: 1.24; letter-spacing: -0.02em;
-}
-.hero-h1 span.grad-text {
-    background: linear-gradient(90deg, #93C5FD 0%, #67E8F9 52%, #6EE7B7 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-.banner-h2 {
-    font-family: var(--font-display);
-    font-size: 1.54rem; font-weight: 600; color: #F8FAFC;
-    margin: 0 0 8px 0; line-height: 1.26; letter-spacing: -0.015em;
-}
-.hero-p { font-size: 1rem; color: #CBD5E1; margin: 0 0 14px 0; line-height: 1.7; max-width: 660px; }
-.hero-tags { display: flex; gap: 8px; flex-wrap: wrap; }
-.hero-tag-item {
-    background: rgba(11, 18, 34, 0.72); border: 1px solid rgba(148, 163, 184, 0.22);
-    color: #E2E8F0; font-size: 0.84rem; font-weight: 600;
-    padding: 6px 13px; border-radius: 11px;
-}
-
-/* Website Introduction Box (Tab 1) */
-.web-intro-box {
-    background: linear-gradient(135deg, rgba(13, 21, 40, 0.82) 0%, rgba(18, 30, 58, 0.78) 55%, rgba(10, 20, 38, 0.84) 100%);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(125, 211, 252, 0.24);
-    border-radius: 24px;
-    padding: 26px 30px;
-    margin-bottom: 20px;
-    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-}
-.intro-top-grid {
-    display: grid;
-    grid-template-columns: minmax(300px, 1.38fr) minmax(260px, 0.92fr);
-    gap: 28px;
-    align-items: center;
-    margin-bottom: 22px;
-}
-@media (max-width: 980px) { .intro-top-grid { grid-template-columns: 1fr; } }
-.intro-kicker {
-    display: inline-flex; align-items: center; gap: 7px;
-    font-family: var(--font-display); font-size: 0.8rem; font-weight: 500;
-    color: #5EEAD4; background: rgba(45, 212, 191, 0.12);
-    border: 1px solid rgba(94, 234, 212, 0.32); border-radius: 999px;
-    padding: 5px 14px; margin-bottom: 12px;
-}
-.intro-title {
-    font-family: var(--font-display); font-size: 1.54rem; font-weight: 600;
-    color: #F8FAFC; line-height: 1.3; letter-spacing: -0.015em; margin: 0 0 12px 0;
-}
-.intro-text { font-size: 1.02rem; color: #CBD5E1; line-height: 1.76; margin: 0 0 12px 0; }
-.intro-text b { color: #F1F5F9; font-weight: 700; }
-.intro-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.intro-pill {
-    font-size: 0.84rem; font-weight: 600; color: #BAE6FD;
-    background: rgba(56, 189, 248, 0.11); border: 1px solid rgba(125, 211, 252, 0.26);
-    border-radius: 10px; padding: 5px 12px;
-}
-.intro-art-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-.intro-feat-grid {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px; padding-top: 18px; border-top: 1px solid rgba(148, 163, 184, 0.15);
-}
-@media (max-width: 900px) { .intro-feat-grid { grid-template-columns: 1fr; } }
-.intro-feat-card {
-    background: rgba(10, 17, 34, 0.72); border: 1px solid rgba(148, 163, 184, 0.15);
-    border-radius: 16px; padding: 16px 18px; display: flex; align-items: flex-start; gap: 14px;
-    transition: transform 0.2s ease, border-color 0.2s ease;
-}
-.intro-feat-card:hover { transform: translateY(-2px); border-color: rgba(125, 211, 252, 0.42); }
-.intro-feat-title { font-family: var(--font-display); font-size: 1.02rem; font-weight: 600; color: #F8FAFC; margin: 0 0 5px 0; line-height: 1.3; }
-.intro-feat-desc { font-size: 0.91rem; color: #94A3B8; line-height: 1.58; margin: 0; }
-
-/* Left & Right Rail Cards (for Tabs 2-5 3-Part Screen Layout) */
-.rail-kicker {
-    font-family: var(--font-display); font-size: 0.75rem; font-weight: 600;
-    letter-spacing: 0.06em; text-transform: uppercase; color: #7DD3FC; margin-bottom: 4px;
-}
-.rail-title { font-family: var(--font-display); font-size: 1.06rem; font-weight: 600; color: #F8FAFC; margin: 0 0 4px 0; }
-.rail-sub { font-size: 0.85rem; color: #94A3B8; line-height: 1.5; margin: 0 0 12px 0; }
-.rail-stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
-.rail-stat-box { background: rgba(8, 14, 30, 0.76); border: 1px solid rgba(148, 163, 184, 0.14); border-radius: 12px; padding: 9px 11px; }
-.rail-stat-lbl { font-size: 0.75rem; color: #94A3B8; margin-bottom: 2px; }
-.rail-stat-val { font-family: var(--font-num); font-size: 1.06rem; font-weight: 600; color: #F8FAFC; font-variant-numeric: tabular-nums; }
-.rail-list-item {
-    background: rgba(11, 18, 34, 0.82); border: 1px solid rgba(148, 163, 184, 0.14);
-    border-left-width: 3px; border-radius: 12px; padding: 9px 12px; margin-bottom: 8px;
-}
-.rail-list-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-.rail-list-name { font-family: var(--font-display); font-size: 0.88rem; font-weight: 600; color: #F8FAFC; }
-.rail-list-val { font-family: var(--font-num); font-size: 0.82rem; font-weight: 600; color: #5EEAD4; }
-.rail-list-sub { font-size: 0.78rem; color: #94A3B8; margin-top: 2px; }
-
-/* Responsive KPI Grid */
-.kpi-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; margin-bottom: 16px; }
-@media (max-width: 1280px) { .kpi-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.kpi-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; margin-bottom: 16px; }
-@media (max-width: 1000px) { .kpi-grid-3 { grid-template-columns: 1fr; } }
-
-.crm-kpi {
-    background: linear-gradient(180deg, rgba(13, 21, 40, 0.82) 0%, rgba(9, 16, 32, 0.86) 100%);
-    backdrop-filter: blur(10px);
-    border: 1px solid var(--border-subtle); border-radius: 18px; padding: 18px 20px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-    transition: transform 0.22s ease, border-color 0.22s ease; height: 100%;
-}
-.crm-kpi:hover { transform: translateY(-3px); border-color: var(--border-bright); }
-.kpi-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-.kpi-icon-box { width: 44px; height: 44px; border-radius: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.08); }
-.kpi-label { font-size: 0.86rem; font-weight: 600; color: #94A3B8; margin-bottom: 6px; }
-.kpi-val { font-family: var(--font-num); font-size: 1.72rem; font-weight: 600; color: #F8FAFC; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.15; }
-.kpi-meta { margin-top: 10px; font-size: 0.85rem; color: #94A3B8; font-weight: 500; line-height: 1.45; }
-.kpi-meta b { color: #E2E8F0; font-weight: 700; }
-
-/* Persona Cards (Tab 2) */
-.persona-card {
-    background: linear-gradient(180deg, rgba(17, 26, 46, 0.92) 0%, rgba(11, 18, 34, 0.95) 100%);
-    border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 16px; padding: 14px 15px;
-    margin-bottom: 8px; transition: transform 0.2s ease, border-color 0.2s ease;
-}
-.persona-card:hover { transform: translateY(-2px); border-color: rgba(125, 211, 252, 0.45); }
-.persona-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; }
-.persona-ico { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
-.persona-pct { font-family: var(--font-num); font-size: 0.78rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
-.persona-name { font-family: var(--font-display); font-size: 0.92rem; font-weight: 600; color: #F8FAFC; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.persona-count { font-family: var(--font-num); font-size: 1.24rem; font-weight: 600; color: #FFFFFF; margin-bottom: 7px; font-variant-numeric: tabular-nums; }
-.persona-bar-track { height: 6px; border-radius: 999px; background: rgba(30, 41, 59, 0.9); overflow: hidden; margin-bottom: 7px; }
-.persona-bar-fill { height: 100%; border-radius: 999px; }
-.persona-foot { font-size: 0.78rem; color: #94A3B8; font-family: var(--font-num); }
-
-/* Card Headers */
-.card-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; color: #F8FAFC; margin: 0 0 4px 0; }
-.card-sub { font-size: 0.91rem; color: #94A3B8; margin: 0 0 14px 0; line-height: 1.52; }
-.card-head-art { display: flex; align-items: center; gap: 15px; margin-bottom: 12px; }
-
-/* Strategy Cards */
-.strat-card {
-    background: rgba(11, 18, 34, 0.78); border: 1px solid rgba(148, 163, 184, 0.15);
-    border-left-width: 4px; border-radius: 15px; padding: 14px 16px; margin-bottom: 11px;
-    display: flex; gap: 14px; align-items: flex-start; transition: background 0.2s ease, transform 0.2s ease;
-}
-.strat-card:hover { background: rgba(22, 34, 58, 0.9); transform: translateX(3px); }
-.strat-icon { width: 38px; height: 38px; border-radius: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
-.strat-body { flex: 1; }
-.strat-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 7px; margin-bottom: 5px; }
-.strat-name { font-family: var(--font-display); font-size: 1.01rem; font-weight: 600; color: #F8FAFC; }
-.strat-badge {
-    font-family: var(--font-num); font-size: 0.79rem; font-weight: 600; padding: 3px 10px;
-    border-radius: 999px; background: rgba(56, 189, 248, 0.14); color: #BAE6FD;
-    border: 1px solid rgba(125, 211, 252, 0.3);
-}
-.strat-desc { font-size: 0.92rem; color: #CBD5E1; line-height: 1.62; }
-
-/* Profile Box & RFM Dot Meters */
-.profile-box {
-    background: linear-gradient(125deg, rgba(17, 26, 48, 0.96) 0%, rgba(26, 41, 86, 0.86) 100%);
-    border: 1px solid rgba(125, 211, 252, 0.28); border-left: 5px solid #38BDF8;
-    border-radius: 20px; padding: 20px 24px; margin-bottom: 16px;
-}
-.profile-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 9px; }
-.profile-id { font-family: var(--font-display); font-size: 1.36rem; font-weight: 600; color: #F8FAFC; }
-.seg-badge { font-family: var(--font-num); font-size: 0.82rem; font-weight: 600; padding: 5px 13px; border-radius: 999px; color: #FFFFFF; }
-.meter-row { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(148, 163, 184, 0.15); }
-.meter-item { display: flex; align-items: center; gap: 8px; }
-.meter-lbl { font-family: var(--font-num); font-size: 0.83rem; font-weight: 600; color: #CBD5E1; }
-.meter-dots { display: flex; gap: 5px; }
-.m-dot { width: 15px; height: 7px; border-radius: 999px; background: rgba(51, 65, 85, 0.9); }
-
-/* 2 Khung Thông Tin Khách Hàng Các Nhóm (Tab 1) */
-.group-frame {
-    background: linear-gradient(180deg, rgba(13, 21, 40, 0.82) 0%, rgba(9, 16, 32, 0.86) 100%);
-    backdrop-filter: blur(11px);
-    border: 1px solid rgba(148, 163, 184, 0.17); border-radius: 22px; padding: 22px 24px; height: 100%;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
-.group-frame-growth { border-top: 3px solid #38BDF8; background-image: radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.13), transparent 46%); }
-.group-frame-risk { border-top: 3px solid #F59E0B; background-image: radial-gradient(circle at 100% 0%, rgba(245, 158, 11, 0.13), transparent 46%); }
-.gf-header { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
-.gf-kicker { font-family: var(--font-display); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 4px; }
-.gf-title { font-family: var(--font-display); font-size: 1.24rem; font-weight: 600; color: #F8FAFC; line-height: 1.26; }
-.gf-sub { font-size: 0.9rem; color: #94A3B8; margin-top: 4px; line-height: 1.48; }
-.gf-stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; margin-bottom: 16px; }
-.gf-stat-box { background: rgba(8, 14, 30, 0.72); border: 1px solid rgba(148, 163, 184, 0.15); border-radius: 14px; padding: 12px 14px; }
-.gf-stat-lbl { font-size: 0.8rem; color: #94A3B8; font-weight: 600; margin-bottom: 4px; }
-.gf-stat-val { font-family: var(--font-num); font-size: 1.22rem; font-weight: 600; color: #F8FAFC; font-variant-numeric: tabular-nums; }
-.gf-seg-row { background: rgba(16, 25, 45, 0.78); border: 1px solid rgba(148, 163, 184, 0.14); border-left-width: 4px; border-radius: 15px; padding: 13px 16px; margin-bottom: 11px; transition: transform 0.18s ease, background 0.18s ease; }
-.gf-seg-row:hover { background: rgba(24, 37, 62, 0.92); transform: translateX(3px); }
-.gf-seg-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 7px; }
-.gf-seg-left { display: flex; align-items: center; gap: 10px; }
-.gf-seg-ico { width: 32px; height: 32px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.gf-seg-name { font-family: var(--font-display); font-size: 1.02rem; font-weight: 600; color: #F8FAFC; }
-.gf-rule-tag { font-family: var(--font-num); font-size: 0.76rem; font-weight: 500; color: #CBD5E1; background: rgba(30, 41, 59, 0.85); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 8px; padding: 2px 9px; }
-.gf-seg-nums { font-family: var(--font-num); font-size: 0.88rem; font-weight: 600; color: #E2E8F0; }
-.gf-bar-track { height: 7px; border-radius: 999px; background: rgba(30, 41, 59, 0.95); overflow: hidden; margin: 8px 0; }
-.gf-bar-fill { height: 100%; border-radius: 999px; }
-.gf-seg-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 0.85rem; color: #94A3B8; }
-.gf-seg-meta b { color: #E2E8F0; font-family: var(--font-num); font-weight: 600; }
-.gf-foot-note { margin-top: 6px; padding: 12px 15px; border-radius: 14px; background: rgba(30, 41, 59, 0.42); border: 1px dashed rgba(148, 163, 184, 0.26); font-size: 0.86rem; color: #94A3B8; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-.gf-foot-note b { color: #E2E8F0; font-family: var(--font-num); font-weight: 600; }
-
-/* Dual Spotlight Cards (Tab 2) */
-.spot-card { background: linear-gradient(180deg, rgba(17, 26, 48, 0.94) 0%, rgba(11, 18, 34, 0.96) 100%); border: 1px solid rgba(148, 163, 184, 0.17); border-radius: 18px; padding: 18px 20px; }
-.spot-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding-bottom: 11px; margin-bottom: 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.14); }
-.spot-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-bottom: 12px; }
-.spot-m { background: rgba(8, 14, 30, 0.72); border: 1px solid rgba(148, 163, 184, 0.14); border-radius: 11px; padding: 10px 12px; }
-.spot-m-lbl { font-size: 0.79rem; color: #94A3B8; margin-bottom: 3px; }
-.spot-m-val { font-family: var(--font-num); font-size: 1.06rem; font-weight: 600; color: #F8FAFC; font-variant-numeric: tabular-nums; }
-.spot-top-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px 0; }
-.spot-cust-pill { font-family: var(--font-num); font-size: 0.8rem; font-weight: 600; color: #E2E8F0; background: rgba(30, 41, 59, 0.82); border: 1px solid rgba(148, 163, 184, 0.24); border-radius: 8px; padding: 4px 10px; }
-.spot-action { font-size: 0.9rem; color: #CBD5E1; line-height: 1.56; padding: 11px 13px; border-radius: 12px; background: rgba(11, 18, 34, 0.76); border-left: 3px solid #38BDF8; }
-
-/* Interactive Segment Customer Explorer Drawer */
-.seg-click-hint { font-size: 0.85rem; color: #94A3B8; margin: 10px 0 6px 0; }
-.seg-drawer-banner {
-    background: linear-gradient(125deg, rgba(16, 25, 48, 0.96) 0%, rgba(24, 38, 76, 0.88) 100%);
-    border: 1px solid rgba(125, 211, 252, 0.3); border-left-width: 5px; border-radius: 18px;
-    padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
-}
-.seg-drawer-left { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 220px; }
-.seg-drawer-ico { width: 44px; height: 44px; border-radius: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.seg-drawer-title { font-family: var(--font-display); font-size: 1.22rem; font-weight: 600; color: #F8FAFC; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-.seg-drawer-sub { font-size: 0.9rem; color: #CBD5E1; margin-top: 3px; line-height: 1.5; }
-.seg-mini-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; margin-bottom: 14px; }
-@media (max-width: 1100px) { .seg-mini-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.seg-mini-box { background: rgba(8, 14, 30, 0.74); border: 1px solid rgba(148, 163, 184, 0.15); border-radius: 13px; padding: 11px 13px; }
-.seg-mini-lbl { font-size: 0.79rem; color: #94A3B8; margin-bottom: 3px; }
-.seg-mini-val { font-family: var(--font-num); font-size: 1.18rem; font-weight: 600; color: #F8FAFC; font-variant-numeric: tabular-nums; }
-.seg-mini-sub { font-size: 0.78rem; color: #94A3B8; margin-top: 2px; }
-.seg-quick-box { background: rgba(9, 15, 30, 0.78); border: 1px solid rgba(148, 163, 184, 0.18); border-radius: 15px; padding: 15px 17px; margin: 10px 0 11px 0; }
-.seg-prod-chip { display: inline-block; font-size: 0.82rem; color: #E2E8F0; background: rgba(30, 41, 59, 0.82); border: 1px solid rgba(148, 163, 184, 0.24); border-radius: 9px; padding: 4px 10px; margin: 4px 6px 2px 0; }
-
-/* Export CTA & Empty State */
-.export-cta { display: flex; align-items: center; gap: 18px; }
-.empty-state-box { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; background: rgba(11, 18, 34, 0.72); border: 1px dashed rgba(125, 211, 252, 0.34); border-radius: 18px; padding: 18px 22px; margin-top: 8px; }
-.sample-pill { display: inline-block; font-family: var(--font-num); font-size: 0.85rem; font-weight: 600; color: #BAE6FD; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(125, 211, 252, 0.34); border-radius: 10px; padding: 4px 11px; margin-right: 7px; margin-top: 6px; }
-
-/* Buttons & Tabs (No wrapping on top nav!) */
-.stTabs [data-baseweb="tab-list"] { gap: 8px; background: rgba(17, 26, 46, 0.74); padding: 5px; border-radius: 14px; border: 1px solid rgba(148, 163, 184, 0.16); }
-.stTabs [data-baseweb="tab"] { border-radius: 10px !important; font-family: var(--font-display) !important; font-weight: 600 !important; font-size: 0.92rem !important; color: #94A3B8 !important; padding: 8px 16px !important; }
-.stTabs [aria-selected="true"] { background: linear-gradient(135deg, #3B82F6 0%, #6366F1 100%) !important; color: #FFFFFF !important; }
-.stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"] { display: none !important; }
-
-.stDownloadButton > button, .stFormSubmitButton > button, .stButton > button[kind="primary"] {
-    background: linear-gradient(135deg, #3B82F6 0%, #6366F1 100%) !important;
-    color: #FFFFFF !important; border: 1px solid rgba(186, 230, 253, 0.32) !important;
-    border-radius: 12px !important; font-family: var(--font-display) !important;
-    font-weight: 600 !important; font-size: 0.92rem !important; padding: 0.62rem 1.05rem !important;
-    white-space: nowrap !important;
-    box-shadow: 0 6px 18px rgba(59, 130, 246, 0.3) !important;
-    transition: transform 0.16s ease, filter 0.16s ease !important;
-}
-.stDownloadButton > button:hover, .stFormSubmitButton > button:hover, .stButton > button[kind="primary"]:hover {
-    filter: brightness(1.09); transform: translateY(-1px);
-}
-.stButton > button[kind="secondary"] {
-    background: rgba(17, 26, 48, 0.88) !important; color: #E2E8F0 !important;
-    border: 1px solid rgba(148, 163, 184, 0.22) !important; border-radius: 12px !important;
-    font-family: var(--font-display) !important; font-weight: 500 !important;
-    font-size: 0.9rem !important; padding: 0.56rem 0.9rem !important;
-    white-space: nowrap !important;
-    transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease !important;
-}
-.stButton > button[kind="secondary"]:hover {
-    background: rgba(30, 46, 82, 0.95) !important; border-color: rgba(125, 211, 252, 0.55) !important;
-    color: #FFFFFF !important; transform: translateY(-1px);
-}
-
-div[data-testid="stFileUploaderDropzone"] {
-    background: rgba(11, 18, 34, 0.72) !important;
-    border: 1.5px dashed rgba(125, 211, 252, 0.42) !important;
-    border-radius: 16px !important;
-}
-
-/* Minecraft Grass Biome Footer Background (Original + High-Contrast Text) */
-.mc-footer-wrap {
-    position: relative;
-    margin-top: 1.6rem;
-    border-radius: 22px;
-    overflow: hidden;
-    min-height: 230px;
-    border: 1.5px solid rgba(130, 216, 80, 0.48);
-    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(130, 216, 80, 0.25);
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-}
-.mc-footer-bg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    pointer-events: none;
-}
-.crm-footer {
-    position: relative;
-    z-index: 2;
-    margin: 0 18px 14px 18px;
-    padding: 13px 22px;
-    border-radius: 14px;
-    background: rgba(6, 11, 24, 0.92);
-    border: 1.5px solid rgba(134, 239, 172, 0.55);
-    backdrop-filter: blur(12px);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    color: #F8FAFC;
-    font-size: 0.92rem;
-    font-weight: 600;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.58);
-}
-.mc-badge-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: rgba(34, 197, 94, 0.28);
-    border: 1px solid rgba(134, 239, 172, 0.7);
-    color: #DCFCE7;
-    font-family: var(--font-display);
-    font-size: 0.77rem;
-    font-weight: 700;
-    padding: 3px 10px;
-    border-radius: 8px;
-    margin-right: 9px;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
-}
-/* Quick Launch Bar on Tab 1 (Explore Deeper Tabs) */
-.ql-card {
-    background: linear-gradient(135deg, rgba(16, 25, 48, 0.92) 0%, rgba(22, 34, 66, 0.86) 100%);
-    border: 1px solid rgba(125, 211, 252, 0.22);
-    border-radius: 18px;
-    padding: 16px 20px;
-    margin-bottom: 10px;
-}
-.ql-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 10px;
-}
-.ov-rank-badge {
-    font-family: var(--font-num);
-    font-size: 0.78rem;
-    font-weight: 700;
-    width: 30px;
-    height: 30px;
-    border-radius: 9px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-.group-frame-product {
-    border-top: 3px solid #818CF8;
-    background-image: radial-gradient(circle at 100% 0%, rgba(129, 140, 248, 0.14), transparent 46%);
-}
-
-
-/* === HIGH-CONTRAST READABILITY OVER MINECRAFT FULL BACKGROUND === */
-:root {
-    --border-subtle: rgba(148, 163, 184, 0.26);
-    --border-bright: rgba(125, 211, 252, 0.56);
-    --text-primary: #FFFFFF;
-    --text-secondary: #CBD5E1;
-}
-
-div[data-testid="stVerticalBlockBorderWrapper"] {
-    background: linear-gradient(180deg, rgba(8, 14, 28, 0.90) 0%, rgba(6, 11, 24, 0.94) 100%) !important;
-    border: 1px solid rgba(148, 163, 184, 0.26) !important;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
-    backdrop-filter: blur(14px);
-}
-.crm-topbar {
-    background: linear-gradient(90deg, rgba(7, 13, 26, 0.92) 0%, rgba(11, 20, 40, 0.90) 100%);
-    border-color: rgba(148, 163, 184, 0.28);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-.crm-hero-dual {
-    background: linear-gradient(125deg, rgba(8, 15, 32, 0.92) 0%, rgba(16, 28, 62, 0.90) 50%, rgba(7, 16, 34, 0.93) 100%);
-    border-color: rgba(125, 211, 252, 0.36);
-}
-.crm-section-banner {
-    background: linear-gradient(120deg, rgba(8, 15, 32, 0.93) 0%, rgba(17, 29, 62, 0.91) 60%, rgba(7, 14, 30, 0.94) 100%);
-    border-color: rgba(148, 163, 184, 0.28);
-}
-.web-intro-box {
-    background: linear-gradient(135deg, rgba(8, 14, 28, 0.91) 0%, rgba(13, 24, 48, 0.89) 55%, rgba(7, 15, 30, 0.93) 100%);
-    border-color: rgba(125, 211, 252, 0.30);
-}
-.crm-kpi {
-    background: linear-gradient(180deg, rgba(8, 14, 28, 0.91) 0%, rgba(6, 11, 24, 0.94) 100%);
-    border-color: rgba(148, 163, 184, 0.25);
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-}
-.group-frame {
-    background: linear-gradient(180deg, rgba(8, 14, 28, 0.91) 0%, rgba(6, 11, 24, 0.95) 100%);
-    border-color: rgba(148, 163, 184, 0.25);
-    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-}
-.persona-card, .spot-card, .profile-box, .seg-drawer-banner, .ql-card {
-    background: linear-gradient(180deg, rgba(9, 16, 32, 0.93) 0%, rgba(6, 11, 24, 0.96) 100%);
-    border-color: rgba(148, 163, 184, 0.26);
-}
-.intro-feat-card, .gf-seg-row, .gf-stat-box, .rail-stat-box, .rail-list-item,
-.strat-card, .spot-m, .seg-mini-box, .seg-quick-box, .empty-state-box {
-    background: rgba(6, 11, 24, 0.88);
-    border-color: rgba(148, 163, 184, 0.22);
-}
-
-/* Brighten & elevate all headings and numeric highlights */
-.crm-brand-title, .hero-h1, .banner-h2, .intro-title, .card-title, .kpi-val,
-.gf-title, .rail-title, .persona-name, .persona-count, .strat-name,
-.profile-id, .seg-drawer-title, .gf-seg-name, .gf-stat-val, .rail-stat-val,
-.rail-list-name, .spot-m-val, .seg-mini-val, .intro-feat-title,
-.stMarkdown h1, .stMarkdown h2, .stMarkdown h3, .stMarkdown h4 {
-    color: #FFFFFF !important;
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.72);
-}
-
-/* Brighten all body, subtitle, metadata, and widget label text */
-.crm-brand-sub, .hero-p, .intro-text, .intro-feat-desc, .card-sub,
-.kpi-label, .kpi-meta, .gf-sub, .gf-stat-lbl, .gf-seg-meta, .gf-foot-note,
-.rail-sub, .rail-stat-lbl, .rail-list-sub, .persona-foot, .strat-desc,
-.spot-m-lbl, .spot-action, .seg-drawer-sub, .seg-mini-lbl, .seg-mini-sub {
-    color: #E2E8F0 !important;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
-}
-.kpi-label, .gf-stat-lbl, .rail-stat-lbl, .spot-m-lbl, .seg-mini-lbl {
-    color: #CBD5E1 !important;
-    font-weight: 600 !important;
-}
-.kpi-meta b, .gf-seg-meta b, .gf-foot-note b, .intro-text b, .hero-p b, .crm-footer b {
-    color: #FFFFFF !important;
-    font-weight: 700 !important;
-}
-
-/* Global Streamlit text, captions, labels & expanders (including text directly over Minecraft BG) */
-label, .stMarkdown p, .stMarkdown li, .stSelectbox label, .stTextInput label,
-.stNumberInput label, .stRadio label, .stRadio div[role="radiogroup"] label p,
-div[data-testid="stCaptionContainer"], .stCaption,
-div[data-testid="stExpander"] summary p {
-    color: #F1F5F9 !important;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.88);
-}
-
-/* Click hint pill directly above segment buttons */
-.seg-click-hint {
-    display: inline-block;
-    background: rgba(6, 11, 24, 0.86);
-    border: 1px solid rgba(125, 211, 252, 0.34);
-    border-radius: 10px;
-    padding: 5px 12px;
-    color: #F1F5F9 !important;
-    font-weight: 600;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
-    backdrop-filter: blur(8px);
-}
-
-/* Crisp contrast on Secondary Nav & Action Buttons and Tabs */
-.stButton > button[kind="secondary"] {
-    background: rgba(8, 14, 28, 0.92) !important;
-    color: #F8FAFC !important;
-    border: 1px solid rgba(148, 163, 184, 0.34) !important;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.36) !important;
-}
-.stButton > button[kind="secondary"]:hover {
-    background: rgba(23, 37, 74, 0.96) !important;
-    border-color: rgba(125, 211, 252, 0.65) !important;
-    color: #FFFFFF !important;
-}
-.stTabs [data-baseweb="tab-list"] {
-    background: rgba(6, 11, 24, 0.88) !important;
-    border-color: rgba(148, 163, 184, 0.28) !important;
-}
-.stTabs [data-baseweb="tab"] {
-    color: #CBD5E1 !important;
-}
-.stTabs [aria-selected="true"] {
-    color: #FFFFFF !important;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
-}
-
-/* === UNIVERSAL GLASS CARDS (STREAMLIT 1.30–1.50+) + ULTRA-SHARP TEXT === */
-.glass-card-mark {
-    display: none !important;
-    height: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-}
-div[data-testid="stElementContainer"]:has(.glass-card-mark),
-div.element-container:has(.glass-card-mark) {
-    display: none !important;
-}
-div[data-testid="stVerticalBlockBorderWrapper"],
-div[data-testid="stVerticalBlock"]:has(> div[data-testid="stElementContainer"] .glass-card-mark),
-div[data-testid="stVerticalBlock"]:has(> div.element-container .glass-card-mark) {
-    background: linear-gradient(180deg, rgba(7, 13, 28, 0.93) 0%, rgba(5, 10, 22, 0.96) 100%) !important;
-    border: 1.2px solid rgba(148, 163, 184, 0.32) !important;
-    border-radius: 20px !important;
-    padding: 20px 24px !important;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.09) !important;
-    backdrop-filter: blur(16px) !important;
-}
-div[data-testid="stPlotlyChart"] {
-    border-radius: 14px !important;
-    overflow: hidden !important;
-    border: 1px solid rgba(148, 163, 184, 0.18) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
-}
-/* Hide Streamlit auto-anchor link icons on custom headings */
-.crm-hero-dual h1 a,
-.crm-section-banner h2 a,
-.web-intro-box h2 a,
-[data-testid="stHeaderActionElements"] {
-    display: none !important;
-}
-.banner-h2 {
-    font-size: 1.44rem !important;
-    line-height: 1.3 !important;
-}
-/* Maximum text legibility across every label, subtitle & metric */
-.crm-brand-sub, .hero-p, .intro-text, .intro-feat-desc, .card-sub,
-.kpi-meta, .gf-sub, .gf-seg-meta, .gf-foot-note, .rail-sub,
-.rail-list-sub, .persona-foot, .strat-desc, .spot-action,
-.seg-drawer-sub, .seg-mini-sub {
-    color: #F1F5F9 !important;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.82) !important;
-}
-.kpi-label, .gf-stat-lbl, .rail-stat-lbl, .spot-m-lbl, .seg-mini-lbl {
-    color: #E2E8F0 !important;
-    font-weight: 600 !important;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.78) !important;
-}
-
-/* === FROSTED GLASSMORPHISM TEXT FRAMES ("KIỂU MỜ") + 1-ROW R & F ALIGNMENT === */
-div[data-testid="stVerticalBlockBorderWrapper"],
-div[data-testid="stVerticalBlock"]:has(> div[data-testid="stElementContainer"] .glass-card-mark),
-div[data-testid="stVerticalBlock"]:has(> div.element-container .glass-card-mark) {
-    background: linear-gradient(155deg, rgba(10, 18, 38, 0.56) 0%, rgba(7, 13, 28, 0.66) 100%) !important;
-    border: 1px solid rgba(186, 230, 253, 0.28) !important;
-    border-radius: 22px !important;
-    padding: 20px 24px !important;
-    box-shadow: 0 16px 42px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
-    backdrop-filter: blur(20px) saturate(140%) !important;
-    -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
-}
-.crm-topbar {
-    background: linear-gradient(90deg, rgba(10, 18, 38, 0.58) 0%, rgba(14, 24, 48, 0.62) 100%) !important;
-    border: 1px solid rgba(186, 230, 253, 0.28) !important;
-    backdrop-filter: blur(20px) saturate(140%) !important;
-    -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
-}
-.crm-hero-dual {
-    background: linear-gradient(125deg, rgba(10, 18, 38, 0.56) 0%, rgba(20, 34, 72, 0.58) 50%, rgba(8, 18, 38, 0.62) 100%) !important;
-    border: 1px solid rgba(186, 230, 253, 0.32) !important;
-    backdrop-filter: blur(20px) saturate(145%) !important;
-    -webkit-backdrop-filter: blur(20px) saturate(145%) !important;
-}
-.crm-section-banner {
-    background: linear-gradient(120deg, rgba(10, 18, 38, 0.58) 0%, rgba(20, 35, 72, 0.56) 60%, rgba(8, 16, 34, 0.64) 100%) !important;
-    border: 1px solid rgba(186, 230, 253, 0.28) !important;
-    backdrop-filter: blur(20px) saturate(140%) !important;
-    -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
-}
-.web-intro-box {
-    background: linear-gradient(135deg, rgba(10, 18, 38, 0.56) 0%, rgba(16, 28, 58, 0.54) 55%, rgba(8, 16, 34, 0.64) 100%) !important;
-    border: 1px solid rgba(186, 230, 253, 0.28) !important;
-    backdrop-filter: blur(20px) saturate(140%) !important;
-    -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
-}
-.crm-kpi, .group-frame {
-    background: linear-gradient(160deg, rgba(10, 18, 38, 0.54) 0%, rgba(7, 13, 28, 0.64) 100%) !important;
-    border-color: rgba(186, 230, 253, 0.26) !important;
-    backdrop-filter: blur(18px) saturate(140%) !important;
-    -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
-}
-.persona-card, .spot-card, .profile-box, .seg-drawer-banner, .ql-card {
-    background: linear-gradient(160deg, rgba(11, 20, 42, 0.56) 0%, rgba(7, 13, 28, 0.66) 100%) !important;
-    border-color: rgba(186, 230, 253, 0.26) !important;
-    backdrop-filter: blur(16px) saturate(135%) !important;
-    -webkit-backdrop-filter: blur(16px) saturate(135%) !important;
-}
-.intro-feat-card, .gf-seg-row, .gf-stat-box, .rail-stat-box, .rail-list-item,
-.strat-card, .spot-m, .seg-mini-box, .seg-quick-box, .empty-state-box, .hero-tag-item {
-    background: rgba(8, 15, 32, 0.44) !important;
-    border-color: rgba(186, 230, 253, 0.22) !important;
-    backdrop-filter: blur(12px) saturate(130%) !important;
-    -webkit-backdrop-filter: blur(12px) saturate(130%) !important;
-}
-.crm-footer {
-    background: rgba(8, 15, 32, 0.62) !important;
-    border: 1.5px solid rgba(134, 239, 172, 0.56) !important;
-    backdrop-filter: blur(16px) saturate(140%) !important;
-    -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
-}
-.stButton > button[kind="secondary"] {
-    background: rgba(10, 18, 38, 0.60) !important;
-    border: 1px solid rgba(186, 230, 253, 0.30) !important;
-    backdrop-filter: blur(12px) !important;
-    -webkit-backdrop-filter: blur(12px) !important;
-}
-.stButton > button[kind="secondary"]:hover {
-    background: rgba(24, 42, 86, 0.76) !important;
-    border-color: rgba(125, 211, 252, 0.68) !important;
-}
-.stTabs [data-baseweb="tab-list"] {
-    background: rgba(8, 15, 32, 0.54) !important;
-    border-color: rgba(186, 230, 253, 0.26) !important;
-    backdrop-filter: blur(12px) !important;
-}
-div[data-testid="stPlotlyChart"] {
-    background: rgba(8, 15, 32, 0.28) !important;
-    border: 1px solid rgba(186, 230, 253, 0.22) !important;
-    backdrop-filter: blur(10px) !important;
-}
-.seg-click-hint {
-    background: rgba(8, 15, 32, 0.58) !important;
-    border-color: rgba(186, 230, 253, 0.34) !important;
-    backdrop-filter: blur(12px) !important;
-}
-
-/* Keep R, F, M indicators cleanly aligned on 1 horizontal row in center panel */
-.persona-rf-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 4px;
-    font-family: var(--font-num);
-    font-size: 0.74rem;
-    color: #E2E8F0;
-    white-space: nowrap;
-    margin-top: 2px;
-    padding-top: 4px;
-    border-top: 1px solid rgba(186, 230, 253, 0.14);
-}
-.persona-rf-row b {
-    color: #FFFFFF;
-    font-weight: 700;
-}
-.rf-radio-one-row {
-    display: none !important;
-    height: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-}
-div[data-testid="stElementContainer"]:has(.rf-radio-one-row),
-div.element-container:has(.rf-radio-one-row) {
-    display: none !important;
-}
-div[data-testid="stElementContainer"]:has(.rf-radio-one-row) + div[data-testid="stElementContainer"] div[role="radiogroup"],
-div.element-container:has(.rf-radio-one-row) + div.element-container div[role="radiogroup"] {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 6px !important;
-    background: rgba(8, 15, 32, 0.48) !important;
-    border: 1px solid rgba(186, 230, 253, 0.24) !important;
-    border-radius: 12px !important;
-    padding: 6px 10px !important;
-    backdrop-filter: blur(12px) !important;
-}
-div[data-testid="stElementContainer"]:has(.rf-radio-one-row) + div[data-testid="stElementContainer"] div[role="radiogroup"] label,
-div.element-container:has(.rf-radio-one-row) + div.element-container div[role="radiogroup"] label {
-    white-space: nowrap !important;
-    margin-right: 0 !important;
-}
-div[data-testid="stElementContainer"]:has(.rf-radio-one-row) + div[data-testid="stElementContainer"] div[role="radiogroup"] label p,
-div.element-container:has(.rf-radio-one-row) + div.element-container div[role="radiogroup"] label p {
-    font-size: 0.86rem !important;
-    font-weight: 600 !important;
-    white-space: nowrap !important;
-}
-.meter-row {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    justify-content: space-between !important;
-    align-items: center !important;
-    gap: 12px !important;
-    overflow-x: auto;
-}
-.meter-item {
-    white-space: nowrap !important;
-    flex-shrink: 0;
-}
-.gf-seg-meta > span:first-child,
-.spot-m-val,
-.seg-mini-val {
-    white-space: nowrap;
-}
-.crm-section-banner .hero-left {
-    flex: 1.65 !important;
-}
-.crm-section-banner .hero-right {
-    flex: 0.78 !important;
-    min-width: 190px !important;
-}
-.crm-footer b { color: #FFFFFF !important; font-family: var(--font-display); font-weight: 700; }
-</style>
-""",
-    unsafe_allow_html=True,
-)
-
-st.markdown(
-    f"""
-<style>
-.stApp {{
-    background-image:
-        linear-gradient(180deg, rgba(4, 9, 20, 0.38) 0%, rgba(4, 9, 20, 0.28) 48%, rgba(4, 9, 20, 0.42) 100%),
-        url("data:image/svg+xml;base64,{MINECRAFT_FULL_BG_B64}") !important;
-    background-attachment: fixed, fixed !important;
-    background-position: center center, center bottom !important;
-    background-repeat: no-repeat, no-repeat !important;
-    background-size: cover, cover !important;
-}}
-div[data-testid="stAppViewContainer"] {{
-    background: transparent !important;
-}}
-.side-deco {{
-    display: none !important;
-}}
-/* Nút icon hình tròn chuyển sang tab tiếp theo */
-.next-tab-circle-marker {{
-    display: none !important;
-    height: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-}}
-div[data-testid="stElementContainer"]:has(.next-tab-circle-marker) {{
-    display: none !important;
-}}
-.st-key-next_tab_top_btn button,
-.st-key-next_tab_bottom_btn button,
-div[data-testid="stElementContainer"]:has(.next-tab-circle-marker) + div[data-testid="stElementContainer"] button,
-div.element-container:has(.next-tab-circle-marker) + div.element-container button {{
-    width: 48px !important;
-    height: 48px !important;
-    min-width: 48px !important;
-    min-height: 48px !important;
-    max-width: 48px !important;
-    padding: 0 !important;
-    margin: 0 auto !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    border-radius: 50% !important;
-    background-color: #F8FAFC !important;
-    background-image: url("data:image/png;base64,{NEXT_TAB_ICON_B64}") !important;
-    background-size: 86% 86% !important;
-    background-position: center center !important;
-    background-repeat: no-repeat !important;
-    border: 2.5px solid #38BDF8 !important;
-    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2), 0 8px 20px rgba(0, 0, 0, 0.38) !important;
-    color: transparent !important;
-    font-size: 0 !important;
-    line-height: 0 !important;
-    cursor: pointer !important;
-    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, box-shadow 0.2s ease !important;
-}}
-.st-key-next_tab_bottom_btn button {{
-    width: 58px !important;
-    height: 58px !important;
-    min-width: 58px !important;
-    min-height: 58px !important;
-    max-width: 58px !important;
-}}
-.st-key-next_tab_top_btn button:hover,
-.st-key-next_tab_bottom_btn button:hover,
-div[data-testid="stElementContainer"]:has(.next-tab-circle-marker) + div[data-testid="stElementContainer"] button:hover,
-div.element-container:has(.next-tab-circle-marker) + div.element-container button:hover {{
-    background-color: #FFFFFF !important;
-    background-image: url("data:image/png;base64,{NEXT_TAB_ICON_B64}") !important;
-    border-color: #FDE047 !important;
-    box-shadow: 0 0 0 5px rgba(253, 224, 71, 0.26), 0 10px 26px rgba(56, 189, 248, 0.45) !important;
-    transform: scale(1.12) rotate(6deg) !important;
-    filter: none !important;
-    color: transparent !important;
-}}
-.st-key-next_tab_top_btn button:focus,
-.st-key-next_tab_bottom_btn button:focus,
-.st-key-next_tab_top_btn button:active,
-.st-key-next_tab_bottom_btn button:active {{
-    background-color: #F8FAFC !important;
-    background-image: url("data:image/png;base64,{NEXT_TAB_ICON_B64}") !important;
-    color: transparent !important;
-}}
-.st-key-next_tab_top_btn button p,
-.st-key-next_tab_bottom_btn button p {{
-    display: none !important;
-}}
-</style>
-""",
-    unsafe_allow_html=True,
 )
 
 SEG_ORDER = ["Champions", "Loyal Customers", "Potential Loyalists", "At Risk", "Lost Customers"]
@@ -2436,22 +627,451 @@ ALL_SEG_STRATEGIES = {
     "Others": "Khách hàng mới hoặc có hành vi trung tính; tiếp tục nuôi dưỡng bằng bản tin sản phẩm định kỳ để nâng tần suất mua.",
 }
 SEG_BTN_SHORT = {
-    "Champions": "👑 Champions",
-    "Loyal Customers": "⭐ Loyal",
-    "Potential Loyalists": "📈 Potential",
-    "At Risk": "⚠️ At Risk",
-    "Lost Customers": "🛑 Lost",
-    "Others": "👤 Others",
+    "Champions": ":material/crown: Champions",
+    "Loyal Customers": ":material/star: Loyal",
+    "Potential Loyalists": ":material/trending_up: Potential",
+    "At Risk": ":material/warning: At Risk",
+    "Lost Customers": ":material/block: Lost",
+    "Others": ":material/person: Others",
 }
+
+# ==============================================================================
+# THẾ GIỚI KHỐI GẠCH — HÌNH NỀN & THÁP GẠCH VẼ BẰNG PYTHON (KHÔNG DÙNG ẢNH NGOÀI)
+# ==============================================================================
+
+def _shade(hex_color: str, factor: float) -> str:
+    """Làm sáng (factor > 1) hoặc làm tối (factor < 1) một mã màu hex."""
+    rgb = [int(hex_color[i:i + 2], 16) for i in (1, 3, 5)]
+    if factor <= 1:
+        rgb = [int(c * factor) for c in rgb]
+    else:
+        rgb = [int(c + (255 - c) * (factor - 1)) for c in rgb]
+    return "#{:02X}{:02X}{:02X}".format(*rgb)
+
+
+def _iso_block(x: float, y: float, w: float, h: float, color: str, studs: int = 2) -> str:
+    """Vẽ 1 khối gạch isometric. (x, y) là tâm mặt trên, w là nửa bề ngang, h là chiều cao."""
+    d = w / 2
+    out = (
+        f'<path d="M{x-w:.1f} {y:.1f}L{x:.1f} {y+d:.1f}V{y+d+h:.1f}L{x-w:.1f} {y+h:.1f}Z" fill="{_shade(color, 0.78)}"/>'
+        f'<path d="M{x+w:.1f} {y:.1f}L{x:.1f} {y+d:.1f}V{y+d+h:.1f}L{x+w:.1f} {y+h:.1f}Z" fill="{_shade(color, 0.58)}"/>'
+        f'<path d="M{x:.1f} {y-d:.1f}L{x+w:.1f} {y:.1f}L{x:.1f} {y+d:.1f}L{x-w:.1f} {y:.1f}Z" fill="{color}"/>'
+    )
+    if studs:
+        r, sh = w / studs * 0.40, w / studs * 0.20
+        for i in range(studs):
+            for j in range(studs):
+                u, v = (i + 0.5) / studs, (j + 0.5) / studs
+                sx, sy = x + (u - v) * w, y - d + (u + v) * d
+                out += (
+                    f'<path d="M{sx-r:.1f} {sy-sh:.1f}V{sy:.1f}A{r:.1f} {r/2:.1f} 0 0 0 {sx+r:.1f} {sy:.1f}V{sy-sh:.1f}Z" fill="{_shade(color, 0.74)}"/>'
+                    f'<ellipse cx="{sx:.1f}" cy="{sy-sh:.1f}" rx="{r:.1f}" ry="{r/2:.1f}" fill="{_shade(color, 1.22)}"/>'
+                )
+    return out
+
+
+def _iso_tower(x: float, base_y: float, w: float, n: int, brick_h: float, color: str) -> str:
+    """Xếp n viên gạch chồng lên nhau, chỉ viên trên cùng có núm."""
+    return "".join(
+        _iso_block(x, base_y - (i + 1) * brick_h, w, brick_h - 1.2, color, studs=2 if i == n - 1 else 0)
+        for i in range(n)
+    )
+
+
+def brick_towers_svg(items: list, unit: float, max_bricks: int = 16, alt: str = "") -> str:
+    """items = [(nhãn, giá trị, chữ hiển thị, màu)]. Mỗi viên gạch tương ứng `unit` đơn vị giá trị."""
+    step, w, bh = 104, 33, 15
+    counts = [min(max_bricks, max(1, int(round(float(v) / unit)))) for _, v, _, _ in items]
+    base_y = max(counts) * bh + 62
+    width, height = step * len(items), base_y + 74
+    body = ""
+    for i, ((label, _, shown, color), n) in enumerate(zip(items, counts)):
+        cx = step * i + step / 2
+        body += _iso_block(cx, base_y, 47, 9, "#3FA34D", studs=0)
+        body += _iso_tower(cx, base_y, w, n, bh, color)
+        top = base_y - n * bh - w / 2 - 14
+        body += (
+            f'<text x="{cx}" y="{top:.0f}" text-anchor="middle" class="bt-val">{shown}</text>'
+            f'<text x="{cx}" y="{base_y+58}" text-anchor="middle" class="bt-lbl">{label}</text>'
+        )
+    return (
+        f'<svg class="brick-towers" viewBox="0 0 {width} {height}" role="img" aria-label="{alt}" '
+        f'xmlns="http://www.w3.org/2000/svg">{body}</svg>'
+    )
+
+
+def _segment_of_cell(r: int, f: int) -> str:
+    if r >= 4 and f >= 4:
+        return "Champions"
+    if r == 3 and f >= 4:
+        return "Loyal Customers"
+    if r >= 4 and f in (2, 3):
+        return "Potential Loyalists"
+    if r <= 2 and f >= 3:
+        return "At Risk"
+    if r <= 2:
+        return "Lost Customers"
+    return "Others"
+
+
+def brick_city_svg(rfm_data: pd.DataFrame) -> str:
+    """Thành phố gạch 5×5: mỗi ô là một cặp điểm (R, F), chiều cao tỷ lệ với số khách hàng."""
+    cells = rfm_data.groupby(["R_Score", "F_Score"]).size()
+    peak = max(int(cells.max()), 1)
+    w, d, bh = 27, 13.5, 11
+    body = _iso_block(200, 172, 150, 9, "#3FA34D", studs=0)
+    for row in range(5):
+        for col in range(5):
+            r, f = 5 - row, col + 1
+            n = max(1, int(round(int(cells.get((r, f), 0)) / peak * 8)))
+            x, y = 200 + (col - row) * w, 172 + (col + row - 4) * d
+            body += _iso_tower(x, y, w * 0.86, n, bh, ALL_SEG_COLORS[_segment_of_cell(r, f)])
+    body += (
+        '<text x="92" y="250" text-anchor="middle" class="bt-lbl">R giảm dần</text>'
+        '<text x="308" y="250" text-anchor="middle" class="bt-lbl">F tăng dần</text>'
+    )
+    return (
+        '<svg class="brick-towers" viewBox="20 0 360 262" role="img" '
+        f'aria-label="Số khách hàng theo từng cặp điểm R và F" xmlns="http://www.w3.org/2000/svg">{body}</svg>'
+    )
+
+
+@st.cache_data(show_spinner=False)
+def build_block_world_bg() -> str:
+    """Hình nền: bầu trời hoàng hôn, mây gạch, đảo bay có núm và sàn gạch. Trả về SVG dạng base64."""
+    def cloud(cx, cy, w, shape, color="#C9CFF5"):
+        cells = sorted(shape, key=lambda c: (c[2], c[0] + c[1]))
+        return "".join(
+            _iso_block(cx + (a - b) * w, cy + (a + b) * w / 2 - k * w * 0.7, w, w * 0.7, color, 2)
+            for a, b, k in cells
+        )
+
+    def tree(x, y, s, leaf):
+        return (
+            _iso_block(x, y - s * 1.1, s * 0.34, s * 1.1, "#8A5A3C", 0)
+            + _iso_block(x, y - s * 1.7, s, s * 0.8, leaf, 0)
+            + _iso_block(x, y - s * 2.4, s * 0.66, s * 0.7, _shade(leaf, 1.12), 2)
+        )
+
+    def island(cx, cy, n, w, grass, extras=""):
+        parts = ""
+        for depth, size, color in ((2, n - 2, "#6B4A86"), (1, n - 1, "#8A5FA0")):
+            if size > 0:
+                parts += _iso_block(cx, cy + w * 0.8 * depth, size * w, w * 0.8, color, 0)
+        return parts + _iso_block(cx, cy, n * w, w * 0.8, grass, n * 2) + extras
+
+    sky = (
+        '<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1">'
+        '<stop offset="0" stop-color="#151D52"/><stop offset=".42" stop-color="#2F3C97"/>'
+        '<stop offset=".68" stop-color="#7660BE"/><stop offset=".86" stop-color="#E58BA0"/>'
+        '<stop offset="1" stop-color="#FFC48A"/></linearGradient></defs>'
+        '<rect width="1600" height="900" fill="url(#s)"/>'
+    )
+    stars = "".join(
+        f'<rect x="{(i * i * 73 + i * 211) % 1590}" y="{(i * 89) % 240}" width="{2 + i % 2}" height="{2 + i % 2}" fill="#fff" opacity="{0.25 + (i % 4) * 0.12:.2f}"/>'
+        for i in range(50)
+    )
+    sun = '<rect x="752" y="612" width="104" height="104" rx="14" fill="#FFE3A3" opacity=".9"/>'
+    heights = [70, 120, 90, 160, 110, 60, 140, 190, 100, 80, 150, 120, 60, 100, 170, 130, 70, 110, 150, 90]
+    skyline = "".join(
+        f'<path d="M{i*82} 830V{830-h}h14v-9h16v9h20v-9h16v9h16V830Z" fill="#54408F" opacity=".72"/>'
+        for i, h in enumerate(heights)
+    )
+    c1 = [(0, 0, 0), (1, 0, 0), (2, 0, 0), (0, 1, 0), (1, 1, 0), (1, 0, 1)]
+    clouds = (
+        cloud(1530, 236, 26, c1) + cloud(800, 262, 13, c1[:5], "#7F8CD6")
+    )
+    islands = (
+        island(70, 760, 4, 30, "#4DB85C", tree(30, 752, 26, "#2F9E62") + tree(112, 770, 22, "#F2A03D"))
+        + island(1530, 752, 4, 30, "#4DB85C", tree(1566, 752, 26, "#2F9E62") + _iso_tower(1490, 756, 18, 3, 15, "#FFC93C"))
+    )
+    floor = "".join(
+        f'<rect x="{x}" y="806" width="26" height="12" rx="3" fill="#62CE70"/>' for x in range(12, 1600, 50)
+    ) + (
+        '<rect y="816" width="1600" height="84" fill="#3FA34D"/><rect y="816" width="1600" height="8" fill="#62CE70"/>'
+        '<path d="M0 858H1600M200 824V858M600 824V858M1000 824V858M1400 824V858M400 858V900M800 858V900M1200 858V900" stroke="#2F823C" stroke-width="4"/>'
+    )
+    svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">'
+        f'{sky}{stars}{sun}{skyline}{clouds}{islands}{floor}</svg>'
+    )
+    return base64.b64encode(svg.encode("utf-8")).decode("ascii")
+
+
+# ==============================================================================
+# GIAO DIỆN (CSS) — KHỐI GẠCH ĐẶC TRÊN NỀN TRỜI HOÀNG HÔN
+# ==============================================================================
+APP_CSS = """
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap');
+
+/* ---------- 1. Màu & chữ ---------- */
+:root {
+    --font-display: 'Baloo 2', 'Nunito', system-ui, sans-serif;
+    --font-body: 'Nunito', system-ui, sans-serif;
+    --font-num: 'Baloo 2', 'Nunito', system-ui, sans-serif;
+    --panel: #18214A;
+    --inset: #10183A;
+    --line: #34427F;
+    --edge: #0A1030;
+    --text: #F5F7FF;
+    --muted: #BAC4EA;
+    --gold: #FFC93C;
+    --gold-edge: #C68A00;
+    --ink: #2B1D00;
+}
+html, body, .stApp { font-family: var(--font-body); font-size: 16px; }
+.stApp, .stApp p, .stApp li, .stApp label { color: var(--text); font-family: var(--font-body); }
+.stApp {
+    background: #151D52 url("data:image/svg+xml;base64,__BG__") center bottom / cover no-repeat fixed !important;
+}
+[data-testid="stAppViewContainer"], [data-testid="stMain"] { background: transparent !important; }
+section[data-testid="stSidebar"], #MainMenu, footer, header { display: none !important; }
+.block-container { padding: 1.6rem 2rem 1.2rem !important; max-width: 1480px !important; }
+[data-testid="stMarkdownContainer"] { margin-bottom: 0 !important; }
+[data-testid="stMarkdownContainer"] > *:last-child { margin-bottom: 0 !important; }
+[data-testid="stHeaderActionElements"] { display: none !important; }
+[data-testid="stCaptionContainer"] { opacity: 1 !important; }
+[data-testid="stCaptionContainer"] p { color: var(--muted) !important; font-size: 0.9rem; }
+:focus-visible { outline: 3px solid var(--gold) !important; outline-offset: 2px; }
+
+/* Phần tử chỉ dùng làm dấu mốc hoặc rỗng thì không chiếm chỗ */
+[data-testid="stElementContainer"]:has(.glass-card-mark),
+[data-testid="stElementContainer"]:has(.next-tab-circle-marker),
+[data-testid="stElementContainer"]:has(.rf-radio-one-row),
+[data-testid="stElementContainer"]:has([data-testid="stMarkdownContainer"]:empty) { display: none !important; }
+
+/* ---------- 2. Khung nội dung: khối đặc, đáy dày như viên gạch ---------- */
+div[data-testid="stVerticalBlock"]:has(> div[data-testid="stElementContainer"] .glass-card-mark),
+.web-intro-box, .crm-kpi, .group-frame, .persona-card, .crm-topbar, .crm-footer {
+    background: var(--panel) !important;
+    border: 2px solid var(--line) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 6px 0 var(--edge) !important;
+}
+div[data-testid="stVerticalBlock"]:has(> div[data-testid="stElementContainer"] .glass-card-mark) { padding: 20px 22px 22px !important; gap: 12px !important; }
+
+/* ---------- 3. Thanh tên ứng dụng, có hàng núm gạch phía trên ---------- */
+.crm-topbar, .crm-footer {
+    position: relative; margin-top: 10px; padding: 12px 20px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+}
+.crm-topbar::before, .crm-footer::before {
+    content: ""; position: absolute; left: 22px; right: 22px; top: -11px; height: 9px;
+    background: repeating-linear-gradient(90deg, var(--line) 0 26px, transparent 26px 52px);
+}
+.crm-brand { display: flex; align-items: center; gap: 14px; }
+.crm-brand-title { font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; line-height: 1.2; }
+.crm-brand-sub { font-size: 0.92rem; color: var(--muted); }
+.crm-badges { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; font-size: 0.92rem; font-weight: 700; }
+.crm-pill { color: var(--muted); }
+.crm-pill-live { color: #7CE6A0; }
+.crm-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: #4ADE80; margin-right: 8px; }
+.crm-footer { margin-top: 26px; font-size: 0.92rem; color: var(--muted); }
+.crm-footer b { color: var(--text); }
+
+/* ---------- 4. Nút bấm: khối nổi, bấm thì lún xuống ---------- */
+.stButton button, .stDownloadButton button, .stFormSubmitButton button {
+    border-radius: 10px !important; border: 0 !important; min-height: 44px; padding: 0.45rem 0.8rem !important;
+    transition: transform 0.08s ease, box-shadow 0.08s ease !important;
+}
+.stButton button p, .stDownloadButton button p, .stFormSubmitButton button p {
+    font-family: var(--font-display) !important; font-size: 1rem !important; font-weight: 600 !important;
+    color: inherit !important; white-space: nowrap;
+}
+.stButton button[kind="secondary"] {
+    background: #2A3670 !important; color: var(--text) !important; box-shadow: 0 4px 0 var(--edge) !important;
+}
+.stButton button[kind="secondary"]:hover { background: #384791 !important; }
+.stButton button[kind="primary"], .stDownloadButton button, .stFormSubmitButton button {
+    background: var(--gold) !important; color: var(--ink) !important; box-shadow: 0 4px 0 var(--gold-edge) !important;
+}
+.stButton button[kind="primary"]:hover, .stDownloadButton button:hover, .stFormSubmitButton button:hover { background: #FFD766 !important; }
+.stButton button:active, .stDownloadButton button:active, .stFormSubmitButton button:active {
+    transform: translateY(4px); box-shadow: 0 0 0 transparent !important;
+}
+
+/* Nút tròn chuyển sang tab tiếp theo */
+.st-key-next_tab_top_btn .stButton button[kind], .st-key-next_tab_bottom_btn .stButton button[kind] {
+    width: 48px !important; height: 48px !important; min-width: 48px !important; padding: 0 !important; margin: 0 auto;
+    border-radius: 50% !important; font-size: 0 !important;
+    background: #F8FAFC url("data:image/png;base64,__NEXT__") center / 84% no-repeat !important;
+    box-shadow: 0 0 0 3px var(--gold), 0 6px 0 2px var(--gold-edge) !important;
+}
+.st-key-next_tab_top_btn button p, .st-key-next_tab_bottom_btn button p { display: none; }
+
+/* ---------- 5. Tab phụ (hỗ trợ cả Streamlit cũ và mới) ---------- */
+.stTabs [role="tablist"] { gap: 8px; border: 0 !important; background: transparent !important; padding-bottom: 6px; flex-wrap: wrap; }
+.stTabs [role="tab"] {
+    background: #2A3670 !important; border-radius: 10px !important; padding: 7px 16px !important; height: auto !important;
+    box-shadow: 0 4px 0 var(--edge);
+}
+.stTabs [role="tab"] p { font-family: var(--font-display); font-size: 1rem !important; font-weight: 600; color: var(--text) !important; }
+.stTabs [role="tab"][aria-selected="true"] { background: var(--gold) !important; box-shadow: 0 4px 0 var(--gold-edge); }
+.stTabs [role="tab"][aria-selected="true"] p { color: var(--ink) !important; }
+.react-aria-SelectionIndicator, .stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"] { display: none !important; }
+.stTabs [data-orientation="horizontal"]::after, .stTabs [data-orientation="horizontal"]::before { display: none !important; }
+
+/* ---------- 6. Ô nhập, chọn, tải file, bảng, biểu đồ ---------- */
+[data-testid="stTextInputRootElement"], [data-testid="stNumberInputContainer"],
+.stSelectbox [role="group"], .stSelectbox [data-baseweb="select"] > div {
+    background: var(--inset) !important; border: 2px solid var(--line) !important; border-radius: 10px !important;
+}
+.stTextInput input, .stNumberInput input, .stSelectbox input { background: transparent !important; color: var(--text) !important; font-family: var(--font-body); }
+.stTextInput input::placeholder { color: #93A0D0 !important; opacity: 1; }
+[data-testid="stWidgetLabel"] p { font-size: 0.94rem !important; font-weight: 700; }
+[data-testid="stFileUploaderDropzone"] { background: var(--inset) !important; border: 2px dashed #5A6BB5 !important; border-radius: 12px !important; }
+[data-testid="stExpander"] details { background: var(--inset); border: 2px solid var(--line) !important; border-radius: 12px !important; }
+[data-testid="stDataFrame"] { border-radius: 10px; overflow: hidden; }
+.stRadio [role="radiogroup"] { gap: 6px 18px; }
+
+/* ---------- 7. Phần mở đầu: chữ và tháp gạch đặt thẳng trên nền trời ---------- */
+.world-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 40px; align-items: center; padding: 26px 8px 22px; }
+.world-hero.is-section { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; padding: 4px 4px 12px; }
+.stApp h1.hero-h1 { font-family: var(--font-display); font-size: clamp(2.2rem, 4vw, 3.5rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.01em; margin: 0 0 14px; padding: 0; color: #fff; text-wrap: balance; }
+.stApp h2.banner-h2, .stApp .banner-h2 { font-family: var(--font-display); font-size: 1.95rem; font-weight: 700; line-height: 1.16; margin: 0 0 10px; padding: 0; color: #fff; text-wrap: balance; }
+.stApp .hero-p { font-size: 1.06rem; line-height: 1.6; margin: 0 0 16px; color: #E8ECFF; max-width: 60ch; }
+.hero-tags { display: flex; gap: 6px 20px; flex-wrap: wrap; }
+.hero-tag-item { font-weight: 700; font-size: 0.95rem; color: #fff; display: inline-flex; align-items: center; gap: 8px; }
+.hero-tag-item::before { content: ""; width: 12px; height: 9px; border-radius: 2px; background: var(--gold); box-shadow: 0 3px 0 var(--gold-edge); }
+.hero-art { text-align: center; }
+.brick-towers { width: 100%; max-height: 380px; display: block; }
+.is-section .brick-towers { max-height: 250px; }
+.bt-val { font-family: var(--font-num); font-size: 21px; font-weight: 800; fill: #fff; }
+.bt-lbl { font-family: var(--font-body); font-size: 15px; font-weight: 800; fill: #fff; }
+.stApp p.art-note { font-size: 0.92rem; color: #E8ECFF; margin: 4px 0 0; }
+
+/* ---------- 8. Giới thiệu ---------- */
+.web-intro-box { padding: 24px 26px; }
+.intro-top-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 30px; align-items: center; margin-bottom: 20px; }
+.stApp h2.intro-title { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; line-height: 1.22; margin: 0 0 10px; padding: 0; }
+.stApp .intro-text { font-size: 1rem; line-height: 1.65; color: #DCE2FA; margin: 0 0 10px; }
+.intro-art-wrap svg { max-width: none !important; }
+h2.intro-title { text-wrap: balance; }
+.intro-feat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding-top: 18px; border-top: 2px solid var(--line); }
+.intro-feat-card { display: flex; gap: 14px; align-items: flex-start; }
+.stApp .intro-feat-title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; margin: 0 0 2px; }
+.stApp .intro-feat-desc { font-size: 0.93rem; line-height: 1.5; color: var(--muted); margin: 0; }
+
+/* ---------- 9. Thẻ chỉ số ---------- */
+.kpi-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 8px; }
+.kpi-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 8px; }
+.crm-kpi { padding: 16px 18px; }
+.kpi-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.kpi-icon-box { width: 40px; height: 40px; border-radius: 9px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.kpi-label { font-size: 0.92rem; font-weight: 700; color: var(--muted); }
+.kpi-val { font-family: var(--font-num); font-size: clamp(1.45rem, 1.75vw, 1.9rem); font-weight: 700; line-height: 1.25; }
+.kpi-meta { font-size: 0.9rem; color: var(--muted); margin-top: 4px; overflow-wrap: anywhere; }
+.kpi-meta b { color: var(--text); }
+
+/* ---------- 10. Tiêu đề khung ---------- */
+.stApp .card-title, .gf-title, .rail-title { font-family: var(--font-display); font-size: 1.24rem; font-weight: 700; line-height: 1.28; margin: 0 0 2px; color: var(--text); }
+.stApp .card-sub, .gf-sub, .rail-sub { font-size: 0.94rem; line-height: 1.5; color: var(--muted); margin: 0 0 8px; }
+.card-head-art, .gf-header { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+.gf-header { margin-bottom: 16px; }
+.rail-title { margin-bottom: 8px; }
+
+/* ---------- 11. Hộp số liệu bên trong khung ---------- */
+.gf-stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.rail-stat-grid, .spot-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 4px 0 8px; }
+.seg-mini-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.gf-stat-box, .rail-stat-box, .spot-m, .seg-mini-box, .gf-seg-row, .rail-list-item, .strat-card, .seg-quick-box, .profile-box, .seg-drawer-banner, .empty-state-box {
+    background: var(--inset); border-radius: 10px; padding: 11px 13px;
+}
+.rail-stat-box { padding: 9px 10px; }
+.gf-stat-lbl, .rail-stat-lbl, .spot-m-lbl, .seg-mini-lbl { font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+.gf-stat-val, .rail-stat-val, .spot-m-val, .seg-mini-val { font-family: var(--font-num); font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
+.seg-mini-sub { font-size: 0.84rem; color: var(--muted); }
+
+/* ---------- 12. Dòng xếp hạng & phân khúc ---------- */
+.group-frame { padding: 20px 22px; height: 100%; }
+.gf-seg-row { margin-bottom: 10px; }
+.gf-seg-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+.gf-seg-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex-wrap: wrap; }
+.gf-seg-name { font-family: var(--font-display); font-size: 1.06rem; font-weight: 600; }
+.gf-rule-tag { font-size: 0.82rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.gf-seg-nums { font-family: var(--font-num); font-size: 1rem; font-weight: 600; }
+.gf-bar-track, .persona-bar-track { height: 10px; border-radius: 3px; background: #2A3670; overflow: hidden; margin: 7px 0; }
+.gf-bar-fill, .persona-bar-fill { height: 100%; border-radius: 3px; }
+.gf-seg-meta, .gf-foot-note { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 14px; font-size: 0.88rem; color: var(--muted); }
+.gf-seg-meta b, .gf-foot-note b { color: var(--text); }
+.gf-foot-note { padding-top: 4px; }
+.ov-rank-badge { font-family: var(--font-num); font-weight: 700; width: 30px; height: 30px; border-radius: 7px; display: flex; align-items: center; justify-content: center; }
+.seg-click-hint { color: var(--muted); font-size: 0.92rem; margin-top: 12px; }
+
+/* ---------- 13. Thẻ nhân vật phân khúc ---------- */
+.persona-card { padding: 13px 14px; }
+.persona-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.persona-pct { font-family: var(--font-num); font-size: 0.98rem; font-weight: 700; border-radius: 6px; padding: 1px 8px; }
+.persona-name { font-family: var(--font-display); font-size: 1rem; font-weight: 600; line-height: 1.2; min-height: 2.4em; display: flex; align-items: flex-end; }
+.persona-count { font-family: var(--font-num); font-size: 1.6rem; font-weight: 700; line-height: 1.25; }
+.persona-rf-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 8px; font-size: 0.84rem; color: var(--muted); }
+.persona-rf-row b { color: var(--text); }
+
+/* ---------- 14. Hồ sơ, chiến lược, danh sách ---------- */
+.rail-list-item { margin-bottom: 8px; }
+.rail-list-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 8px; }
+.rail-list-name { font-family: var(--font-display); font-weight: 600; }
+.rail-list-val { font-family: var(--font-num); font-weight: 700; color: var(--gold); }
+.rail-list-sub { font-size: 0.86rem; color: var(--muted); line-height: 1.45; }
+.strat-card { display: flex; gap: 14px; margin-bottom: 10px; }
+.strat-body { flex: 1; }
+.strat-head, .profile-top, .spot-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 6px; }
+.strat-name { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; }
+.strat-badge { font-size: 0.88rem; font-weight: 700; color: var(--muted); }
+.strat-desc, .spot-action { font-size: 0.95rem; line-height: 1.55; color: #DCE2FA; }
+.profile-box { padding: 16px 18px; }
+.profile-id, .seg-drawer-title { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; line-height: 1.3; }
+.seg-badge { font-weight: 800; font-size: 0.9rem; padding: 3px 11px; border-radius: 7px; color: #0B1028; }
+.seg-drawer-left { display: flex; align-items: center; gap: 14px; }
+.seg-drawer-sub { font-size: 0.95rem; color: var(--muted); }
+.meter-row { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 12px; }
+.meter-item { display: flex; align-items: center; gap: 9px; }
+.meter-lbl { font-size: 0.9rem; font-weight: 700; }
+.meter-dots { display: flex; gap: 4px; }
+.m-dot { width: 17px; height: 10px; border-radius: 3px; }
+.spot-top-list, .seg-prods { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 10px; }
+.spot-cust-pill, .seg-prod-chip { font-size: 0.9rem; font-weight: 600; margin-right: 12px; }
+.sample-pill { display: inline-block; font-family: var(--font-num); font-weight: 600; background: #2A3670; border-radius: 7px; padding: 2px 10px; margin: 4px 6px 0 0; }
+.export-cta { display: flex; align-items: center; gap: 16px; }
+.spot-card { padding-top: 14px; }
+.empty-state-box { display: flex; align-items: center; gap: 20px; padding: 18px 20px; }
+
+/* Ma trận quy tắc 5×5 và thanh so sánh Pareto ở cột bên */
+.rule-grid { display: grid; grid-template-columns: 16px repeat(5, 1fr); gap: 4px; font-size: 0.8rem; font-weight: 700; color: var(--muted); text-align: center; align-items: center; margin-bottom: 12px; }
+.rule-cell { aspect-ratio: 1.25; border-radius: 4px; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.26); }
+.legend-row { display: flex; align-items: baseline; gap: 8px; font-size: 0.88rem; font-weight: 700; line-height: 1.75; }
+.legend-row i { width: 12px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+.legend-row span { margin-left: auto; color: var(--muted); font-weight: 600; white-space: nowrap; }
+.stack-lbl { font-size: 0.88rem; font-weight: 700; color: var(--muted); margin: 6px 0 4px; }
+.stack-bar { display: flex; gap: 2px; height: 26px; }
+.stack-bar i { border-radius: 4px; box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.24); min-width: 3px; }
+
+/* ---------- 15. Màn hình nhỏ & người dùng tắt chuyển động ---------- */
+@media (max-width: 1100px) {
+    .world-hero, .world-hero.is-section, .intro-top-grid, .intro-feat-grid { grid-template-columns: 1fr; }
+    .kpi-grid-4, .seg-mini-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+    .block-container { padding: 1rem 0.8rem !important; }
+    .kpi-grid-3, .gf-stat-grid { grid-template-columns: 1fr; }
+    .kpi-val { font-size: 1.5rem; }
+    .empty-state-box, .export-cta { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+"""
+st.markdown(
+    "<style>" + APP_CSS.replace("__BG__", build_block_world_bg()).replace("__NEXT__", NEXT_TAB_ICON_B64) + "</style>",
+    unsafe_allow_html=True,
+)
 
 REQUIRED_BASE_COLS = {"InvoiceNo", "InvoiceDate", "Quantity", "UnitPrice", "CustomerID"}
 
 NAV_ITEMS = [
-    ("Tổng quan", "🏠 Tổng quan"),
-    ("Phân khúc RFM", "📊 Phân khúc RFM"),
-    ("Kiểm chứng & Chiến lược", "🎯 Kiểm chứng & Chiến lược"),
-    ("Tra cứu khách hàng", "🔍 Tra cứu khách hàng"),
-    ("Quản lý dữ liệu", "🗄️ Quản lý dữ liệu"),
+    ("Tổng quan", ":material/home: Tổng quan"),
+    ("Phân khúc RFM", ":material/grid_view: Phân khúc RFM"),
+    ("Kiểm chứng & Chiến lược", ":material/target: Kiểm chứng & Chiến lược"),
+    ("Tra cứu khách hàng", ":material/person_search: Tra cứu khách hàng"),
+    ("Quản lý dữ liệu", ":material/database: Quản lý dữ liệu"),
 ]
 
 # ==============================================================================
@@ -2923,9 +1543,9 @@ def glass_card():
 def style_dark_chart(fig, height=320, show_ygrid=True):
     fig.update_layout(
         template="plotly_dark",
-        paper_bgcolor="rgba(8, 15, 32, 0.40)",
-        plot_bgcolor="rgba(6, 12, 26, 0.34)",
-        font=dict(family="Lexend, Nunito, sans-serif", color="#FFFFFF", size=13.5),
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(family="Nunito, sans-serif", color="#FFFFFF", size=13.5),
         height=height,
         margin=dict(l=12, r=22, t=18, b=14),
         xaxis=dict(
@@ -2933,8 +1553,8 @@ def style_dark_chart(fig, height=320, show_ygrid=True):
             zeroline=False,
             automargin=True,
             linecolor="rgba(148, 163, 184, 0.32)",
-            tickfont=dict(color="#FFFFFF", size=12.5, family="Lexend, sans-serif"),
-            title_font=dict(color="#F8FAFC", size=13, family="Lexend, sans-serif"),
+            tickfont=dict(color="#FFFFFF", size=12.5, family="Nunito, sans-serif"),
+            title_font=dict(color="#F8FAFC", size=13, family="Nunito, sans-serif"),
         ),
         yaxis=dict(
             showgrid=show_ygrid,
@@ -2943,12 +1563,12 @@ def style_dark_chart(fig, height=320, show_ygrid=True):
             zeroline=False,
             automargin=True,
             linecolor="rgba(148, 163, 184, 0.32)",
-            tickfont=dict(color="#FFFFFF", size=12.5, family="Lexend, sans-serif"),
-            title_font=dict(color="#F8FAFC", size=13, family="Lexend, sans-serif"),
+            tickfont=dict(color="#FFFFFF", size=12.5, family="Nunito, sans-serif"),
+            title_font=dict(color="#F8FAFC", size=13, family="Nunito, sans-serif"),
         ),
         hoverlabel=dict(
-            bgcolor="#060B18",
-            bordercolor="#38BDF8",
+            bgcolor="#0A1030",
+            bordercolor="#FFC93C",
             font_color="#FFFFFF",
             font_family="Nunito, sans-serif",
             font_size=13.5,
@@ -2989,21 +1609,49 @@ def card_header_with_svg(svg_art, title, subtitle):
     )
 
 
-def section_banner_html(chip, title, desc, svg_art, tags=None):
-    tags_html = ""
-    if tags:
-        items = "".join(f'<span class="hero-tag-item">{t}</span>' for t in tags)
-        tags_html = f'<div class="hero-tags">{items}</div>'
+def section_banner_html(title, desc, svg_art, tags=None, note=""):
+    items = "".join(f'<span class="hero-tag-item">{t}</span>' for t in (tags or []))
     return (
-        f'<div class="crm-section-banner">'
-        f'<div class="hero-left">'
-        f'<div class="hero-chip">{chip}</div>'
+        f'<div class="world-hero is-section">'
+        f'<div>'
         f'<h2 class="banner-h2">{title}</h2>'
-        f'<p class="hero-p" style="margin-bottom:{12 if tags else 0}px;">{desc}</p>'
-        f'{tags_html}'
+        f'<p class="hero-p">{desc}</p>'
+        f'<div class="hero-tags">{items}</div>'
         f'</div>'
-        f'<div class="hero-right">{svg_art}</div>'
+        f'<div class="hero-art">{svg_art}<p class="art-note">{note}</p></div>'
         f'</div>'
+    )
+
+
+def rule_matrix_html():
+    """Bảng quy tắc gán nhãn 5×5 (hàng R, cột F) kèm chú giải."""
+    cells = "".join(
+        f'<span>{r}</span>' + "".join(
+            f'<div class="rule-cell" style="background:{ALL_SEG_COLORS[_segment_of_cell(r, f)]};" title="R={r}, F={f}: {_segment_of_cell(r, f)}"></div>'
+            for f in range(1, 6)
+        )
+        for r in range(5, 0, -1)
+    )
+    axis = "<span></span>" + "".join(f"<span>{f}</span>" for f in range(1, 6))
+    legend = "".join(
+        f'<div class="legend-row"><i style="background:{ALL_SEG_COLORS[s]};"></i>{s}</div>' for s in SEG_ORDER + ["Others"]
+    )
+    return f'<div class="rail-sub">Hàng là điểm R, cột là điểm F</div><div class="rule-grid">{cells}{axis}</div>{legend}'
+
+
+def share_compare_html(rows, label_a, label_b):
+    """Hai thanh xếp chồng: tỷ trọng khách hàng so với tỷ trọng doanh thu. rows = [(phân khúc, %a, %b)]"""
+    def bar(idx):
+        return "".join(
+            f'<i style="flex:{max(float(r[idx]), 0.1):.1f};background:{SEG_COLORS[r[0]]};" title="{r[0]}: {r[idx]:.1f}%"></i>' for r in rows
+        )
+    legend = "".join(
+        f'<div class="legend-row"><i style="background:{SEG_COLORS[s]};"></i>{s.split()[0] if s != "At Risk" else s}<span>{a:.0f}% / {b:.0f}%</span></div>'
+        for s, a, b in rows
+    )
+    return (
+        f'<div class="stack-lbl">{label_a}</div><div class="stack-bar">{bar(1)}</div>'
+        f'<div class="stack-lbl">{label_b}</div><div class="stack-bar" style="margin-bottom:10px;">{bar(2)}</div>{legend}'
     )
 
 
@@ -3024,7 +1672,6 @@ def render_web_intro_section(raw_rows: int, df_clean: pd.DataFrame):
         f'<div class="web-intro-box">'
         f'<div class="intro-top-grid">'
         f'<div>'
-        f'<div class="intro-kicker">✦ Giới thiệu nền tảng Web • RFM Enterprise CRM</div>'
         f'<h2 class="intro-title">Trợ lý phân tích hành vi khách hàng toàn diện cho Thương mại điện tử</h2>'
         f'<p class="intro-text">'
         f'<b>RFM Enterprise CRM</b> là hệ thống ứng dụng web do <b>Nhóm 07 (Khoa Kinh tế – HCM-UTE)</b> xây dựng trên nền tảng Python &amp; Streamlit, '
@@ -3035,15 +1682,8 @@ def render_web_intro_section(raw_rows: int, df_clean: pd.DataFrame):
         f'<b>{clean_cnt:,} dòng dữ liệu chuẩn</b> (<b>{uniq_kh:,} khách hàng định danh</b>), phân loại 5 phân khúc mục tiêu theo mô hình <b>Recency – Frequency – Monetary</b>, '
         f'kiểm chứng độ tin cậy sang Năm 2 và hỗ trợ ra quyết định Marketing ngay trên trình duyệt.'
         f'</p>'
-        f'<div class="intro-pills">'
-        f'<span class="intro-pill">🎯 Bộ phận Marketing &amp; CSKH</span>'
-        f'<span class="intro-pill">🛍️ Doanh nghiệp bán lẻ TMĐT</span>'
-        f'<span class="intro-pill">⚡ Tự động hóa 100% bằng Python</span>'
-        f'<span class="intro-pill">📊 Trực quan tương tác Plotly</span>'
-        f'</div>'
         f'</div>'
         f'<div class="intro-art-wrap">'
-        f'{INTRO_WEB_SVG}'
         f'{ROBLOX_SQUAD_BANNER_SVG}'
         f'</div>'
         f'</div>'
@@ -3150,7 +1790,7 @@ def render_segment_customer_explorer(
         h_left, h_right = st.columns([5.8, 1.1])
         with h_left:
             st.markdown(
-                f'<div class="seg-drawer-banner" style="border-left-color:{fg};">'
+                f'<div class="seg-drawer-banner">'
                 f'<div class="seg-drawer-left">'
                 f'{ico}'
                 f'<div>'
@@ -3280,7 +1920,7 @@ def render_segment_customer_explorer(
         st.write("")
         cid_choices = view_df["CustomerID"].astype(str).tolist()
         sel_c = st.selectbox(
-            f"🔍 Xem nhanh hồ sơ & lịch sử mua hàng của 1 khách hàng trong nhóm {seg_name}:",
+            f"Xem nhanh hồ sơ & lịch sử mua hàng của 1 khách hàng trong nhóm {seg_name}:",
             cid_choices,
             key=f"{key_prefix}_inspect_{seg_name}",
         )
@@ -3310,7 +1950,7 @@ def render_segment_customer_explorer(
             )
             y2_status_txt = f"Đã quay lại (£{cr['Y2_Monetary']:,.0f})" if cr["Returned_Y2"] == 1 else "Chưa quay lại Năm 2"
             st.markdown(
-                f'<div class="seg-quick-box" style="border-left:4px solid {fg};">'
+                f'<div class="seg-quick-box">'
                 f'<div class="profile-top" style="margin-bottom:6px;">'
                 f'<span class="profile-id" style="font-size:1.15rem;">Khách hàng #{sel_c} · {cr["QuocGia"]}</span>'
                 f'<span class="seg-badge" style="background:{fg};">{seg_name} · RFM {cr["RFM_Score"]}</span>'
@@ -3459,7 +2099,7 @@ def render_overview_market_product_frames(df_clean: pd.DataFrame):
         bar_w = min(100.0, max(6.0, float(r.DoanhThu) / max_c_rev * 100))
         rev_lbl = f"£{r.DoanhThu/1e6:,.2f}M" if r.DoanhThu >= 1e6 else f"£{r.DoanhThu/1e3:,.1f}K"
         country_rows.append(
-            f'<div class="gf-seg-row" style="border-left-color:{fg};">'
+            f'<div class="gf-seg-row">'
             f'<div class="gf-seg-top">'
             f'<div class="gf-seg-left">'
             f'<div class="ov-rank-badge" style="background:{fg}22;color:{fg};border:1px solid {fg}55;">#{idx+1}</div>'
@@ -3486,7 +2126,7 @@ def render_overview_market_product_frames(df_clean: pd.DataFrame):
         if len(short_name) > 34:
             short_name = short_name[:33].rstrip() + "…"
         product_rows.append(
-            f'<div class="gf-seg-row" style="border-left-color:{fg};">'
+            f'<div class="gf-seg-row">'
             f'<div class="gf-seg-top">'
             f'<div class="gf-seg-left">'
             f'<div class="ov-rank-badge" style="background:{fg}22;color:{fg};border:1px solid {fg}55;">#{idx+1}</div>'
@@ -3511,7 +2151,6 @@ def render_overview_market_product_frames(df_clean: pd.DataFrame):
             f'<div class="gf-header">'
             f'{ROBLOX_MARKET_SVG}'
             f'<div>'
-            f'<div class="gf-kicker" style="color:#38BDF8;">BỨC TRANH THỊ TRƯỜNG &amp; QUỐC GIA</div>'
             f'<div class="gf-title">Phân bổ Doanh thu theo Thị trường</div>'
             f'<div class="gf-sub">Quy mô phủ sóng toàn cầu và Top 4 quốc gia đóng góp doanh thu lớn nhất</div>'
             f'</div>'
@@ -3524,7 +2163,7 @@ def render_overview_market_product_frames(df_clean: pd.DataFrame):
             f'{country_html}'
             f'<div class="gf-foot-note">'
             f'<span>Phủ sóng <b>{ov["n_countries"]} quốc gia</b> · Chi tiêu TB/KH: <b>£{avg_rev_per_kh:,.0f}</b></span>'
-            f'<span style="color:#7DD3FC;">🌍 Dữ liệu giao dịch thực tế</span>'
+            f'<span style="color:#7DD3FC;">Dữ liệu giao dịch thực tế</span>'
             f'</div>'
             f'</div>',
             unsafe_allow_html=True,
@@ -3536,7 +2175,6 @@ def render_overview_market_product_frames(df_clean: pd.DataFrame):
             f'<div class="gf-header">'
             f'{ROBLOX_SHOP_SVG}'
             f'<div>'
-            f'<div class="gf-kicker" style="color:#A5B4FC;">DANH MỤC SẢN PHẨM &amp; NHỊP ĐỘ BÁN LẺ</div>'
             f'<div class="gf-title">Sản phẩm Chủ lực &amp; Sức mua Hệ thống</div>'
             f'<div class="gf-sub">Top 4 mã hàng mang lại doanh thu cao nhất cùng nhịp độ giao dịch cao điểm</div>'
             f'</div>'
@@ -3549,7 +2187,7 @@ def render_overview_market_product_frames(df_clean: pd.DataFrame):
             f'{product_html}'
             f'<div class="gf-foot-note">'
             f'<span>Ngày cao điểm: <b>{ov["peak_day"]}</b> · Khung giờ vàng: <b>{ov["peak_hour"]:02d}:00</b></span>'
-            f'<span style="color:#A7F3D0;">📦 Sức mua sỉ &amp; lẻ ổn định</span>'
+            f'<span style="color:#A7F3D0;">Sức mua sỉ &amp; lẻ ổn định</span>'
             f'</div>'
             f'</div>',
             unsafe_allow_html=True,
@@ -3602,7 +2240,7 @@ def render_dual_customer_group_frames(rfm_df: pd.DataFrame, val_df: pd.DataFrame
                 right_stat = f"{int(srow['So_KH']):,} KH · <span style='color:{fg};'>Mua lại {vrow['Ty_Le_Mua_Lai']:.1f}%</span>"
 
             rows_html.append(
-                f'<div class="gf-seg-row" style="border-left-color:{fg};">'
+                f'<div class="gf-seg-row">'
                 f'<div class="gf-seg-top">'
                 f'<div class="gf-seg-left">'
                 f'{ico}'
@@ -3627,7 +2265,6 @@ def render_dual_customer_group_frames(rfm_df: pd.DataFrame, val_df: pd.DataFrame
             f'<div class="gf-header">'
             f'{GROUP_GROWTH_SVG}'
             f'<div>'
-            f'<div class="gf-kicker" style="color:#38BDF8;">NHÓM TĂNG TRƯỞNG &amp; CỐT LÕI</div>'
             f'<div class="gf-title">Khách hàng Giá trị cao &amp; Tiềm năng</div>'
             f'<div class="gf-sub">Tập trung Champions, Loyal Customers và Potential Loyalists — động lực doanh thu chính</div>'
             f'</div>'
@@ -3640,7 +2277,7 @@ def render_dual_customer_group_frames(rfm_df: pd.DataFrame, val_df: pd.DataFrame
             f'{_build_seg_rows(growth_segs, bar_mode="rev")}'
             f'<div class="gf-foot-note">'
             f'<span>Tổng giá trị đóng góp Năm 1: <b>£{g_dt/1e6:,.2f}M</b></span>'
-            f'<span style="color:#6EE7B7;">✦ Ưu tiên giữ chân VIP &amp; nâng hạng</span>'
+            f'<span style="color:#6EE7B7;">Ưu tiên giữ chân VIP &amp; nâng hạng</span>'
             f'</div>'
             f'</div>',
             unsafe_allow_html=True,
@@ -3652,7 +2289,6 @@ def render_dual_customer_group_frames(rfm_df: pd.DataFrame, val_df: pd.DataFrame
             f'<div class="gf-header">'
             f'{GROUP_RISK_SVG}'
             f'<div>'
-            f'<div class="gf-kicker" style="color:#FBBF24;">CẢNH BÁO RỦI RO &amp; TÁI KÍCH HOẠT</div>'
             f'<div class="gf-title">Khách hàng Giảm tương tác &amp; Rời bỏ</div>'
             f'<div class="gf-sub">Theo dõi nhóm At Risk (cần cứu sớm) và Lost Customers (tối ưu chi phí tiếp thị)</div>'
             f'</div>'
@@ -3663,7 +2299,7 @@ def render_dual_customer_group_frames(rfm_df: pd.DataFrame, val_df: pd.DataFrame
             f'<div class="gf-stat-box"><div class="gf-stat-lbl">Mua lại Năm 2</div><div class="gf-stat-val" style="color:#FDA4AF;">{r_ret:.1f}%</div></div>'
             f'</div>'
             f'{_build_seg_rows(risk_segs, bar_mode="ret")}'
-            f'<div class="gf-seg-row" style="border-left-color:#64748B;">'
+            f'<div class="gf-seg-row">'
             f'<div class="gf-seg-top">'
             f'<div class="gf-seg-left">'
             f'{ROBLOX_SEG_AVATARS["Others"]}'
@@ -3679,7 +2315,7 @@ def render_dual_customer_group_frames(rfm_df: pd.DataFrame, val_df: pd.DataFrame
             f'</div>'
             f'<div class="gf-foot-note">'
             f'<span>Doanh thu cần bảo vệ (At Risk + Lost): <b>£{r_dt/1e6:,.2f}M</b></span>'
-            f'<span style="color:#FDE68A;">⚡ Cảnh báo sớm theo chu kỳ mua</span>'
+            f'<span style="color:#FDE68A;">Cảnh báo sớm theo chu kỳ mua</span>'
             f'</div>'
             f'</div>',
             unsafe_allow_html=True,
@@ -3689,7 +2325,7 @@ def render_dual_customer_group_frames(rfm_df: pd.DataFrame, val_df: pd.DataFrame
         st.session_state[state_key] = None
 
     with col_left:
-        st.markdown('<div class="seg-click-hint">👆 Bấm vào phân khúc bên dưới để mở danh sách khách hàng:</div>', unsafe_allow_html=True)
+        st.markdown('<div class="seg-click-hint">Bấm vào phân khúc bên dưới để mở danh sách khách hàng:</div>', unsafe_allow_html=True)
         gb1, gb2, gb3 = st.columns(3)
         for btn_col, seg in zip((gb1, gb2, gb3), growth_segs):
             is_act = st.session_state.get(state_key) == seg
@@ -3699,7 +2335,7 @@ def render_dual_customer_group_frames(rfm_df: pd.DataFrame, val_df: pd.DataFrame
                 st.rerun()
 
     with col_right:
-        st.markdown('<div class="seg-click-hint">👆 Bấm vào phân khúc bên dưới để mở danh sách khách hàng:</div>', unsafe_allow_html=True)
+        st.markdown('<div class="seg-click-hint">Bấm vào phân khúc bên dưới để mở danh sách khách hàng:</div>', unsafe_allow_html=True)
         rb1, rb2, rb3 = st.columns(3)
         for btn_col, seg in zip((rb1, rb2, rb3), ["At Risk", "Lost Customers", "Others"]):
             is_act = st.session_state.get(state_key) == seg
@@ -3749,7 +2385,7 @@ def render_segment_spotlight_card(seg_name: str, summary_df: pd.DataFrame, val_s
         f'</div>'
         f'<div class="gf-stat-lbl" style="margin-bottom:2px;">Top 3 khách hàng tiêu biểu trong nhóm:</div>'
         f'<div class="spot-top-list">{top_pills}</div>'
-        f'<div class="spot-action" style="border-left-color:{fg};"><b style="color:#F8FAFC;">Hành động khuyến nghị:</b> {STRATEGIES.get(seg_name, "")}</div>'
+        f'<div class="spot-action"><b style="color:#F8FAFC;">Hành động khuyến nghị:</b> {STRATEGIES.get(seg_name, "")}</div>'
         f'</div>',
         unsafe_allow_html=True,
     )
@@ -3841,8 +2477,8 @@ st.markdown(
     f'<div class="crm-topbar">'
     f'<div class="crm-brand">'
     f'{BRAND_LOGO_SVG}'
-    f'<div><div class="crm-brand-title">RFM Enterprise CRM <span class="crm-ver-tag">PRO</span></div>'
-    f'<div class="crm-brand-sub">Nền tảng Phân tích &amp; Phân khúc Khách hàng Tự động • Nhóm 07 · HCM-UTE</div></div>'
+    f'<div><div class="crm-brand-title">RFM Enterprise CRM</div>'
+    f'<div class="crm-brand-sub">Phân tích và phân khúc khách hàng tự động</div></div>'
     f'</div>'
     f'<div class="crm-badges">'
     f'<span class="crm-pill crm-pill-live"><span class="crm-dot"></span>{status_txt}</span>'
@@ -3857,7 +2493,7 @@ cur_page_idx = page_keys.index(st.session_state["selected_page"]) if st.session_
 next_page_idx = (cur_page_idx + 1) % len(NAV_ITEMS)
 next_page_key, next_page_label = NAV_ITEMS[next_page_idx]
 
-nav_cols = st.columns([0.95, 1.15, 1.48, 1.28, 1.12, 0.42], vertical_alignment="center")
+nav_cols = st.columns([0.95, 1.15, 1.6, 1.4, 1.2, 0.42], vertical_alignment="center")
 for ncol, (page_key, page_label) in zip(nav_cols[:5], NAV_ITEMS):
     is_cur = st.session_state["selected_page"] == page_key
     if ncol.button(page_label, key=f"topnav_{page_key}", use_container_width=True, type="primary" if is_cur else "secondary"):
@@ -3891,7 +2527,7 @@ if df_clean is None and load_error is None and selected_page != "Quản lý dữ
             f'<div class="empty-state-box" style="margin-top:0;margin-bottom:14px;">'
             f'{UPLOAD_WELCOME_SVG}'
             f'<div>'
-            f'<div class="hero-chip" style="margin-bottom:6px;">DATA INGESTION READY</div>'
+            f''
             f'<div class="banner-h2" style="font-size:1.3rem;">Chào mừng đến với RFM Enterprise CRM</div>'
             f'<p class="hero-p" style="margin:0;">Chưa tìm thấy tệp dữ liệu mặc định trên server. Hãy kéo thả tệp <b>online_retail_II.csv.zip</b> (hoặc <b>.csv / .xlsx</b>) bên dưới để tự động làm sạch và phân khúc RFM.</p>'
             f'</div>'
@@ -3922,40 +2558,42 @@ if df_clean is not None and load_error is None:
 # TAB 1: TỔNG QUAN (GIỮ NGUYÊN BỐ CỤC FULL-WIDTH ĐẸP RỘNG RÃI, KHÔNG CHIA BƯỚC)
 # ==============================================================================
 if selected_page == "Tổng quan":
-    st.markdown(
-        f'<div class="side-deco side-deco-left">{SIDE_DECO_LEFT_SVG}</div>'
-        f'<div class="side-deco side-deco-right">{SIDE_DECO_RIGHT_SVG}</div>',
-        unsafe_allow_html=True,
+    seg_share = _safe_summary_5_segments(rfm_df)
+    hero_towers = brick_towers_svg(
+        [
+            (SEG_BTN_SHORT[r.Segment].split(": ")[-1], r.Ty_Trong_DT, f"{r.Ty_Trong_DT:.1f}%", SEG_COLORS[r.Segment])
+            for r in seg_share.itertuples()
+        ],
+        unit=5,
+        alt="Tỷ trọng doanh thu Năm 1 của 5 phân khúc",
     )
-
     st.markdown(
-        f'<div class="crm-hero-dual">'
-        f'<div class="hero-side-art">{ROBLOX_HERO_LEFT_SVG}</div>'
-        f'<div class="hero-center-col">'
-        f'<div class="hero-chip">✦ Customer Intelligence Platform • Level 3</div>'
-        f'<h1 class="hero-h1">Hệ thống Tự động <span class="grad-text">Phân khúc Khách hàng RFM</span></h1>'
-        f'<p class="hero-p" style="text-align:center;">Chuyển hóa hơn 1 triệu dòng giao dịch bán lẻ thô từ <b>Online Retail II</b> thành chân dung 5 nhóm khách hàng mục tiêu, kiểm chứng thực nghiệm sang Năm 2 và tối ưu ngân sách giữ chân khách hàng.</p>'
-        f'<div class="hero-center-tags">'
-        f'<span class="hero-tag-item">✓ Làm sạch tự động</span>'
-        f'<span class="hero-tag-item">✓ Phân vị RFM 1–5</span>'
-        f'<span class="hero-tag-item">✓ Kiểm chứng Năm 1 → Năm 2</span>'
-        f'<span class="hero-tag-item">✓ Báo cáo Excel 4 Sheet</span>'
+        f'<div class="world-hero">'
+        f'<div>'
+        f'<h1 class="hero-h1">Hệ thống tự động phân khúc khách hàng RFM</h1>'
+        f'<p class="hero-p">Biến {max(raw_rows, 1):,} dòng giao dịch bán lẻ của <b>Online Retail II</b> thành chân dung 5 nhóm khách hàng, kiểm chứng lại bằng dữ liệu Năm 2 và gợi ý cách phân bổ ngân sách giữ chân.</p>'
+        f'<div class="hero-tags">'
+        f'<span class="hero-tag-item">Làm sạch tự động</span>'
+        f'<span class="hero-tag-item">Chấm điểm RFM 1–5</span>'
+        f'<span class="hero-tag-item">Kiểm chứng Năm 1 sang Năm 2</span>'
+        f'<span class="hero-tag-item">Báo cáo Excel 4 sheet</span>'
         f'</div>'
         f'</div>'
-        f'<div class="hero-side-art">{ROBLOX_HERO_RIGHT_SVG}</div>'
+        f'<div class="hero-art">{hero_towers}<p class="art-note">Tỷ trọng doanh thu Năm 1. Mỗi viên gạch tương ứng khoảng 5%.</p></div>'
         f'</div>',
         unsafe_allow_html=True,
     )
-
-    render_web_intro_section(raw_rows, df_clean)
 
     avg_order = df_clean.groupby("InvoiceNo")["TotalPrice"].sum().mean() if df_clean["InvoiceNo"].nunique() > 0 else 0.0
     render_kpi_grid([
         kpi_card_html("Dòng dữ liệu sạch", f"{len(df_clean):,}", f"Giữ lại <b>{len(df_clean)/max(raw_rows,1)*100:.1f}%</b> từ {max(raw_rows,1):,} gốc", "data", "#60A5FA", "rgba(59,130,246,0.16)"),
         kpi_card_html("Khách hàng định danh", f"{df_clean['CustomerID'].nunique():,}", f"Trên <b>{df_clean['InvoiceNo'].nunique():,}</b> hóa đơn hợp lệ", "users", "#38BDF8", "rgba(56,189,248,0.16)"),
         kpi_card_html("Tổng doanh thu sạch", f"£{df_clean['TotalPrice'].sum()/1e6:,.2f}M", f"Trung bình <b>£{avg_order:,.0f}</b> / hóa đơn", "revenue", "#34D399", "rgba(16,185,129,0.16)"),
-        kpi_card_html("Phạm vi thị trường", f"{df_clean['Country'].nunique()} quốc gia", "Giai đoạn <b>12/2009 – 12/2011</b>", "globe", "#FBBF24", "rgba(245,158,11,0.16)"),
+        kpi_card_html("Phạm vi thị trường", f"{df_clean['Country'].nunique()} quốc gia", f"Từ <b>{df_clean['InvoiceDate'].min():%m/%Y}</b> đến <b>{df_clean['InvoiceDate'].max():%m/%Y}</b>", "globe", "#FBBF24", "rgba(245,158,11,0.16)"),
     ])
+
+    render_web_intro_section(raw_rows, df_clean)
+    st.write("")
 
     ov_data = render_overview_market_product_frames(df_clean)
 
@@ -3963,7 +2601,7 @@ if selected_page == "Tổng quan":
     left, right = st.columns([1.25, 1])
     with left:
         with glass_card():
-            card_header_with_svg(FUNNEL_ART_SVG, "Phễu làm sạch dữ liệu tự động", "Số dòng giao dịch còn lại sau từng quy tắc lọc nhiễu trong data_cleaning.py")
+            card_header_with_svg(FUNNEL_ART_SVG, "Phễu làm sạch dữ liệu tự động", "Số dòng còn lại sau từng bước lọc")
             funnel_palette = [
                 "#1D4ED8", "#2563EB", "#3B82F6", "#0284C7",
                 "#0EA5E9", "#06B6D4", "#14B8A6", "#10B981", "#22C55E", "#34D399",
@@ -3974,10 +2612,10 @@ if selected_page == "Tổng quan":
                     x=log_df["Số dòng còn lại"],
                     textposition="inside",
                     textinfo="value+percent initial",
-                    textfont=dict(color="#FFFFFF", size=13, family="Lexend, sans-serif"),
+                    textfont=dict(color="#FFFFFF", size=13, family="Nunito, sans-serif"),
                     connector=dict(
                         line=dict(color="rgba(125, 211, 252, 0.35)", width=1.4),
-                        fillcolor="rgba(15, 23, 42, 0.65)",
+                        fillcolor="rgba(16, 24, 58, 0.9)",
                     ),
                     marker=dict(color=[funnel_palette[i % len(funnel_palette)] for i in range(len(log_df))]),
                     hovertemplate="<b>%{y}</b><br>Còn lại: %{x:,.0f} dòng<extra></extra>",
@@ -3985,12 +2623,12 @@ if selected_page == "Tổng quan":
             )
             fig_funnel = style_dark_chart(fig_funnel, height=365, show_ygrid=False)
             fig_funnel.update_layout(margin=dict(l=16, r=18, t=14, b=14))
-            fig_funnel.update_yaxes(automargin=True, tickfont=dict(color="#FFFFFF", size=12.5, family="Lexend, sans-serif"))
+            fig_funnel.update_yaxes(automargin=True, tickfont=dict(color="#FFFFFF", size=12.5, family="Nunito, sans-serif"))
             st.plotly_chart(fig_funnel, use_container_width=True)
 
     with right:
         with glass_card():
-            card_header_with_svg(WEEKDAY_PULSE_SVG, "Nhịp độ giao dịch theo thứ trong tuần", "Doanh thu sạch (£) phân bổ từ Thứ 2 đến Chủ nhật — phản ánh hành vi bán sỉ & lẻ")
+            card_header_with_svg(WEEKDAY_PULSE_SVG, "Nhịp độ giao dịch theo thứ trong tuần", "Doanh thu sạch (£) từ Thứ 2 đến Chủ nhật")
             wk_df = ov_data["weekday_rev"].copy()
             wk_df["DoanhThuM"] = (wk_df["DoanhThu"] / 1e6).round(2)
             bar_colors = ["#38BDF8" if d != ov_data["peak_day"] else "#34D399" for d in wk_df["Thu"]]
@@ -4001,7 +2639,7 @@ if selected_page == "Tổng quan":
                     marker=dict(color=bar_colors, line=dict(width=0)),
                     text=wk_df["DoanhThuM"].map(lambda v: f"£{v:.2f}M" if v >= 0.1 else f"£{v*1000:.0f}K"),
                     textposition="outside",
-                    textfont=dict(color="#FFFFFF", size=12.5, family="Lexend, sans-serif"),
+                    textfont=dict(color="#FFFFFF", size=12.5, family="Nunito, sans-serif"),
                     customdata=wk_df["SoHD"],
                     hovertemplate="<b>%{x}</b><br>Doanh thu: £%{y:,.0f}<br>Số hóa đơn: %{customdata:,}<extra></extra>",
                 )
@@ -4027,16 +2665,16 @@ if selected_page == "Tổng quan":
     with glass_card():
         card_header("Khám phá nhanh các phân hệ chuyên sâu", "Chuyển nhanh sang từng phân hệ phân tích RFM, kiểm chứng Năm 2, tra cứu hồ sơ 360° hoặc quản lý tập dữ liệu")
         ql1, ql2, ql3, ql4 = st.columns(4)
-        if ql1.button("📊 Mở Phân khúc RFM ›", key="ov_ql_rfm", use_container_width=True, type="secondary"):
+        if ql1.button("Mở Phân khúc RFM", key="ov_ql_rfm", use_container_width=True, type="secondary"):
             st.session_state["selected_page"] = "Phân khúc RFM"
             st.rerun()
-        if ql2.button("🎯 Mở Kiểm chứng & Chiến lược ›", key="ov_ql_val", use_container_width=True, type="secondary"):
+        if ql2.button("Mở Kiểm chứng & Chiến lược", key="ov_ql_val", use_container_width=True, type="secondary"):
             st.session_state["selected_page"] = "Kiểm chứng & Chiến lược"
             st.rerun()
-        if ql3.button("🔍 Mở Tra cứu Khách hàng ›", key="ov_ql_crm", use_container_width=True, type="secondary"):
+        if ql3.button("Mở Tra cứu khách hàng", key="ov_ql_crm", use_container_width=True, type="secondary"):
             st.session_state["selected_page"] = "Tra cứu khách hàng"
             st.rerun()
-        if ql4.button("🗄️ Mở Quản lý Dữ liệu ›", key="ov_ql_data", use_container_width=True, type="secondary"):
+        if ql4.button("Mở Quản lý dữ liệu", key="ov_ql_data", use_container_width=True, type="secondary"):
             st.session_state["selected_page"] = "Quản lý dữ liệu"
             st.rerun()
 
@@ -4073,14 +2711,14 @@ elif selected_page == "Phân khúc RFM":
     if "tab2_active_seg" not in st.session_state:
         st.session_state["tab2_active_seg"] = None
 
-    col_l, col_c, col_r = st.columns([1.0, 3.85, 1.05], gap="medium")
+    col_l, col_c, col_r = st.columns([1.12, 3.6, 1.12], gap="medium")
 
     with col_l:
         with glass_card():
-            st.markdown('<div class="rail-kicker">CƠ SỞ MÔ HÌNH</div><div class="rail-title">3 Trụ cột RFM</div>', unsafe_allow_html=True)
+            st.markdown('<div class="rail-title">3 Trụ cột RFM</div>', unsafe_allow_html=True)
             st.markdown(ROBLOX_RFM_BASEPLATE_SVG, unsafe_allow_html=True)
             st.write("")
-            st.markdown('<div class="rail-kicker">CHỌN NHANH PHÂN KHÚC</div><div class="rail-sub">Bấm vào nhóm để xem danh sách KH chi tiết ở phần giữa.</div>', unsafe_allow_html=True)
+            st.markdown('<div class="rail-title">Chọn nhanh phân khúc</div><div class="rail-sub">Bấm vào nhóm để xem danh sách KH chi tiết ở phần giữa.</div>', unsafe_allow_html=True)
             for seg in SEG_ORDER + ["Others"]:
                 is_act = st.session_state.get("tab2_active_seg") == seg
                 lbl = f"✓ {SEG_BTN_SHORT[seg]}" if is_act else SEG_BTN_SHORT[seg]
@@ -4090,29 +2728,20 @@ elif selected_page == "Phân khúc RFM":
 
         st.write("")
         with glass_card():
-            st.markdown('<div class="rail-kicker">QUY TẮC GÁN NHÃN</div><div class="rail-title">Bản đồ Ma trận 5×5</div>', unsafe_allow_html=True)
-            st.markdown(MATRIX_MINI_SVG, unsafe_allow_html=True)
+            st.markdown('<div class="rail-title">Bản đồ Ma trận 5×5</div>', unsafe_allow_html=True)
+            st.markdown(rule_matrix_html(), unsafe_allow_html=True)
 
     with col_r:
-        champ_s = summary[summary["Segment"] == "Champions"].iloc[0]
-        lost_s = summary[summary["Segment"] == "Lost Customers"].iloc[0]
         with glass_card():
-            st.markdown('<div class="rail-kicker">TÂM ĐIỂM DOANH THU</div><div class="rail-title">Hiệu ứng Pareto</div>', unsafe_allow_html=True)
-            st.markdown(PARETO_MINI_SVG, unsafe_allow_html=True)
-            st.write("")
+            st.markdown('<div class="rail-title">Hiệu ứng Pareto</div>', unsafe_allow_html=True)
             st.markdown(
-                f'<div class="rail-stat-grid">'
-                f'<div class="rail-stat-box"><div class="rail-stat-lbl">VIP (% KH)</div><div class="rail-stat-val" style="color:#60A5FA;">{champ_s["Ty_Trong_KH"]:.1f}%</div></div>'
-                f'<div class="rail-stat-box"><div class="rail-stat-lbl">VIP (% DT)</div><div class="rail-stat-val" style="color:#5EEAD4;">{champ_s["Ty_Trong_DT"]:.1f}%</div></div>'
-                f'<div class="rail-stat-box"><div class="rail-stat-lbl">Lost (% KH)</div><div class="rail-stat-val" style="color:#FB7185;">{lost_s["Ty_Trong_KH"]:.1f}%</div></div>'
-                f'<div class="rail-stat-box"><div class="rail-stat-lbl">Lost (% DT)</div><div class="rail-stat-val" style="color:#FBBF24;">{lost_s["Ty_Trong_DT"]:.1f}%</div></div>'
-                f'</div>',
+                share_compare_html([(r.Segment, r.Ty_Trong_KH, r.Ty_Trong_DT) for r in summary.itertuples()], "Tỷ trọng khách hàng", "Tỷ trọng doanh thu"),
                 unsafe_allow_html=True,
             )
 
         st.write("")
         with glass_card():
-            st.markdown('<div class="rail-kicker">XUẤT DANH SÁCH</div><div class="rail-title">Tải CSV theo nhóm</div>', unsafe_allow_html=True)
+            st.markdown('<div class="rail-title">Tải CSV theo nhóm</div>', unsafe_allow_html=True)
             selected_seg = st.selectbox("Chọn phân khúc:", SEG_ORDER, key="t2_right_csv_sel")
             filtered = rfm_df[rfm_df["Segment"] == selected_seg].sort_values("Monetary", ascending=False)
             if filtered.empty:
@@ -4130,16 +2759,16 @@ elif selected_page == "Phân khúc RFM":
 
         st.write("")
         with glass_card():
-            st.markdown(INSIGHT_SPARK_SVG, unsafe_allow_html=True)
+            st.markdown('<div class="rail-title">Gợi ý khai thác</div><div class="rail-sub">Bấm vào một phân khúc bất kỳ để mở danh sách khách hàng, lọc theo quốc gia và tải CSV.</div>', unsafe_allow_html=True)
 
     with col_c:
         st.markdown(
             section_banner_html(
-                "RFM SEGMENTATION ENGINE",
-                "Phân khúc Khách hàng Năm 1 theo Ma trận <span style=\"white-space:nowrap;\">R&nbsp;×&nbsp;F</span>",
-                "Chấm điểm phân vị 5 mức (1–5) cho Recency, Frequency, Monetary và phân loại tự động vào 5 nhóm chân dung mục tiêu phục vụ chiến dịch Marketing cá nhân hóa.",
-                SEGMENT_BANNER_SVG,
-                tags=["Ma trận phân vị 5×5", "So sánh đa chỉ số R-F-M", "Bấm xem danh sách KH từng nhóm"],
+                "Phân khúc khách hàng Năm 1 theo ma trận <span style=\"white-space:nowrap;\">R&nbsp;×&nbsp;F</span>",
+                "Mỗi khách được chấm điểm 1–5 cho Recency, Frequency, Monetary rồi tự động xếp vào 5 nhóm để chạy chiến dịch riêng.",
+                brick_city_svg(rfm_df),
+                tags=["Ma trận phân vị 5×5", "So sánh R, F, M"],
+                note="Tháp càng cao, càng nhiều khách ở cặp điểm đó",
             ),
             unsafe_allow_html=True,
         )
@@ -4166,7 +2795,7 @@ elif selected_page == "Phân khúc RFM":
                 f'</div>',
                 unsafe_allow_html=True,
             )
-            btn_lbl = "✓ Đang xem" if is_act else "Xem KH ›"
+            btn_lbl = "✓ Đang xem" if is_act else "Xem khách hàng"
             if col_box.button(btn_lbl, key=f"t2_persona_btn_{row.Segment}", use_container_width=True, type="primary" if is_act else "secondary"):
                 _toggle_segment_state("tab2_active_seg", row.Segment)
                 st.rerun()
@@ -4184,26 +2813,26 @@ elif selected_page == "Phân khúc RFM":
         b_left, b_right = st.columns([1.04, 1], vertical_alignment="top")
         with b_left:
             with glass_card():
-                card_header("Ma trận mật độ khách hàng (<span style=\"white-space:nowrap;\">R&nbsp;×&nbsp;F</span>)", "Mật độ theo điểm Recency (dọc) và Frequency (ngang)")
+                card_header("Ma trận mật độ khách hàng (<span style=\"white-space:nowrap;\">R&nbsp;×&nbsp;F</span>)", "Số khách theo điểm R (dọc) và F (ngang)")
                 heat = rfm_df.pivot_table(index="R_Score", columns="F_Score", values="CustomerID", aggfunc="count", fill_value=0).sort_index(ascending=False)
                 fig_heat = px.imshow(
-                    heat, text_auto=True,
-                    color_continuous_scale=["#0B1224", "#1E3A8A", "#2563EB", "#38BDF8"],
+                    heat, text_auto=True, aspect="auto",
+                    color_continuous_scale=["#10183A", "#24449C", "#2563EB", "#3B82F6"],
                     labels=dict(x="Điểm F", y="Điểm R", color="Số KH"),
                 )
                 fig_heat.update_traces(
-                    textfont=dict(color="#FFFFFF", size=12.5, family="Lexend, sans-serif"),
+                    textfont=dict(color="#FFFFFF", size=12.5, family="Nunito, sans-serif"),
                     hovertemplate="R=%{y} · F=%{x}<br>Số lượng: <b>%{z:,} KH</b><extra></extra>",
                 )
                 fig_heat.update_layout(coloraxis_showscale=False)
                 fig_heat = style_dark_chart(fig_heat, height=330, show_ygrid=False)
                 fig_heat.update_xaxes(dtick=1, tickmode="linear", side="bottom")
-                fig_heat.update_yaxes(dtick=1, tickmode="linear")
+                fig_heat.update_yaxes(dtick=1, tickmode="linear", autorange=True)  # R = 5 nằm trên cùng
                 st.plotly_chart(fig_heat, use_container_width=True)
 
         with b_right:
             with glass_card():
-                card_header("So sánh chỉ số 5 phân khúc", "Chọn tiêu chí trên 1 hàng để đối chiếu R, F, M trực tiếp")
+                card_header("So sánh chỉ số 5 phân khúc", "Chọn tiêu chí để đối chiếu các nhóm")
                 st.markdown('<div class="rf-radio-one-row"></div>', unsafe_allow_html=True)
                 metric_choice = st.radio(
                     "Tiêu chí:",
@@ -4222,15 +2851,16 @@ elif selected_page == "Phân khúc RFM":
                 fig_bar = px.bar(summary, x="Segment", y=y_col, color="Segment", color_discrete_map=SEG_COLORS, text=y_col)
                 fig_bar.update_traces(
                     texttemplate=txt_fmt, textposition="outside",
-                    textfont=dict(color="#FFFFFF", family="Lexend, sans-serif", size=12.5),
+                    textfont=dict(color="#FFFFFF", family="Nunito, sans-serif", size=12.5),
                     hovertemplate=f"<b>%{{x}}</b><br>{hov_fmt}<extra></extra>",
                 )
                 fig_bar.update_layout(showlegend=False, xaxis_title="", yaxis_title="")
+                fig_bar.update_xaxes(tickvals=SEG_ORDER, ticktext=["Champions", "Loyal", "Potential", "At Risk", "Lost"], tickangle=0, tickfont_size=11.5)
                 st.plotly_chart(style_dark_chart(fig_bar, height=286), use_container_width=True)
 
         st.write("")
         with glass_card():
-            t_tbl, t_grp, t_cmp = st.tabs(["📊 Bảng tổng hợp 5 phân khúc", "🗂️ Nhóm Tăng trưởng & Rủi ro", "⚖️ Đối chiếu nhóm A vs B"])
+            t_tbl, t_grp, t_cmp = st.tabs(["Bảng tổng hợp 5 phân khúc", "Nhóm tăng trưởng và rủi ro", "Đối chiếu nhóm A và B"])
             with t_tbl:
                 display_sum = summary.rename(columns={
                     "Segment": "Phân khúc", "So_KH": "Số KH", "Ty_Trong_KH": "% KH",
@@ -4282,11 +2912,11 @@ elif selected_page == "Kiểm chứng & Chiến lược":
     if "tab3_active_seg" not in st.session_state:
         st.session_state["tab3_active_seg"] = None
 
-    col_l, col_c, col_r = st.columns([1.0, 3.85, 1.05], gap="medium")
+    col_l, col_c, col_r = st.columns([1.12, 3.6, 1.12], gap="medium")
 
     with col_l:
         with glass_card():
-            st.markdown('<div class="rail-kicker">ĐỘ TIN CẬY MÔ HÌNH</div><div class="rail-title">Kiểm chứng Năm 2</div>', unsafe_allow_html=True)
+            st.markdown('<div class="rail-title">Kiểm chứng Năm 2</div>', unsafe_allow_html=True)
             st.markdown(ROBLOX_VALIDATION_SVG, unsafe_allow_html=True)
             st.write("")
             st.markdown(
@@ -4299,7 +2929,7 @@ elif selected_page == "Kiểm chứng & Chiến lược":
 
         st.write("")
         with glass_card():
-            st.markdown('<div class="rail-kicker">TRIỂN KHAI CHIẾN DỊCH</div><div class="rail-title">Mở danh sách KH</div><div class="rail-sub">Bấm nhóm để lấy danh sách khách chạy chiến dịch Marketing.</div>', unsafe_allow_html=True)
+            st.markdown('<div class="rail-title">Mở danh sách KH</div><div class="rail-sub">Bấm nhóm để lấy danh sách khách chạy chiến dịch Marketing.</div>', unsafe_allow_html=True)
             for seg in SEG_ORDER:
                 is_act = st.session_state.get("tab3_active_seg") == seg
                 lbl = f"✓ {SEG_BTN_SHORT[seg]}" if is_act else SEG_BTN_SHORT[seg]
@@ -4309,10 +2939,15 @@ elif selected_page == "Kiểm chứng & Chiến lược":
 
     with col_r:
         with glass_card():
-            st.markdown('<div class="rail-kicker">HÀNH ĐỘNG MỤC TIÊU</div><div class="rail-title">Tối ưu Ngân sách</div>', unsafe_allow_html=True)
-            st.markdown(CAMPAIGN_MINI_SVG, unsafe_allow_html=True)
-            st.write("")
-            st.markdown(PARETO_MINI_SVG, unsafe_allow_html=True)
+            st.markdown('<div class="rail-title">Tối ưu Ngân sách</div>', unsafe_allow_html=True)
+            st.markdown(
+                "".join(
+                    f'<div class="rail-list-item"><div class="rail-list-name" style="color:{SEG_COLORS[seg]};">{seg}</div>'
+                    f'<div class="rail-list-sub">{SEG_SHORT_ACTION[seg]}</div></div>'
+                    for seg in SEG_ORDER
+                ),
+                unsafe_allow_html=True,
+            )
 
         st.write("")
         with glass_card():
@@ -4336,10 +2971,13 @@ elif selected_page == "Kiểm chứng & Chiến lược":
     with col_c:
         st.markdown(
             section_banner_html(
-                "PREDICTIVE VALIDATION • YEAR 1 → YEAR 2",
-                "Kiểm chứng Thực nghiệm & Hoạch định Chiến lược Marketing",
-                "Đối chiếu tập phân khúc Năm 1 sang toàn bộ hành vi mua hàng Năm 2 để đo sức mạnh dự báo (AUC), kiểm chứng quy luật Pareto và mô phỏng phân bổ ngân sách tối ưu.",
-                VALIDATION_BANNER_SVG,
+                "Kiểm chứng thực nghiệm và chiến lược Marketing",
+                "Lấy các nhóm của Năm 1 đối chiếu với hành vi mua thật ở Năm 2 để đo sức dự báo, sau đó mô phỏng cách chia ngân sách.",
+                brick_towers_svg(
+                    [(SEG_BTN_SHORT[r.Segment].split(": ")[-1], r.Ty_Le_Mua_Lai, f"{r.Ty_Le_Mua_Lai:.0f}%", SEG_COLORS[r.Segment]) for r in val_sum.itertuples()],
+                    unit=10, alt="Tỷ lệ mua lại Năm 2 của 5 phân khúc",
+                ),
+                note="Tỷ lệ mua lại ở Năm 2, mỗi viên gạch khoảng 10%",
                 tags=[f"Chỉ số AUC = {auc_score:.3f}", f"VIP mua lại {champ_row['Ty_Le_Mua_Lai']:.1f}%", f"VIP tạo {champ_row['Pct_DT_Y2']:.1f}% DT Năm 2"],
             ),
             unsafe_allow_html=True,
@@ -4368,7 +3006,7 @@ elif selected_page == "Kiểm chứng & Chiến lược":
                 fig_ret = px.bar(val_sum[::-1], x="Ty_Le_Mua_Lai", y="Segment", orientation="h", color="Segment", color_discrete_map=SEG_COLORS, text="Ty_Le_Mua_Lai")
                 fig_ret.update_traces(
                     texttemplate="%{text:.1f}%", textposition="outside",
-                    textfont=dict(color="#FFFFFF", family="Lexend, sans-serif", size=12.5),
+                    textfont=dict(color="#FFFFFF", family="Nunito, sans-serif", size=12.5),
                     hovertemplate="<b>%{y}</b><br>Tỷ lệ mua lại: %{x:.1f}%<extra></extra>",
                 )
                 fig_ret.update_layout(showlegend=False, xaxis_title="", yaxis_title="", xaxis_range=[0, 114])
@@ -4380,15 +3018,16 @@ elif selected_page == "Kiểm chứng & Chiến lược":
                 fig_rev = px.bar(val_sum, x="Segment", y="Pct_DT_Y2", color="Segment", color_discrete_map=SEG_COLORS, text="Pct_DT_Y2")
                 fig_rev.update_traces(
                     texttemplate="%{text:.1f}%", textposition="outside",
-                    textfont=dict(color="#FFFFFF", family="Lexend, sans-serif", size=12.5),
+                    textfont=dict(color="#FFFFFF", family="Nunito, sans-serif", size=12.5),
                     hovertemplate="<b>%{x}</b><br>Đóng góp DT Năm 2: %{y:.1f}%<extra></extra>",
                 )
-                fig_rev.update_layout(showlegend=False, xaxis_title="", yaxis_title="", yaxis_range=[0, 88])
+                fig_rev.update_layout(showlegend=False, xaxis_title="", yaxis_title="", yaxis_range=[0, max(float(val_sum["Pct_DT_Y2"].max()) * 1.18, 1)])
+                fig_rev.update_xaxes(tickvals=SEG_ORDER, ticktext=["Champions", "Loyal", "Potential", "At Risk", "Lost"], tickangle=0, tickfont_size=11.5)
                 st.plotly_chart(style_dark_chart(fig_rev, height=295), use_container_width=True)
 
         st.write("")
         with glass_card():
-            tb_bud, tb_str = st.tabs(["💰 Mô phỏng Phân bổ Ngân sách", "🎯 Chiến lược Marketing 5 Phân khúc"])
+            tb_bud, tb_str = st.tabs(["Mô phỏng ngân sách", "Chiến lược cho 5 phân khúc"])
             with tb_bud:
                 card_header_with_svg(BUDGET_SIM_SVG, "Bộ mô phỏng phân bổ ngân sách Marketing", "Tự động tính ngân sách và chi phí tối ưu trên từng khách hàng theo mục tiêu chiến dịch")
                 b1, b2 = st.columns(2)
@@ -4421,7 +3060,7 @@ elif selected_page == "Kiểm chứng & Chiến lược":
                     bg = SEG_BG.get(row.Segment, "rgba(59,130,246,0.16)")
                     ico = ROBLOX_SEG_AVATARS.get(row.Segment, ROBLOX_SEG_AVATARS["Others"])
                     st.markdown(
-                        f'<div class="strat-card" style="border-left-color:{fg};">'
+                        f'<div class="strat-card">'
                         f'{ico}'
                         f'<div class="strat-body">'
                         f'<div class="strat-head"><span class="strat-name">{row.Segment}</span>'
@@ -4440,11 +3079,11 @@ elif selected_page == "Tra cứu khách hàng":
     if "tab4_active_seg" not in st.session_state:
         st.session_state["tab4_active_seg"] = None
 
-    col_l, col_c, col_r = st.columns([1.0, 3.85, 1.05], gap="medium")
+    col_l, col_c, col_r = st.columns([1.12, 3.6, 1.12], gap="medium")
 
     with col_l:
         with glass_card():
-            st.markdown('<div class="rail-kicker">KHAI THÁC CRM</div><div class="rail-title">Hồ sơ 360° &amp; SĐT</div>', unsafe_allow_html=True)
+            st.markdown('<div class="rail-title">Hồ sơ 360° &amp; SĐT</div>', unsafe_allow_html=True)
             st.markdown(ROBLOX_CRM_AGENT_SVG, unsafe_allow_html=True)
             st.write("")
             st.markdown(
@@ -4459,7 +3098,7 @@ elif selected_page == "Tra cứu khách hàng":
 
         st.write("")
         with glass_card():
-            st.markdown('<div class="rail-kicker">XEM NHANH THEO NHÓM</div><div class="rail-sub">Bấm nhóm để mở bảng khách hàng ngay ở giữa.</div>', unsafe_allow_html=True)
+            st.markdown('<div class="rail-title">Xem nhanh theo nhóm</div><div class="rail-sub">Bấm nhóm để mở bảng khách hàng ngay ở giữa.</div>', unsafe_allow_html=True)
             for seg in SEG_ORDER:
                 is_act = st.session_state.get("tab4_active_seg") == seg
                 lbl = f"✓ {SEG_BTN_SHORT[seg]}" if is_act else SEG_BTN_SHORT[seg]
@@ -4469,14 +3108,14 @@ elif selected_page == "Tra cứu khách hàng":
 
     with col_r:
         with glass_card():
-            st.markdown('<div class="rail-kicker">BẢNG VINH DANH</div><div class="rail-title">Top 5 Khách VIP</div>', unsafe_allow_html=True)
+            st.markdown('<div class="rail-title">Top 5 Khách VIP</div>', unsafe_allow_html=True)
             st.markdown(ROBLOX_VIP_PODIUM_SVG, unsafe_allow_html=True)
             st.write("")
             top5 = rfm_df.sort_values("Monetary", ascending=False).head(5)
             for rk, r_v in enumerate(top5.itertuples(), 1):
                 fg_v = ALL_SEG_COLORS.get(r_v.Segment, "#38BDF8")
                 st.markdown(
-                    f'<div class="rail-list-item" style="border-left-color:{fg_v};">'
+                    f'<div class="rail-list-item">'
                     f'<div class="rail-list-top"><span class="rail-list-name">#{rk} · KH {r_v.CustomerID}</span><span class="rail-list-val">£{r_v.Monetary:,.0f}</span></div>'
                     f'<div class="rail-list-sub">{r_v.Segment} · {int(r_v.Frequency)} đơn · RFM {r_v.RFM_Score}</div>'
                     f'</div>',
@@ -4486,10 +3125,13 @@ elif selected_page == "Tra cứu khách hàng":
     with col_c:
         st.markdown(
             section_banner_html(
-                "CUSTOMER 360° & DIRECTORY",
-                "Tra cứu Hồ sơ Khách hàng & Quản lý Danh bạ SĐT",
-                "Nhận diện tức thì khách hàng cũ/mới qua số điện thoại, đồng thời khai thác toàn diện chân dung R-F-M, biểu đồ Radar so sánh trung bình và lịch sử giao dịch gần nhất.",
-                CRM360_BANNER_SVG,
+                "Tra cứu hồ sơ và danh bạ khách hàng",
+                "Nhập số điện thoại để biết khách cũ hay mới, hoặc mở hồ sơ theo mã khách để xem điểm R, F, M và lịch sử mua.",
+                brick_towers_svg(
+                    [(f"KH {r.CustomerID}", r.Monetary, f"£{r.Monetary/1e3:,.0f}K", ALL_SEG_COLORS[r.Segment]) for r in top5.itertuples()],
+                    unit=max(float(top5["Monetary"].max()) / 9, 1), alt="Chi tiêu Năm 1 của 5 khách hàng lớn nhất",
+                ),
+                note="Chi tiêu Năm 1 của 5 khách lớn nhất",
                 tags=["Kiểm tra SĐT tức thì", "Hồ sơ Customer 360°", "Biểu đồ Radar R-F-M"],
             ),
             unsafe_allow_html=True,
@@ -4504,17 +3146,15 @@ elif selected_page == "Tra cứu khách hàng":
             )
             st.write("")
 
-        sub_tab_phone, sub_tab_rfm = st.tabs(["📱 Kiểm tra SĐT & Thêm khách hàng", "🔍 Tra cứu RFM (Customer 360°)"])
+        sub_tab_phone, sub_tab_rfm = st.tabs(["Kiểm tra SĐT và thêm khách hàng", "Tra cứu hồ sơ RFM"])
 
         with sub_tab_phone:
             with glass_card():
                 card_header("Kiểm tra Số điện thoại & Đăng ký khách hàng mới", "Nhập SĐT khách hàng: nếu đã có hệ thống sẽ hiển thị thẻ hồ sơ ngay; nếu chưa có sẽ mở form đăng ký mới")
-                p_col1, p_col2 = st.columns([2, 1])
-                with p_col1:
-                    raw_phone_in = st.text_input("Nhập số điện thoại khách hàng:", placeholder="Ví dụ: 0901234567 hoặc 0988 111 222", key="phone_search_input")
-                with p_col2:
-                    st.write(""); st.write("")
-                    st.caption("Tự động bỏ khoảng trắng & dấu gạch ngang")
+                raw_phone_in = st.text_input(
+                    "Nhập số điện thoại khách hàng:", placeholder="Ví dụ: 0901234567 hoặc 0988 111 222",
+                    key="phone_search_input", help="Tự động bỏ khoảng trắng và dấu gạch ngang",
+                )
 
                 norm_phone = _normalize_phone(raw_phone_in)
                 phone_df = st.session_state["phone_directory"]
@@ -4536,7 +3176,7 @@ elif selected_page == "Tra cứu khách hàng":
                         row_m = matched.iloc[0]
                         st.info(f"✅ **Đã có khách hàng trong hệ thống** với SĐT `{norm_phone}`.")
                         st.markdown(
-                            f'<div class="profile-box" style="border-left-color:#10B981;">'
+                            f'<div class="profile-box">'
                             f'<div class="profile-top">'
                             f'<span class="profile-id">{row_m["HoTen"]} · {row_m["SDT"]}</span>'
                             f'<span class="seg-badge" style="background:#10B981;">{row_m["PhanKhuc"] or "Khách hàng"}</span>'
@@ -4614,7 +3254,7 @@ elif selected_page == "Tra cứu khách hàng":
                     + score_dots_html("Monetary (M)", crow["M_Score"], "#34D399")
                 )
                 st.markdown(
-                    f'<div class="profile-box" style="border-left-color:{scolor};">'
+                    f'<div class="profile-box">'
                     f'<div class="profile-top">'
                     f'<span class="profile-id">Khách hàng #{selected_cid}</span>'
                     f'<span class="seg-badge" style="background:{scolor};">{crow["Segment"]} · RFM {crow["RFM_Score"]}</span>'
@@ -4642,7 +3282,7 @@ elif selected_page == "Tra cứu khách hàng":
                         avg_r = float(rfm_df["R_Score"].mean())
                         avg_f = float(rfm_df["F_Score"].mean())
                         avg_m = float(rfm_df["M_Score"].mean())
-                        cats = ["Recency (R)", "Frequency (F)", "Monetary (M)", "Recency (R)"]
+                        cats = ["Recency", "Frequency", "Monetary", "Recency"]
                         fig_radar = go.Figure()
                         fig_radar.add_trace(go.Scatterpolar(
                             r=[avg_r, avg_f, avg_m, avg_r], theta=cats, fill="toself",
@@ -4656,13 +3296,13 @@ elif selected_page == "Tra cứu khách hàng":
                             fillcolor=SEG_BG.get(crow["Segment"], "rgba(59,130,246,0.22)"),
                         ))
                         fig_radar.update_layout(
-                            template="plotly_dark", paper_bgcolor="rgba(8, 15, 32, 0.40)", plot_bgcolor="rgba(8, 15, 32, 0.40)",
-                            font=dict(family="Lexend, Nunito, sans-serif", color="#FFFFFF", size=13),
-                            height=315, margin=dict(l=34, r=34, t=20, b=38),
+                            template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+                            font=dict(family="Nunito, sans-serif", color="#FFFFFF", size=13),
+                            height=315, margin=dict(l=64, r=64, t=30, b=38),
                             polar=dict(
-                                bgcolor="rgba(8, 15, 32, 0.48)",
+                                bgcolor="#10183A",
                                 radialaxis=dict(visible=True, range=[0, 5], tickvals=[1, 2, 3, 4, 5], gridcolor="rgba(148,163,184,0.28)", tickfont=dict(color="#FFFFFF", size=11.5)),
-                                angularaxis=dict(gridcolor="rgba(148,163,184,0.28)", tickfont=dict(color="#FFFFFF", size=12.5)),
+                                angularaxis=dict(rotation=90, gridcolor="rgba(148,163,184,0.28)", tickfont=dict(color="#FFFFFF", size=12.5)),
                             ),
                             legend=dict(orientation="h", y=-0.14, x=0.5, xanchor="center", font=dict(color="#FFFFFF", size=11.5)),
                         )
@@ -4693,29 +3333,28 @@ elif selected_page == "Tra cứu khách hàng":
 # TAB 5: QUẢN LÝ DỮ LIỆU — CHIA 3 PHẦN (TRÁI: ĐỊNH DẠNG/BẢO VỆ | GIỮA: UPLOAD & LOG | PHẢI: SỨC KHỎE DL)
 # ==============================================================================
 else:
-    col_l, col_c, col_r = st.columns([1.0, 3.85, 1.05], gap="medium")
+    col_l, col_c, col_r = st.columns([1.12, 3.6, 1.12], gap="medium")
 
     with col_l:
         with glass_card():
-            st.markdown('<div class="rail-kicker">CHUẨN DỮ LIỆU ĐẦU VÀO</div><div class="rail-title">Bảo vệ &amp; Kiểm định</div>', unsafe_allow_html=True)
+            st.markdown('<div class="rail-title">Bảo vệ &amp; Kiểm định</div>', unsafe_allow_html=True)
             st.markdown(ROBLOX_VAULT_KNIGHT_SVG, unsafe_allow_html=True)
             st.write("")
             st.markdown(
-                '<div class="rail-list-item" style="border-left-color:#38BDF8;"><div class="rail-list-name">5 Cột bắt buộc</div><div class="rail-list-sub">InvoiceNo, InvoiceDate, Quantity, UnitPrice, CustomerID</div></div>'
-                '<div class="rail-list-item" style="border-left-color:#34D399;"><div class="rail-list-name">Tự nhận diện bảng mã</div><div class="rail-list-sub">Hỗ trợ UTF-8, UTF-8-SIG, CP1252, Latin1</div></div>'
-                '<div class="rail-list-item" style="border-left-color:#818CF8;"><div class="rail-list-name">Chống lỗi an toàn</div><div class="rail-list-sub">Bắt lỗi file rỗng, ZIP hỏng &amp; sai ngày giờ</div></div>',
+                '<div class="rail-list-item"><div class="rail-list-name">5 Cột bắt buộc</div><div class="rail-list-sub">InvoiceNo, InvoiceDate, Quantity, UnitPrice, CustomerID</div></div>'
+                '<div class="rail-list-item"><div class="rail-list-name">Tự nhận diện bảng mã</div><div class="rail-list-sub">Hỗ trợ UTF-8, UTF-8-SIG, CP1252, Latin1</div></div>'
+                '<div class="rail-list-item"><div class="rail-list-name">Chống lỗi an toàn</div><div class="rail-list-sub">Bắt lỗi file rỗng, ZIP hỏng &amp; sai ngày giờ</div></div>',
                 unsafe_allow_html=True,
             )
 
     with col_r:
         with glass_card():
-            st.markdown('<div class="rail-kicker">CHẤT LƯỢNG DỮ LIỆU</div><div class="rail-title">Sức khỏe Tập tin</div>', unsafe_allow_html=True)
-            st.markdown(HEALTH_GAUGE_SVG, unsafe_allow_html=True)
-            st.write("")
+            st.markdown('<div class="rail-title">Sức khỏe Tập tin</div>', unsafe_allow_html=True)
             if df_clean is not None and raw_rows:
                 rem = max(0, int(raw_rows) - len(df_clean))
                 kp = len(df_clean) / max(raw_rows, 1) * 100
                 st.markdown(
+                    f'<div class="gf-bar-track" style="height:16px;"><div class="gf-bar-fill" style="width:{kp:.1f}%;background:#34D399;"></div></div>'
                     f'<div class="rail-stat-grid">'
                     f'<div class="rail-stat-box"><div class="rail-stat-lbl">Tỷ lệ sạch</div><div class="rail-stat-val" style="color:#5EEAD4;">{kp:.1f}%</div></div>'
                     f'<div class="rail-stat-box"><div class="rail-stat-lbl">Đã lọc bỏ</div><div class="rail-stat-val" style="color:#FBBF24;">{rem:,}</div></div>'
@@ -4735,12 +3374,20 @@ else:
                 st.caption("Chưa có dữ liệu đang nạp.")
 
     with col_c:
+        clean_art = clean_note = ""
+        if df_clean is not None and raw_rows and log_df is not None:
+            rem_pct = len(df_clean) / max(raw_rows, 1) * 100
+            clean_art = brick_towers_svg(
+                [("Dữ liệu gốc", 100, "100%", "#8E9AE0"), ("Còn lại", rem_pct, f"{rem_pct:.1f}%", "#34D399"), ("Đã lọc", 100 - rem_pct, f"{100 - rem_pct:.1f}%", "#F59E0B")],
+                unit=10, alt="Tỷ lệ dữ liệu còn lại sau làm sạch",
+            )
+            clean_note = "Tỷ lệ dòng dữ liệu, mỗi viên gạch khoảng 10%"
         st.markdown(
             section_banner_html(
-                "DATA GOVERNANCE & AUDIT",
-                "Quản lý Nguồn Dữ liệu & Kiểm toán Chất lượng",
-                "Tải lên linh hoạt tập dữ liệu giao dịch mới (.csv, .xlsx, .zip) với cơ chế tự động kiểm tra định dạng, bảng mã ký tự, cột bắt buộc và ghi nhật ký làm sạch minh bạch.",
-                DATA_VAULT_SVG,
+                "Quản lý nguồn và chất lượng dữ liệu",
+                "Tải lên tập giao dịch mới. Hệ thống tự kiểm tra định dạng, bảng mã, cột bắt buộc và ghi lại từng bước làm sạch.",
+                clean_art,
+                note=clean_note,
                 tags=["Hỗ trợ CSV / XLSX / ZIP", "Tự nhận diện bảng mã", "Nhật ký kiểm toán tự động"],
             ),
             unsafe_allow_html=True,
@@ -4779,7 +3426,7 @@ else:
         if df_clean is not None:
             st.write("")
             with glass_card():
-                t1, t2 = st.tabs(["📋 Nhật ký kiểm toán làm sạch", "👀 Xem trước 20 dòng dữ liệu sạch"])
+                t1, t2 = st.tabs(["Nhật ký làm sạch", "Xem trước 20 dòng sạch"])
                 with t1:
                     st.dataframe(log_df, use_container_width=True, hide_index=True)
                 with t2:
@@ -4794,12 +3441,9 @@ with nt_btn:
         st.rerun()
 
 st.markdown(
-    f'<div class="mc-footer-wrap">'
-    f'<div class="mc-footer-bg">{MINECRAFT_FOOTER_SVG}</div>'
-    f'<div class="crm-footer">'
-    f'<span><span class="mc-badge-tag">🟩 GRASS BIOME</span><b>RFM Enterprise CRM</b> · Đồ án Lập trình căn bản Python</span>'
-    f'<span>Nhóm 07 · Khoa Kinh tế · HCM-UTE</span>'
-    f'</div>'
-    f'</div>',
+    '<div class="crm-footer">'
+    '<span><b>RFM Enterprise CRM</b>, đồ án Lập trình căn bản Python</span>'
+    '<span>Nhóm 07, Khoa Kinh tế, HCM-UTE</span>'
+    '</div>',
     unsafe_allow_html=True,
 )
