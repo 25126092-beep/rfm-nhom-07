@@ -9,9 +9,21 @@ import plotly.express as px
 import plotly.graph_objects as go
 from data_cleaning import clean
 
+def find_logo_file():
+    """Tìm file logo.png / .jpg / .webp đặt cạnh file app (hoặc trong thư mục đang chạy)."""
+    for folder in (os.path.dirname(os.path.abspath(__file__)), os.getcwd()):
+        for ext in ("png", "jpg", "jpeg", "webp"):
+            path = os.path.join(folder, f"logo.{ext}")
+            if os.path.exists(path):
+                return path
+    return None
+
+
+LOGO_FILE = find_logo_file()
+
 st.set_page_config(
     page_title="RFM Enterprise CRM • Nhóm 07",
-    page_icon="📊",
+    page_icon=LOGO_FILE or "📊",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
@@ -538,11 +550,12 @@ def buddy_avatar_svg(seg: str, size: int = 54) -> str:
 
 
 def brand_logo_html() -> str:
-    """Logo góc trái: dùng file logo.png đặt cạnh app nếu có, nếu không thì vẽ viên gạch."""
-    if os.path.exists("logo.png"):
-        with open("logo.png", "rb") as fp:
+    """Logo góc trái: dùng file logo.png (hoặc .jpg, .webp) đặt cạnh app nếu có, nếu không thì vẽ viên gạch."""
+    if LOGO_FILE:
+        with open(LOGO_FILE, "rb") as fp:
             data = base64.b64encode(fp.read()).decode("ascii")
-        return f'<img class="brand-logo" src="data:image/png;base64,{data}" alt="Logo"/>'
+        kind = "jpeg" if LOGO_FILE.endswith(("jpg", "jpeg")) else LOGO_FILE.rsplit(".", 1)[-1]
+        return f'<img class="brand-logo" src="data:image/{kind};base64,{data}" alt="Logo"/>'
     return (
         '<svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'
         f'{_iso_block(32, 26, 28, 18, "#FFC93C", 2)}</svg>'
@@ -908,6 +921,8 @@ h2.intro-title { text-wrap: balance; }
 .strat-badge { font-size: 0.88rem; font-weight: 700; color: var(--muted); }
 .strat-desc, .spot-action { font-size: 0.95rem; line-height: 1.55; color: #DCE2FA; }
 .profile-box { padding: 16px 18px; }
+.profile-box.has-mascot { display: flex; align-items: center; gap: 18px; }
+.profile-main { flex: 1; min-width: 0; }
 .profile-id, .seg-drawer-title { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; line-height: 1.3; }
 .seg-badge { font-weight: 800; font-size: 0.9rem; padding: 3px 11px; border-radius: 7px; color: #0B1028; }
 .seg-drawer-left { display: flex; align-items: center; gap: 14px; }
@@ -943,7 +958,7 @@ h2.intro-title { text-wrap: balance; }
     .block-container { padding: 1rem 0.8rem !important; }
     .kpi-grid-3, .gf-stat-grid { grid-template-columns: 1fr; }
     .kpi-val { font-size: 1.5rem; }
-    .empty-state-box, .export-cta { flex-direction: column; align-items: flex-start; }
+    .empty-state-box, .export-cta, .profile-box.has-mascot { flex-direction: column; align-items: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 """
@@ -2325,7 +2340,7 @@ def _init_phone_directory(rfm_df: pd.DataFrame):
                 "CustomerID": str(top3.loc[i, "CustomerID"]),
                 "PhanKhuc": str(top3.loc[i, "Segment"]),
                 "GhiChu": "Khách hàng mẫu có sẵn trong hệ thống",
-                "NgayTao": pd.Timestamp.now().strftime("%Y-%m-%d %H:%M"),
+                "NgayTao": pd.Timestamp.now(tz="Asia/Ho_Chi_Minh").strftime("%Y-%m-%d %H:%M"),
             })
     st.session_state["phone_directory"] = pd.DataFrame(sample_rows, columns=PHONE_COLS)
 
@@ -3068,18 +3083,20 @@ elif selected_page == "Tra cứu khách hàng":
                 else:
                     matched = phone_df[phone_df["SDT"].astype(str) == norm_phone]
                     if not matched.empty:
-                        row_m = matched.iloc[0]
+                        row_m = matched.iloc[-1]
+                        seg_m = str(row_m["PhanKhuc"]).strip()
+                        seg_key = seg_m if seg_m in SEG_BUDDIES else "Others"
                         st.info(f"✅ **Đã có khách hàng trong hệ thống** với SĐT `{norm_phone}`.")
                         st.markdown(
-                            f'<div class="profile-box">'
+                            f'<div class="profile-box has-mascot">{buddy_avatar_svg(seg_key, 92)}<div class="profile-main">'
                             f'<div class="profile-top">'
                             f'<span class="profile-id">{row_m["HoTen"]} · {row_m["SDT"]}</span>'
-                            f'<span class="seg-badge" style="background:#10B981;">{row_m["PhanKhuc"] or "Khách hàng"}</span>'
+                            f'<span class="seg-badge" style="background:{ALL_SEG_COLORS[seg_key]};">{seg_m or "Khách hàng"}</span>'
                             f'</div>'
                             f'<div class="strat-desc">Email: <b style="color:#F8FAFC;">{row_m["Email"] or "Chưa cập nhật"}</b> · '
                             f'Mã RFM: <b style="color:#F8FAFC;">{row_m["CustomerID"] or "Chưa liên kết"}</b> · '
                             f'Ngày tạo: <b style="color:#F8FAFC;">{row_m["NgayTao"]}</b><br>Ghi chú: {row_m["GhiChu"] or "Không có"}</div>'
-                            f'</div>',
+                            f'</div></div>',
                             unsafe_allow_html=True,
                         )
                     else:
@@ -3101,7 +3118,7 @@ elif selected_page == "Tra cứu khách hàng":
                                     new_row = pd.DataFrame([{
                                         "SDT": norm_phone, "HoTen": new_name.strip(), "Email": new_email.strip(),
                                         "CustomerID": new_cid.strip(), "PhanKhuc": new_seg, "GhiChu": new_note.strip(),
-                                        "NgayTao": pd.Timestamp.now().strftime("%Y-%m-%d %H:%M"),
+                                        "NgayTao": pd.Timestamp.now(tz="Asia/Ho_Chi_Minh").strftime("%Y-%m-%d %H:%M"),
                                     }])
                                     _save_phone_directory(pd.concat([phone_df, new_row], ignore_index=True))
                                     st.success(f"Đã thêm thành công khách hàng **{new_name.strip()}** (SĐT: `{norm_phone}`)!")
@@ -3140,7 +3157,7 @@ elif selected_page == "Tra cứu khách hàng":
                 crow = rfm_df[rfm_df["CustomerID"] == selected_cid].iloc[0]
                 y2_matches = val_df[val_df["CustomerID"] == selected_cid]
                 y2_row = y2_matches.iloc[0] if not y2_matches.empty else pd.Series({"Returned_Y2": 0, "Y2_Monetary": 0.0})
-                scolor = SEG_COLORS.get(crow["Segment"], "#3B82F6")
+                scolor = ALL_SEG_COLORS.get(crow["Segment"], "#94A3B8")
 
                 st.write("")
                 meters_html = (
@@ -3149,14 +3166,14 @@ elif selected_page == "Tra cứu khách hàng":
                     + score_dots_html("Monetary (M)", crow["M_Score"], "#34D399")
                 )
                 st.markdown(
-                    f'<div class="profile-box">'
+                    f'<div class="profile-box has-mascot">{buddy_avatar_svg(crow["Segment"], 92)}<div class="profile-main">'
                     f'<div class="profile-top">'
                     f'<span class="profile-id">Khách hàng #{selected_cid}</span>'
                     f'<span class="seg-badge" style="background:{scolor};">{crow["Segment"]} · RFM {crow["RFM_Score"]}</span>'
                     f'</div>'
                     f'<div class="strat-desc">Chiến lược chăm sóc khuyến nghị: <b style="color:#F8FAFC;">{STRATEGIES.get(crow["Segment"], "Theo dõi thêm chu kỳ mua hàng.")}</b></div>'
                     f'<div class="meter-row">{meters_html}</div>'
-                    f'</div>',
+                    f'</div></div>',
                     unsafe_allow_html=True,
                 )
 
