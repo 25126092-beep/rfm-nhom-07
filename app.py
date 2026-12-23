@@ -2076,6 +2076,58 @@ div[data-testid="stExpander"] summary p {
     color: #FFFFFF !important;
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
 }
+
+/* === UNIVERSAL GLASS CARDS (STREAMLIT 1.30–1.50+) + ULTRA-SHARP TEXT === */
+.glass-card-mark {
+    display: none !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+div[data-testid="stElementContainer"]:has(.glass-card-mark),
+div.element-container:has(.glass-card-mark) {
+    display: none !important;
+}
+div[data-testid="stVerticalBlockBorderWrapper"],
+div[data-testid="stVerticalBlock"]:has(> div[data-testid="stElementContainer"] .glass-card-mark),
+div[data-testid="stVerticalBlock"]:has(> div.element-container .glass-card-mark) {
+    background: linear-gradient(180deg, rgba(7, 13, 28, 0.93) 0%, rgba(5, 10, 22, 0.96) 100%) !important;
+    border: 1.2px solid rgba(148, 163, 184, 0.32) !important;
+    border-radius: 20px !important;
+    padding: 20px 24px !important;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.09) !important;
+    backdrop-filter: blur(16px) !important;
+}
+div[data-testid="stPlotlyChart"] {
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    border: 1px solid rgba(148, 163, 184, 0.18) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+/* Hide Streamlit auto-anchor link icons on custom headings */
+.crm-hero-dual h1 a,
+.crm-section-banner h2 a,
+.web-intro-box h2 a,
+[data-testid="stHeaderActionElements"] {
+    display: none !important;
+}
+.banner-h2 {
+    font-size: 1.44rem !important;
+    line-height: 1.3 !important;
+}
+/* Maximum text legibility across every label, subtitle & metric */
+.crm-brand-sub, .hero-p, .intro-text, .intro-feat-desc, .card-sub,
+.kpi-meta, .gf-sub, .gf-seg-meta, .gf-foot-note, .rail-sub,
+.rail-list-sub, .persona-foot, .strat-desc, .spot-action,
+.seg-drawer-sub, .seg-mini-sub {
+    color: #F1F5F9 !important;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.82) !important;
+}
+.kpi-label, .gf-stat-lbl, .rail-stat-lbl, .spot-m-lbl, .seg-mini-lbl {
+    color: #E2E8F0 !important;
+    font-weight: 600 !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.78) !important;
+}
 .crm-footer b { color: #FFFFFF !important; font-family: var(--font-display); font-weight: 700; }
 </style>
 """,
@@ -2087,7 +2139,7 @@ st.markdown(
 <style>
 .stApp {{
     background-image:
-        linear-gradient(180deg, rgba(4, 9, 20, 0.46) 0%, rgba(4, 9, 20, 0.34) 48%, rgba(4, 9, 20, 0.48) 100%),
+        linear-gradient(180deg, rgba(4, 9, 20, 0.54) 0%, rgba(4, 9, 20, 0.42) 48%, rgba(4, 9, 20, 0.56) 100%),
         url("data:image/svg+xml;base64,{MINECRAFT_FULL_BG_B64}") !important;
     background-attachment: fixed, fixed !important;
     background-position: center center, center bottom !important;
@@ -2696,28 +2748,44 @@ def build_excel_report(raw_rows: int, df_clean: pd.DataFrame, log_df: pd.DataFra
 # CÁC COMPONENT GIAO DIỆN CHUYÊN NGHIỆP
 # ==============================================================================
 
+def glass_card():
+    box = st.container(border=True)
+    box.markdown('<div class="glass-card-mark"></div>', unsafe_allow_html=True)
+    return box
+
+
 def style_dark_chart(fig, height=320, show_ygrid=True):
     fig.update_layout(
         template="plotly_dark",
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="Nunito, Lexend, sans-serif", color="#CBD5E1", size=13),
+        paper_bgcolor="rgba(7, 13, 28, 0.92)",
+        plot_bgcolor="rgba(10, 19, 38, 0.72)",
+        font=dict(family="Lexend, Nunito, sans-serif", color="#FFFFFF", size=13.5),
         height=height,
-        margin=dict(l=8, r=14, t=12, b=10),
-        xaxis=dict(showgrid=False, zeroline=False, linecolor="rgba(148, 163, 184, 0.18)"),
+        margin=dict(l=12, r=22, t=18, b=14),
+        xaxis=dict(
+            showgrid=False,
+            zeroline=False,
+            automargin=True,
+            linecolor="rgba(148, 163, 184, 0.32)",
+            tickfont=dict(color="#FFFFFF", size=12.5, family="Lexend, sans-serif"),
+            title_font=dict(color="#F8FAFC", size=13, family="Lexend, sans-serif"),
+        ),
         yaxis=dict(
             showgrid=show_ygrid,
-            gridcolor="rgba(148, 163, 184, 0.11)",
+            gridcolor="rgba(148, 163, 184, 0.18)",
             griddash="dot",
             zeroline=False,
-            linecolor="rgba(148, 163, 184, 0.18)",
+            automargin=True,
+            linecolor="rgba(148, 163, 184, 0.32)",
+            tickfont=dict(color="#FFFFFF", size=12.5, family="Lexend, sans-serif"),
+            title_font=dict(color="#F8FAFC", size=13, family="Lexend, sans-serif"),
         ),
         hoverlabel=dict(
-            bgcolor="#0B1224",
-            bordercolor="#3B82F6",
-            font_color="#F8FAFC",
+            bgcolor="#060B18",
+            bordercolor="#38BDF8",
+            font_color="#FFFFFF",
             font_family="Nunito, sans-serif",
-            font_size=13,
+            font_size=13.5,
         ),
     )
     return fig
@@ -2912,7 +2980,7 @@ def render_segment_customer_explorer(
     ret_rate = float(seg_df["Returned_Y2"].mean() * 100) if (seg_kh > 0 and "Returned_Y2" in seg_df.columns) else 0.0
     y2_rev = float(seg_df["Y2_Monetary"].sum()) if (seg_kh > 0 and "Y2_Monetary" in seg_df.columns) else 0.0
 
-    with st.container(border=True):
+    with glass_card():
         h_left, h_right = st.columns([5.8, 1.1])
         with h_left:
             st.markdown(
@@ -3639,7 +3707,7 @@ selected_page = st.session_state["selected_page"]
 st.write("")
 
 if load_error is not None:
-    with st.container(border=True):
+    with glass_card():
         card_header("Phát hiện lỗi khi xử lý dữ liệu", "Hệ thống đã chặn lỗi an toàn để bảo vệ phiên làm việc")
         st.error(load_error)
         if st.session_state["custom_file_bytes"] is not None:
@@ -3652,7 +3720,7 @@ if load_error is not None:
         st.stop()
 
 if df_clean is None and load_error is None and selected_page != "Quản lý dữ liệu":
-    with st.container(border=True):
+    with glass_card():
         st.markdown(
             f'<div class="empty-state-box" style="margin-top:0;margin-bottom:14px;">'
             f'{UPLOAD_WELCOME_SVG}'
@@ -3728,23 +3796,34 @@ if selected_page == "Tổng quan":
     st.write("")
     left, right = st.columns([1.25, 1])
     with left:
-        with st.container(border=True):
+        with glass_card():
             card_header_with_svg(FUNNEL_ART_SVG, "Phễu làm sạch dữ liệu tự động", "Số dòng giao dịch còn lại sau từng quy tắc lọc nhiễu trong data_cleaning.py")
+            funnel_palette = [
+                "#1D4ED8", "#2563EB", "#3B82F6", "#0284C7",
+                "#0EA5E9", "#06B6D4", "#14B8A6", "#10B981", "#22C55E", "#34D399",
+            ]
             fig_funnel = go.Figure(
                 go.Funnel(
                     y=log_df["Bước"],
                     x=log_df["Số dòng còn lại"],
                     textposition="inside",
                     textinfo="value+percent initial",
-                    textfont=dict(color="#FFFFFF", size=12, family="Lexend, sans-serif"),
-                    marker=dict(color=["#1E40AF", "#2563EB", "#3B82F6", "#0284C7", "#0EA5E9", "#14B8A6", "#10B981"][:len(log_df)]),
+                    textfont=dict(color="#FFFFFF", size=13, family="Lexend, sans-serif"),
+                    connector=dict(
+                        line=dict(color="rgba(125, 211, 252, 0.35)", width=1.4),
+                        fillcolor="rgba(15, 23, 42, 0.65)",
+                    ),
+                    marker=dict(color=[funnel_palette[i % len(funnel_palette)] for i in range(len(log_df))]),
                     hovertemplate="<b>%{y}</b><br>Còn lại: %{x:,.0f} dòng<extra></extra>",
                 )
             )
-            st.plotly_chart(style_dark_chart(fig_funnel, height=345, show_ygrid=False), use_container_width=True)
+            fig_funnel = style_dark_chart(fig_funnel, height=365, show_ygrid=False)
+            fig_funnel.update_layout(margin=dict(l=16, r=18, t=14, b=14))
+            fig_funnel.update_yaxes(automargin=True, tickfont=dict(color="#FFFFFF", size=12.5, family="Lexend, sans-serif"))
+            st.plotly_chart(fig_funnel, use_container_width=True)
 
     with right:
-        with st.container(border=True):
+        with glass_card():
             card_header_with_svg(WEEKDAY_PULSE_SVG, "Nhịp độ giao dịch theo thứ trong tuần", "Doanh thu sạch (£) phân bổ từ Thứ 2 đến Chủ nhật — phản ánh hành vi bán sỉ & lẻ")
             wk_df = ov_data["weekday_rev"].copy()
             wk_df["DoanhThuM"] = (wk_df["DoanhThu"] / 1e6).round(2)
@@ -3756,17 +3835,17 @@ if selected_page == "Tổng quan":
                     marker=dict(color=bar_colors, line=dict(width=0)),
                     text=wk_df["DoanhThuM"].map(lambda v: f"£{v:.2f}M" if v >= 0.1 else f"£{v*1000:.0f}K"),
                     textposition="outside",
-                    textfont=dict(color="#E2E8F0", size=11, family="Lexend, sans-serif"),
+                    textfont=dict(color="#FFFFFF", size=12.5, family="Lexend, sans-serif"),
                     customdata=wk_df["SoHD"],
                     hovertemplate="<b>%{x}</b><br>Doanh thu: £%{y:,.0f}<br>Số hóa đơn: %{customdata:,}<extra></extra>",
                 )
             )
             max_wk = float(wk_df["DoanhThu"].max()) if not wk_df.empty else 1.0
             fig_wk.update_layout(showlegend=False, xaxis_title="", yaxis_title="", yaxis_range=[0, max(max_wk * 1.18, 1)])
-            st.plotly_chart(style_dark_chart(fig_wk, height=345), use_container_width=True)
+            st.plotly_chart(style_dark_chart(fig_wk, height=365), use_container_width=True)
 
     st.write("")
-    with st.container(border=True):
+    with glass_card():
         card_header_with_svg(CHART_TREND_SVG, "Xu hướng doanh thu theo tháng", "Tổng doanh thu sạch (£) toàn hệ thống từ 12/2009 đến 12/2011 theo dõi mùa vụ bán lẻ")
         monthly = df_clean.assign(Thang=df_clean["InvoiceDate"].dt.to_period("M").astype(str)).groupby("Thang", as_index=False)["TotalPrice"].sum()
         fig_rev_m = px.area(monthly, x="Thang", y="TotalPrice")
@@ -3779,7 +3858,7 @@ if selected_page == "Tổng quan":
         st.plotly_chart(style_dark_chart(fig_rev_m, height=265), use_container_width=True)
 
     st.write("")
-    with st.container(border=True):
+    with glass_card():
         card_header("Khám phá nhanh các phân hệ chuyên sâu", "Chuyển nhanh sang từng phân hệ phân tích RFM, kiểm chứng Năm 2, tra cứu hồ sơ 360° hoặc quản lý tập dữ liệu")
         ql1, ql2, ql3, ql4 = st.columns(4)
         if ql1.button("📊 Mở Phân khúc RFM ›", key="ov_ql_rfm", use_container_width=True, type="secondary"):
@@ -3796,7 +3875,7 @@ if selected_page == "Tổng quan":
             st.rerun()
 
     st.write("")
-    with st.container(border=True):
+    with glass_card():
         ex_l, ex_r = st.columns([2.2, 1])
         with ex_l:
             st.markdown(
@@ -3831,7 +3910,7 @@ elif selected_page == "Phân khúc RFM":
     col_l, col_c, col_r = st.columns([1.1, 3.4, 1.2], gap="medium")
 
     with col_l:
-        with st.container(border=True):
+        with glass_card():
             st.markdown('<div class="rail-kicker">CƠ SỞ MÔ HÌNH</div><div class="rail-title">3 Trụ cột RFM</div>', unsafe_allow_html=True)
             st.markdown(ROBLOX_RFM_BASEPLATE_SVG, unsafe_allow_html=True)
             st.write("")
@@ -3844,14 +3923,14 @@ elif selected_page == "Phân khúc RFM":
                     st.rerun()
 
         st.write("")
-        with st.container(border=True):
+        with glass_card():
             st.markdown('<div class="rail-kicker">QUY TẮC GÁN NHÃN</div><div class="rail-title">Bản đồ Ma trận 5×5</div>', unsafe_allow_html=True)
             st.markdown(MATRIX_MINI_SVG, unsafe_allow_html=True)
 
     with col_r:
         champ_s = summary[summary["Segment"] == "Champions"].iloc[0]
         lost_s = summary[summary["Segment"] == "Lost Customers"].iloc[0]
-        with st.container(border=True):
+        with glass_card():
             st.markdown('<div class="rail-kicker">TÂM ĐIỂM DOANH THU</div><div class="rail-title">Hiệu ứng Pareto</div>', unsafe_allow_html=True)
             st.markdown(PARETO_MINI_SVG, unsafe_allow_html=True)
             st.write("")
@@ -3866,7 +3945,7 @@ elif selected_page == "Phân khúc RFM":
             )
 
         st.write("")
-        with st.container(border=True):
+        with glass_card():
             st.markdown('<div class="rail-kicker">XUẤT DANH SÁCH</div><div class="rail-title">Tải CSV theo nhóm</div>', unsafe_allow_html=True)
             selected_seg = st.selectbox("Chọn phân khúc:", SEG_ORDER, key="t2_right_csv_sel")
             filtered = rfm_df[rfm_df["Segment"] == selected_seg].sort_values("Monetary", ascending=False)
@@ -3884,14 +3963,14 @@ elif selected_page == "Phân khúc RFM":
                 )
 
         st.write("")
-        with st.container(border=True):
+        with glass_card():
             st.markdown(INSIGHT_SPARK_SVG, unsafe_allow_html=True)
 
     with col_c:
         st.markdown(
             section_banner_html(
                 "RFM SEGMENTATION ENGINE",
-                "Phân khúc Khách hàng Năm 1 theo Ma trận R × F",
+                "Phân khúc Khách hàng Năm 1 theo Ma trận <span style=\"white-space:nowrap;\">R&nbsp;×&nbsp;F</span>",
                 "Chấm điểm phân vị 5 mức (1–5) cho Recency, Frequency, Monetary và phân loại tự động vào 5 nhóm chân dung mục tiêu phục vụ chiến dịch Marketing cá nhân hóa.",
                 SEGMENT_BANNER_SVG,
                 tags=["Ma trận phân vị 5×5", "So sánh đa chỉ số R-F-M", "Bấm xem danh sách KH từng nhóm"],
@@ -3938,8 +4017,8 @@ elif selected_page == "Phân khúc RFM":
         st.write("")
         b_left, b_right = st.columns([1.08, 1])
         with b_left:
-            with st.container(border=True):
-                card_header("Ma trận mật độ khách hàng (R × F)", "Mật độ theo điểm Recency (dọc) và Frequency (ngang)")
+            with glass_card():
+                card_header("Ma trận mật độ khách hàng (<span style=\"white-space:nowrap;\">R&nbsp;×&nbsp;F</span>)", "Mật độ theo điểm Recency (dọc) và Frequency (ngang)")
                 heat = rfm_df.pivot_table(index="R_Score", columns="F_Score", values="CustomerID", aggfunc="count", fill_value=0).sort_index(ascending=False)
                 fig_heat = px.imshow(
                     heat, text_auto=True,
@@ -3951,7 +4030,7 @@ elif selected_page == "Phân khúc RFM":
                 st.plotly_chart(style_dark_chart(fig_heat, height=325, show_ygrid=False), use_container_width=True)
 
         with b_right:
-            with st.container(border=True):
+            with glass_card():
                 card_header("So sánh chỉ số 5 phân khúc", "Chọn tiêu chí bên dưới để đối chiếu trực tiếp")
                 metric_choice = st.radio(
                     "Tiêu chí:",
@@ -3969,14 +4048,14 @@ elif selected_page == "Phân khúc RFM":
                 fig_bar = px.bar(summary, x="Segment", y=y_col, color="Segment", color_discrete_map=SEG_COLORS, text=y_col)
                 fig_bar.update_traces(
                     texttemplate=txt_fmt, textposition="outside",
-                    textfont=dict(family="Lexend, sans-serif", size=11),
+                    textfont=dict(color="#FFFFFF", family="Lexend, sans-serif", size=12.5),
                     hovertemplate=f"<b>%{{x}}</b><br>{hov_fmt}<extra></extra>",
                 )
                 fig_bar.update_layout(showlegend=False, xaxis_title="", yaxis_title="")
                 st.plotly_chart(style_dark_chart(fig_bar, height=285), use_container_width=True)
 
         st.write("")
-        with st.container(border=True):
+        with glass_card():
             t_tbl, t_grp, t_cmp = st.tabs(["📊 Bảng tổng hợp 5 phân khúc", "🗂️ Nhóm Tăng trưởng & Rủi ro", "⚖️ Đối chiếu nhóm A vs B"])
             with t_tbl:
                 display_sum = summary.rename(columns={
@@ -4032,7 +4111,7 @@ elif selected_page == "Kiểm chứng & Chiến lược":
     col_l, col_c, col_r = st.columns([1.1, 3.4, 1.2], gap="medium")
 
     with col_l:
-        with st.container(border=True):
+        with glass_card():
             st.markdown('<div class="rail-kicker">ĐỘ TIN CẬY MÔ HÌNH</div><div class="rail-title">Kiểm chứng Năm 2</div>', unsafe_allow_html=True)
             st.markdown(ROBLOX_VALIDATION_SVG, unsafe_allow_html=True)
             st.write("")
@@ -4045,7 +4124,7 @@ elif selected_page == "Kiểm chứng & Chiến lược":
             )
 
         st.write("")
-        with st.container(border=True):
+        with glass_card():
             st.markdown('<div class="rail-kicker">TRIỂN KHAI CHIẾN DỊCH</div><div class="rail-title">Mở danh sách KH</div><div class="rail-sub">Bấm nhóm để lấy danh sách khách chạy chiến dịch Marketing.</div>', unsafe_allow_html=True)
             for seg in SEG_ORDER:
                 is_act = st.session_state.get("tab3_active_seg") == seg
@@ -4055,14 +4134,14 @@ elif selected_page == "Kiểm chứng & Chiến lược":
                     st.rerun()
 
     with col_r:
-        with st.container(border=True):
+        with glass_card():
             st.markdown('<div class="rail-kicker">HÀNH ĐỘNG MỤC TIÊU</div><div class="rail-title">Tối ưu Ngân sách</div>', unsafe_allow_html=True)
             st.markdown(CAMPAIGN_MINI_SVG, unsafe_allow_html=True)
             st.write("")
             st.markdown(PARETO_MINI_SVG, unsafe_allow_html=True)
 
         st.write("")
-        with st.container(border=True):
+        with glass_card():
             st.markdown(
                 f'<div class="export-cta" style="margin-bottom:10px;">{REPORT_SVG}'
                 f'<div><div class="rail-title" style="font-size:0.98rem;">Báo cáo Thuyết trình</div>'
@@ -4110,31 +4189,31 @@ elif selected_page == "Kiểm chứng & Chiến lược":
 
         c1, c2 = st.columns(2)
         with c1:
-            with st.container(border=True):
+            with glass_card():
                 card_header("Tỷ lệ mua lại thực tế Năm 2 (%)", "Khách Năm 1 quay lại mua trong Năm 2")
                 fig_ret = px.bar(val_sum[::-1], x="Ty_Le_Mua_Lai", y="Segment", orientation="h", color="Segment", color_discrete_map=SEG_COLORS, text="Ty_Le_Mua_Lai")
                 fig_ret.update_traces(
                     texttemplate="%{text:.1f}%", textposition="outside",
-                    textfont=dict(family="Lexend, sans-serif", size=11.5),
+                    textfont=dict(color="#FFFFFF", family="Lexend, sans-serif", size=12.5),
                     hovertemplate="<b>%{y}</b><br>Tỷ lệ mua lại: %{x:.1f}%<extra></extra>",
                 )
                 fig_ret.update_layout(showlegend=False, xaxis_title="", yaxis_title="", xaxis_range=[0, 114])
                 st.plotly_chart(style_dark_chart(fig_ret, height=295, show_ygrid=False), use_container_width=True)
 
         with c2:
-            with st.container(border=True):
+            with glass_card():
                 card_header("Đóng góp doanh thu Năm 2 (%)", "Tỷ trọng doanh thu Năm 2 theo nhóm Năm 1")
                 fig_rev = px.bar(val_sum, x="Segment", y="Pct_DT_Y2", color="Segment", color_discrete_map=SEG_COLORS, text="Pct_DT_Y2")
                 fig_rev.update_traces(
                     texttemplate="%{text:.1f}%", textposition="outside",
-                    textfont=dict(family="Lexend, sans-serif", size=11.5),
+                    textfont=dict(color="#FFFFFF", family="Lexend, sans-serif", size=12.5),
                     hovertemplate="<b>%{x}</b><br>Đóng góp DT Năm 2: %{y:.1f}%<extra></extra>",
                 )
                 fig_rev.update_layout(showlegend=False, xaxis_title="", yaxis_title="", yaxis_range=[0, 88])
                 st.plotly_chart(style_dark_chart(fig_rev, height=295), use_container_width=True)
 
         st.write("")
-        with st.container(border=True):
+        with glass_card():
             tb_bud, tb_str = st.tabs(["💰 Mô phỏng Phân bổ Ngân sách", "🎯 Chiến lược Marketing 5 Phân khúc"])
             with tb_bud:
                 card_header_with_svg(BUDGET_SIM_SVG, "Bộ mô phỏng phân bổ ngân sách Marketing", "Tự động tính ngân sách và chi phí tối ưu trên từng khách hàng theo mục tiêu chiến dịch")
@@ -4190,7 +4269,7 @@ elif selected_page == "Tra cứu khách hàng":
     col_l, col_c, col_r = st.columns([1.1, 3.4, 1.2], gap="medium")
 
     with col_l:
-        with st.container(border=True):
+        with glass_card():
             st.markdown('<div class="rail-kicker">KHAI THÁC CRM</div><div class="rail-title">Hồ sơ 360° &amp; SĐT</div>', unsafe_allow_html=True)
             st.markdown(ROBLOX_CRM_AGENT_SVG, unsafe_allow_html=True)
             st.write("")
@@ -4205,7 +4284,7 @@ elif selected_page == "Tra cứu khách hàng":
             )
 
         st.write("")
-        with st.container(border=True):
+        with glass_card():
             st.markdown('<div class="rail-kicker">XEM NHANH THEO NHÓM</div><div class="rail-sub">Bấm nhóm để mở bảng khách hàng ngay ở giữa.</div>', unsafe_allow_html=True)
             for seg in SEG_ORDER:
                 is_act = st.session_state.get("tab4_active_seg") == seg
@@ -4215,7 +4294,7 @@ elif selected_page == "Tra cứu khách hàng":
                     st.rerun()
 
     with col_r:
-        with st.container(border=True):
+        with glass_card():
             st.markdown('<div class="rail-kicker">BẢNG VINH DANH</div><div class="rail-title">Top 5 Khách VIP</div>', unsafe_allow_html=True)
             st.markdown(ROBLOX_VIP_PODIUM_SVG, unsafe_allow_html=True)
             st.write("")
@@ -4254,7 +4333,7 @@ elif selected_page == "Tra cứu khách hàng":
         sub_tab_phone, sub_tab_rfm = st.tabs(["📱 Kiểm tra SĐT & Thêm khách hàng", "🔍 Tra cứu RFM (Customer 360°)"])
 
         with sub_tab_phone:
-            with st.container(border=True):
+            with glass_card():
                 card_header("Kiểm tra Số điện thoại & Đăng ký khách hàng mới", "Nhập SĐT khách hàng: nếu đã có hệ thống sẽ hiển thị thẻ hồ sơ ngay; nếu chưa có sẽ mở form đăng ký mới")
                 p_col1, p_col2 = st.columns([2, 1])
                 with p_col1:
@@ -4320,7 +4399,7 @@ elif selected_page == "Tra cứu khách hàng":
                                     st.rerun()
 
             st.write("")
-            with st.container(border=True):
+            with glass_card():
                 h_l, h_r = st.columns([2, 1])
                 with h_l:
                     card_header("Danh bạ khách hàng đã lưu", f"Tổng cộng {len(st.session_state['phone_directory']):,} khách hàng trong hệ thống")
@@ -4336,7 +4415,7 @@ elif selected_page == "Tra cứu khách hàng":
                 )
 
         with sub_tab_rfm:
-            with st.container(border=True):
+            with glass_card():
                 card_header("Tra cứu hồ sơ khách hàng (Customer 360°)", "Chọn phân khúc và mã CustomerID để xem điểm R-F-M, biểu đồ Radar và lịch sử mua hàng")
                 c_f1, c_f2 = st.columns([1, 1.5])
                 with c_f1:
@@ -4384,7 +4463,7 @@ elif selected_page == "Tra cứu khách hàng":
 
                 r_col, h_col = st.columns([0.95, 1.45])
                 with r_col:
-                    with st.container(border=True):
+                    with glass_card():
                         card_header("Biểu đồ Radar R-F-M", f"KH #{selected_cid} vs. trung bình")
                         avg_r = float(rfm_df["R_Score"].mean())
                         avg_f = float(rfm_df["F_Score"].mean())
@@ -4403,20 +4482,20 @@ elif selected_page == "Tra cứu khách hàng":
                             fillcolor=SEG_BG.get(crow["Segment"], "rgba(59,130,246,0.22)"),
                         ))
                         fig_radar.update_layout(
-                            template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-                            font=dict(family="Nunito, Lexend, sans-serif", color="#CBD5E1", size=12.5),
-                            height=315, margin=dict(l=32, r=32, t=18, b=34),
+                            template="plotly_dark", paper_bgcolor="rgba(7, 13, 28, 0.92)", plot_bgcolor="rgba(7, 13, 28, 0.92)",
+                            font=dict(family="Lexend, Nunito, sans-serif", color="#FFFFFF", size=13),
+                            height=315, margin=dict(l=34, r=34, t=20, b=38),
                             polar=dict(
-                                bgcolor="rgba(9, 15, 30, 0.55)",
-                                radialaxis=dict(visible=True, range=[0, 5], tickvals=[1, 2, 3, 4, 5], gridcolor="rgba(148,163,184,0.18)"),
-                                angularaxis=dict(gridcolor="rgba(148,163,184,0.18)"),
+                                bgcolor="rgba(10, 19, 38, 0.85)",
+                                radialaxis=dict(visible=True, range=[0, 5], tickvals=[1, 2, 3, 4, 5], gridcolor="rgba(148,163,184,0.28)", tickfont=dict(color="#FFFFFF", size=11.5)),
+                                angularaxis=dict(gridcolor="rgba(148,163,184,0.28)", tickfont=dict(color="#FFFFFF", size=12.5)),
                             ),
-                            legend=dict(orientation="h", y=-0.14, x=0.5, xanchor="center", font=dict(size=10.5)),
+                            legend=dict(orientation="h", y=-0.14, x=0.5, xanchor="center", font=dict(color="#FFFFFF", size=11.5)),
                         )
                         st.plotly_chart(fig_radar, use_container_width=True)
 
                 with h_col:
-                    with st.container(border=True):
+                    with glass_card():
                         card_header("Lịch sử giao dịch gần nhất", f"Tối đa 20 dòng sạch mới nhất của KH #{selected_cid}")
                         hist = (
                             df_clean[df_clean["CustomerID"] == selected_cid]
@@ -4443,7 +4522,7 @@ else:
     col_l, col_c, col_r = st.columns([1.1, 3.4, 1.2], gap="medium")
 
     with col_l:
-        with st.container(border=True):
+        with glass_card():
             st.markdown('<div class="rail-kicker">CHUẨN DỮ LIỆU ĐẦU VÀO</div><div class="rail-title">Bảo vệ &amp; Kiểm định</div>', unsafe_allow_html=True)
             st.markdown(ROBLOX_VAULT_KNIGHT_SVG, unsafe_allow_html=True)
             st.write("")
@@ -4455,7 +4534,7 @@ else:
             )
 
     with col_r:
-        with st.container(border=True):
+        with glass_card():
             st.markdown('<div class="rail-kicker">CHẤT LƯỢNG DỮ LIỆU</div><div class="rail-title">Sức khỏe Tập tin</div>', unsafe_allow_html=True)
             st.markdown(HEALTH_GAUGE_SVG, unsafe_allow_html=True)
             st.write("")
@@ -4502,7 +4581,7 @@ else:
                 kpi_card_html("Tỷ lệ dữ liệu sạch", f"{keep_pct:.1f}%", f"Đạt chuẩn: <b>{len(df_clean):,} dòng</b>", "shield", "#34D399", "rgba(16,185,129,0.16)"),
             ], cols=3)
 
-        with st.container(border=True):
+        with glass_card():
             card_header_with_svg(UPLOAD_WELCOME_SVG, "Thay đổi hoặc khôi phục nguồn dữ liệu", "Tải lên bộ dữ liệu khác (CSV / XLSX / ZIP) hoặc khôi phục bộ dữ liệu mặc định trên server")
             if active_source and df_clean is not None:
                 st.success(f"Đang sử dụng: **`{active_source}`** — {len(df_clean):,} dòng sạch / {raw_rows:,} dòng gốc ({len(df_clean)/raw_rows*100:.1f}%)")
@@ -4525,7 +4604,7 @@ else:
 
         if df_clean is not None:
             st.write("")
-            with st.container(border=True):
+            with glass_card():
                 t1, t2 = st.tabs(["📋 Nhật ký kiểm toán làm sạch", "👀 Xem trước 20 dòng dữ liệu sạch"])
                 with t1:
                     st.dataframe(log_df, use_container_width=True, hide_index=True)
