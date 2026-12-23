@@ -848,6 +848,59 @@ DATA_SHIELD_SVG = (
     '</svg>'
 )
 
+MARKET_GLOBE_SVG = (
+    '<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">'
+    '<defs>'
+    '<linearGradient id="mg7Bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">'
+    '<stop offset="0%" stop-color="#38BDF8" stop-opacity="0.3"/><stop offset="100%" stop-color="#6366F1" stop-opacity="0.22"/>'
+    '</linearGradient>'
+    '<linearGradient id="mg7Line" x1="16" y1="16" x2="48" y2="48" gradientUnits="userSpaceOnUse">'
+    '<stop offset="0%" stop-color="#7DD3FC"/><stop offset="100%" stop-color="#5EEAD4"/>'
+    '</linearGradient>'
+    '</defs>'
+    '<rect x="2" y="2" width="60" height="60" rx="18" fill="url(#mg7Bg)" stroke="#7DD3FC" stroke-opacity="0.45" stroke-width="1.3"/>'
+    '<circle cx="32" cy="32" r="16" stroke="url(#mg7Line)" stroke-width="2"/>'
+    '<ellipse cx="32" cy="32" rx="7.5" ry="16" stroke="#7DD3FC" stroke-opacity="0.75" stroke-width="1.6"/>'
+    '<line x1="16" y1="32" x2="48" y2="32" stroke="#7DD3FC" stroke-opacity="0.75" stroke-width="1.6"/>'
+    '<path d="M19 23.5 C24 25.5 40 25.5 45 23.5" stroke="#5EEAD4" stroke-opacity="0.65" stroke-width="1.4"/>'
+    '<path d="M19 40.5 C24 38.5 40 38.5 45 40.5" stroke="#5EEAD4" stroke-opacity="0.65" stroke-width="1.4"/>'
+    '<circle cx="44" cy="20" r="4" fill="#34D399" stroke="#080E1E" stroke-width="1.8"/>'
+    '</svg>'
+)
+
+PRODUCT_STAR_SVG = (
+    '<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">'
+    '<defs>'
+    '<linearGradient id="ps7Bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">'
+    '<stop offset="0%" stop-color="#818CF8" stop-opacity="0.3"/><stop offset="100%" stop-color="#34D399" stop-opacity="0.22"/>'
+    '</linearGradient>'
+    '<linearGradient id="ps7Box" x1="18" y1="18" x2="46" y2="48" gradientUnits="userSpaceOnUse">'
+    '<stop offset="0%" stop-color="#A5B4FC"/><stop offset="100%" stop-color="#5EEAD4"/>'
+    '</linearGradient>'
+    '</defs>'
+    '<rect x="2" y="2" width="60" height="60" rx="18" fill="url(#ps7Bg)" stroke="#A5B4FC" stroke-opacity="0.45" stroke-width="1.3"/>'
+    '<path d="M32 16 L46 23.5 V39.5 L32 47 L18 39.5 V23.5 L32 16 Z" fill="url(#ps7Box)" fill-opacity="0.18" stroke="url(#ps7Box)" stroke-width="2" stroke-linejoin="round"/>'
+    '<path d="M18 23.5 L32 31 L46 23.5 M32 31 V47" stroke="#BAE6FD" stroke-width="1.8" stroke-linejoin="round"/>'
+    '<circle cx="46" cy="18" r="5" fill="#FBBF24" stroke="#080E1E" stroke-width="1.8"/>'
+    '</svg>'
+)
+
+WEEKDAY_PULSE_SVG = (
+    '<svg width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">'
+    '<defs><linearGradient id="wp7Bg" x1="0" y1="0" x2="52" y2="52" gradientUnits="userSpaceOnUse">'
+    '<stop offset="0%" stop-color="#818CF8" stop-opacity="0.24"/><stop offset="100%" stop-color="#38BDF8" stop-opacity="0.18"/>'
+    '</linearGradient></defs>'
+    '<rect x="2" y="2" width="48" height="48" rx="14" fill="url(#wp7Bg)" stroke="#A5B4FC" stroke-opacity="0.38" stroke-width="1.1"/>'
+    '<rect x="11" y="14" width="30" height="25" rx="6" fill="#0F172A" stroke="#A5B4FC" stroke-width="1.7"/>'
+    '<line x1="11" y1="21" x2="41" y2="21" stroke="#6366F1" stroke-width="1.5"/>'
+    '<line x1="19" y1="11" x2="19" y2="16" stroke="#BAE6FD" stroke-width="2" stroke-linecap="round"/>'
+    '<line x1="33" y1="11" x2="33" y2="16" stroke="#BAE6FD" stroke-width="2" stroke-linecap="round"/>'
+    '<rect x="16" y="28" width="4" height="7" rx="1.5" fill="#38BDF8"/>'
+    '<rect x="24" y="24" width="4" height="11" rx="1.5" fill="#5EEAD4"/>'
+    '<rect x="32" y="26" width="4" height="9" rx="1.5" fill="#818CF8"/>'
+    '</svg>'
+)
+
 HEALTH_GAUGE_SVG = (
     '<svg viewBox="0 0 240 132" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">'
     '<defs>'
@@ -1337,6 +1390,39 @@ div[data-testid="stFileUploaderDropzone"] {
     display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
     gap: 10px; color: #94A3B8; font-size: 0.87rem;
 }
+/* Quick Launch Bar on Tab 1 (Explore Deeper Tabs) */
+.ql-card {
+    background: linear-gradient(135deg, rgba(16, 25, 48, 0.92) 0%, rgba(22, 34, 66, 0.86) 100%);
+    border: 1px solid rgba(125, 211, 252, 0.22);
+    border-radius: 18px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+}
+.ql-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+.ov-rank-badge {
+    font-family: var(--font-num);
+    font-size: 0.78rem;
+    font-weight: 700;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.group-frame-product {
+    border-top: 3px solid #818CF8;
+    background-image: radial-gradient(circle at 100% 0%, rgba(129, 140, 248, 0.14), transparent 46%);
+}
+
 .crm-footer b { color: #E2E8F0; font-family: var(--font-display); font-weight: 600; }
 </style>
 """,
@@ -2274,7 +2360,226 @@ def render_segment_customer_explorer(
                     )
 
 
-def render_dual_customer_group_frames(rfm_df: pd.DataFrame, val_df: pd.DataFrame, df_clean: pd.DataFrame):
+@st.cache_data(show_spinner=False)
+def _build_overview_market_product(df_clean: pd.DataFrame):
+    if df_clean is None or df_clean.empty:
+        return {
+            "top_countries": pd.DataFrame(),
+            "top_products": pd.DataFrame(),
+            "weekday_rev": pd.DataFrame(),
+            "total_rev": 0.0,
+            "total_qty": 0,
+            "n_countries": 0,
+            "n_products": 0,
+            "n_invoices": 0,
+            "n_customers": 0,
+            "peak_hour": 12,
+            "peak_day": "Thứ 5",
+        }
+
+    df = df_clean.copy()
+    total_rev = float(pd.to_numeric(df["TotalPrice"], errors="coerce").sum())
+    total_qty = int(pd.to_numeric(df["Quantity"], errors="coerce").fillna(0).sum())
+    n_countries = int(df["Country"].nunique()) if "Country" in df.columns else 0
+    n_products = int(df["StockCode"].nunique()) if "StockCode" in df.columns else 0
+    n_invoices = int(df["InvoiceNo"].nunique()) if "InvoiceNo" in df.columns else 0
+    n_customers = int(df["CustomerID"].nunique()) if "CustomerID" in df.columns else 0
+
+    # Top 4 countries by revenue
+    if "Country" in df.columns:
+        top_c = (
+            df.groupby("Country", as_index=False)
+            .agg(
+                DoanhThu=("TotalPrice", "sum"),
+                SoHD=("InvoiceNo", "nunique"),
+                SoKH=("CustomerID", "nunique"),
+            )
+            .sort_values("DoanhThu", ascending=False)
+            .head(4)
+            .reset_index(drop=True)
+        )
+        top_c["PctDT"] = ((top_c["DoanhThu"] / total_rev * 100) if total_rev > 0 else 0.0).round(1)
+    else:
+        top_c = pd.DataFrame(columns=["Country", "DoanhThu", "SoHD", "SoKH", "PctDT"])
+
+    # Top 4 products by revenue
+    if {"StockCode", "Description"}.issubset(df.columns):
+        prod_df = df.copy()
+        prod_df["DescClean"] = prod_df["Description"].astype(str).str.strip().replace("", "Sản phẩm bán lẻ")
+        top_p = (
+            prod_df.groupby("StockCode", as_index=False)
+            .agg(
+                TenSP=("DescClean", "first"),
+                DoanhThu=("TotalPrice", "sum"),
+                SoLuong=("Quantity", "sum"),
+                SoHD=("InvoiceNo", "nunique"),
+            )
+            .sort_values("DoanhThu", ascending=False)
+            .head(4)
+            .reset_index(drop=True)
+        )
+        top_p["PctDT"] = ((top_p["DoanhThu"] / total_rev * 100) if total_rev > 0 else 0.0).round(2)
+    else:
+        top_p = pd.DataFrame(columns=["StockCode", "TenSP", "DoanhThu", "SoLuong", "SoHD", "PctDT"])
+
+    # Weekday revenue & order tempo
+    day_names = {0: "Thứ 2", 1: "Thứ 3", 2: "Thứ 4", 3: "Thứ 5", 4: "Thứ 6", 5: "Thứ 7", 6: "Chủ nhật"}
+    dt_col = pd.to_datetime(df["InvoiceDate"], errors="coerce")
+    wk = (
+        df.assign(DayNum=dt_col.dt.dayofweek)
+        .groupby("DayNum", as_index=False)
+        .agg(DoanhThu=("TotalPrice", "sum"), SoHD=("InvoiceNo", "nunique"))
+        .set_index("DayNum")
+        .reindex([0, 1, 2, 3, 4, 5, 6])
+        .fillna(0)
+        .reset_index()
+    )
+    wk["Thu"] = wk["DayNum"].map(day_names)
+    wk["SoHD"] = wk["SoHD"].astype(int)
+
+    peak_day_idx = int(wk.loc[wk["DoanhThu"].idxmax(), "DayNum"]) if not wk.empty and wk["DoanhThu"].max() > 0 else 3
+    peak_day = day_names.get(peak_day_idx, "Thứ 5")
+
+    hr_counts = dt_col.dt.hour.value_counts()
+    peak_hour = int(hr_counts.idxmax()) if not hr_counts.empty else 12
+
+    return {
+        "top_countries": top_c,
+        "top_products": top_p,
+        "weekday_rev": wk,
+        "total_rev": total_rev,
+        "total_qty": total_qty,
+        "n_countries": n_countries,
+        "n_products": n_products,
+        "n_invoices": n_invoices,
+        "n_customers": n_customers,
+        "peak_hour": peak_hour,
+        "peak_day": peak_day,
+    }
+
+
+def render_overview_market_product_frames(df_clean: pd.DataFrame):
+    ov = _build_overview_market_product(df_clean)
+    top_c = ov["top_countries"]
+    top_p = ov["top_products"]
+
+    lead_country = str(top_c.iloc[0]["Country"]) if not top_c.empty else "N/A"
+    lead_pct = float(top_c.iloc[0]["PctDT"]) if not top_c.empty else 0.0
+    intl_pct = max(0.0, round(100.0 - lead_pct, 1))
+    avg_rev_per_kh = ov["total_rev"] / max(ov["n_customers"], 1)
+    avg_items_per_inv = ov["total_qty"] / max(ov["n_invoices"], 1)
+
+    c_palette = ["#38BDF8", "#60A5FA", "#818CF8", "#5EEAD4"]
+    p_palette = ["#818CF8", "#38BDF8", "#34D399", "#FBBF24"]
+
+    # Build Country Rows
+    country_rows = []
+    max_c_rev = float(top_c["DoanhThu"].max()) if (not top_c.empty and float(top_c["DoanhThu"].max()) > 0) else 1.0
+    for idx, r in enumerate(top_c.itertuples()):
+        fg = c_palette[idx % len(c_palette)]
+        bar_w = min(100.0, max(6.0, float(r.DoanhThu) / max_c_rev * 100))
+        rev_lbl = f"£{r.DoanhThu/1e6:,.2f}M" if r.DoanhThu >= 1e6 else f"£{r.DoanhThu/1e3:,.1f}K"
+        country_rows.append(
+            f'<div class="gf-seg-row" style="border-left-color:{fg};">'
+            f'<div class="gf-seg-top">'
+            f'<div class="gf-seg-left">'
+            f'<div class="ov-rank-badge" style="background:{fg}22;color:{fg};border:1px solid {fg}55;">#{idx+1}</div>'
+            f'<span class="gf-seg-name">{r.Country}</span>'
+            f'</div>'
+            f'<div class="gf-seg-nums">{rev_lbl} · <span style="color:{fg};">{r.PctDT:.1f}% DT</span></div>'
+            f'</div>'
+            f'<div class="gf-bar-track"><div class="gf-bar-fill" style="width:{bar_w:.1f}%;background:{fg};"></div></div>'
+            f'<div class="gf-seg-meta">'
+            f'<span>Khách hàng: <b>{int(r.SoKH):,}</b></span>'
+            f'<span>Hóa đơn hợp lệ: <b>{int(r.SoHD):,}</b></span>'
+            f'</div>'
+            f'</div>'
+        )
+    country_html = "".join(country_rows) if country_rows else '<div class="gf-seg-row">Chưa có dữ liệu quốc gia.</div>'
+
+    # Build Product Rows
+    product_rows = []
+    max_p_rev = float(top_p["DoanhThu"].max()) if (not top_p.empty and float(top_p["DoanhThu"].max()) > 0) else 1.0
+    for idx, r in enumerate(top_p.itertuples()):
+        fg = p_palette[idx % len(p_palette)]
+        bar_w = min(100.0, max(8.0, float(r.DoanhThu) / max_p_rev * 100))
+        short_name = str(r.TenSP)
+        if len(short_name) > 34:
+            short_name = short_name[:33].rstrip() + "…"
+        product_rows.append(
+            f'<div class="gf-seg-row" style="border-left-color:{fg};">'
+            f'<div class="gf-seg-top">'
+            f'<div class="gf-seg-left">'
+            f'<div class="ov-rank-badge" style="background:{fg}22;color:{fg};border:1px solid {fg}55;">#{idx+1}</div>'
+            f'<span class="gf-seg-name">{short_name}</span>'
+            f'<span class="gf-rule-tag">{r.StockCode}</span>'
+            f'</div>'
+            f'<div class="gf-seg-nums" style="color:{fg};">£{r.DoanhThu:,.0f}</div>'
+            f'</div>'
+            f'<div class="gf-bar-track"><div class="gf-bar-fill" style="width:{bar_w:.1f}%;background:{fg};"></div></div>'
+            f'<div class="gf-seg-meta">'
+            f'<span>Đã bán: <b>{int(r.SoLuong):,}</b> sản phẩm</span>'
+            f'<span>Xuất hiện trên <b>{int(r.SoHD):,}</b> hóa đơn</span>'
+            f'</div>'
+            f'</div>'
+        )
+    product_html = "".join(product_rows) if product_rows else '<div class="gf-seg-row">Chưa có dữ liệu sản phẩm.</div>'
+
+    c_l, c_r = st.columns(2)
+    with c_l:
+        st.markdown(
+            f'<div class="group-frame group-frame-growth">'
+            f'<div class="gf-header">'
+            f'{MARKET_GLOBE_SVG}'
+            f'<div>'
+            f'<div class="gf-kicker" style="color:#38BDF8;">KHUNG 01 · BỨC TRANH THỊ TRƯỜNG &amp; QUỐC GIA</div>'
+            f'<div class="gf-title">Phân bổ Doanh thu theo Thị trường</div>'
+            f'<div class="gf-sub">Quy mô phủ sóng toàn cầu và Top 4 quốc gia đóng góp doanh thu lớn nhất</div>'
+            f'</div>'
+            f'</div>'
+            f'<div class="gf-stat-grid">'
+            f'<div class="gf-stat-box"><div class="gf-stat-lbl">Thị trường chính</div><div class="gf-stat-val" style="color:#7DD3FC;font-size:1.05rem;">{lead_country[:14]}</div></div>'
+            f'<div class="gf-stat-box"><div class="gf-stat-lbl">Tỷ trọng nội địa</div><div class="gf-stat-val" style="color:#5EEAD4;">{lead_pct:.1f}%</div></div>'
+            f'<div class="gf-stat-box"><div class="gf-stat-lbl">Thị trường quốc tế</div><div class="gf-stat-val" style="color:#A5B4FC;">{intl_pct:.1f}%</div></div>'
+            f'</div>'
+            f'{country_html}'
+            f'<div class="gf-foot-note">'
+            f'<span>Phủ sóng <b>{ov["n_countries"]} quốc gia</b> · Chi tiêu TB/KH: <b>£{avg_rev_per_kh:,.0f}</b></span>'
+            f'<span style="color:#7DD3FC;">🌍 Dữ liệu giao dịch thực tế</span>'
+            f'</div>'
+            f'</div>',
+            unsafe_allow_html=True,
+        )
+
+    with c_r:
+        st.markdown(
+            f'<div class="group-frame group-frame-product">'
+            f'<div class="gf-header">'
+            f'{PRODUCT_STAR_SVG}'
+            f'<div>'
+            f'<div class="gf-kicker" style="color:#A5B4FC;">KHUNG 02 · DANH MỤC SẢN PHẨM &amp; NHỊP ĐỘ BÁN LẺ</div>'
+            f'<div class="gf-title">Sản phẩm Chủ lực &amp; Sức mua Hệ thống</div>'
+            f'<div class="gf-sub">Top 4 mã hàng mang lại doanh thu cao nhất cùng nhịp độ giao dịch cao điểm</div>'
+            f'</div>'
+            f'</div>'
+            f'<div class="gf-stat-grid">'
+            f'<div class="gf-stat-box"><div class="gf-stat-lbl">Mã SP hợp lệ</div><div class="gf-stat-val" style="color:#A5B4FC;">{ov["n_products"]:,}</div></div>'
+            f'<div class="gf-stat-box"><div class="gf-stat-lbl">Tổng SL bán ra</div><div class="gf-stat-val" style="color:#5EEAD4;">{ov["total_qty"]/1e6:,.2f}M</div></div>'
+            f'<div class="gf-stat-box"><div class="gf-stat-lbl">TB món / đơn</div><div class="gf-stat-val" style="color:#FCD34D;">{avg_items_per_inv:,.0f}</div></div>'
+            f'</div>'
+            f'{product_html}'
+            f'<div class="gf-foot-note">'
+            f'<span>Ngày cao điểm: <b>{ov["peak_day"]}</b> · Khung giờ vàng: <b>{ov["peak_hour"]:02d}:00</b></span>'
+            f'<span style="color:#A7F3D0;">📦 Sức mua sỉ &amp; lẻ ổn định</span>'
+            f'</div>'
+            f'</div>',
+            unsafe_allow_html=True,
+        )
+
+    return ov
+
+
+def render_dual_customer_group_frames(rfm_df: pd.DataFrame, val_df: pd.DataFrame, df_clean: pd.DataFrame, state_key: str = "tab2_active_seg", key_prefix: str = "t2_dual", show_inline_explorer: bool = False):
     summary = _safe_summary_5_segments(rfm_df).set_index("Segment")
     val_sum = _safe_validation_5_segments(val_df).set_index("Segment")
     total_kh_all = max(len(rfm_df) if rfm_df is not None else 0, 1)
@@ -2401,36 +2706,36 @@ def render_dual_customer_group_frames(rfm_df: pd.DataFrame, val_df: pd.DataFrame
             unsafe_allow_html=True,
         )
 
-    if "tab1_active_seg" not in st.session_state:
-        st.session_state["tab1_active_seg"] = None
+    if state_key not in st.session_state:
+        st.session_state[state_key] = None
 
     with col_left:
-        st.markdown('<div class="seg-click-hint">👆 Bấm vào phân khúc bên dưới để xem thông tin khách hàng:</div>', unsafe_allow_html=True)
+        st.markdown('<div class="seg-click-hint">👆 Bấm vào phân khúc bên dưới để mở danh sách khách hàng:</div>', unsafe_allow_html=True)
         gb1, gb2, gb3 = st.columns(3)
         for btn_col, seg in zip((gb1, gb2, gb3), growth_segs):
-            is_act = st.session_state.get("tab1_active_seg") == seg
+            is_act = st.session_state.get(state_key) == seg
             lbl = f"✓ {SEG_BTN_SHORT[seg]}" if is_act else SEG_BTN_SHORT[seg]
-            if btn_col.button(lbl, key=f"t1_seg_btn_{seg}", use_container_width=True, type="primary" if is_act else "secondary"):
-                _toggle_segment_state("tab1_active_seg", seg)
+            if btn_col.button(lbl, key=f"{key_prefix}_btn_{seg}", use_container_width=True, type="primary" if is_act else "secondary"):
+                _toggle_segment_state(state_key, seg)
                 st.rerun()
 
     with col_right:
-        st.markdown('<div class="seg-click-hint">👆 Bấm vào phân khúc bên dưới để xem thông tin khách hàng:</div>', unsafe_allow_html=True)
+        st.markdown('<div class="seg-click-hint">👆 Bấm vào phân khúc bên dưới để mở danh sách khách hàng:</div>', unsafe_allow_html=True)
         rb1, rb2, rb3 = st.columns(3)
         for btn_col, seg in zip((rb1, rb2, rb3), ["At Risk", "Lost Customers", "Others"]):
-            is_act = st.session_state.get("tab1_active_seg") == seg
+            is_act = st.session_state.get(state_key) == seg
             lbl = f"✓ {SEG_BTN_SHORT[seg]}" if is_act else SEG_BTN_SHORT[seg]
-            if btn_col.button(lbl, key=f"t1_seg_btn_{seg}", use_container_width=True, type="primary" if is_act else "secondary"):
-                _toggle_segment_state("tab1_active_seg", seg)
+            if btn_col.button(lbl, key=f"{key_prefix}_btn_{seg}", use_container_width=True, type="primary" if is_act else "secondary"):
+                _toggle_segment_state(state_key, seg)
                 st.rerun()
 
-    if st.session_state.get("tab1_active_seg"):
+    if show_inline_explorer and st.session_state.get(state_key):
         st.write("")
         render_segment_customer_explorer(
-            st.session_state["tab1_active_seg"],
+            st.session_state[state_key],
             rfm_df, val_df, df_clean,
-            state_key="tab1_active_seg",
-            key_prefix="tab1_exp",
+            state_key=state_key,
+            key_prefix=f"{key_prefix}_exp",
         )
 
 
@@ -2663,10 +2968,10 @@ if selected_page == "Tổng quan":
         kpi_card_html("Phạm vi thị trường", f"{df_clean['Country'].nunique()} quốc gia", "Giai đoạn <b>12/2009 – 12/2011</b>", "globe", "#FBBF24", "rgba(245,158,11,0.16)"),
     ])
 
-    render_dual_customer_group_frames(rfm_df, val_df, df_clean)
+    ov_data = render_overview_market_product_frames(df_clean)
 
     st.write("")
-    left, right = st.columns([1.4, 1])
+    left, right = st.columns([1.25, 1])
     with left:
         with st.container(border=True):
             card_header_with_svg(FUNNEL_ART_SVG, "Phễu làm sạch dữ liệu tự động", "Số dòng giao dịch còn lại sau từng quy tắc lọc nhiễu trong data_cleaning.py")
@@ -2685,23 +2990,25 @@ if selected_page == "Tổng quan":
 
     with right:
         with st.container(border=True):
-            card_header_with_svg(DONUT_ART_SVG, "Cơ cấu 5 phân khúc RFM (Năm 1)", "Tỷ trọng khách hàng trong 5 nhóm mục tiêu cốt lõi")
-            rfm_5_cnt = rfm_df[rfm_df["Segment"].isin(SEG_ORDER)]["Segment"].value_counts().reindex(SEG_ORDER).fillna(0).reset_index()
-            rfm_5_cnt.columns = ["Phân khúc", "Số KH"]
-            fig_donut = px.pie(rfm_5_cnt, names="Phân khúc", values="Số KH", color="Phân khúc", color_discrete_map=SEG_COLORS, hole=0.67)
-            fig_donut.update_traces(
-                textinfo="percent", textposition="inside", textfont=dict(color="#FFFFFF", size=11.5, family="Lexend, sans-serif"),
-                hovertemplate="<b>%{label}</b><br>Số lượng: %{value:,} KH (%{percent})<extra></extra>",
+            card_header_with_svg(WEEKDAY_PULSE_SVG, "Nhịp độ giao dịch theo thứ trong tuần", "Doanh thu sạch (£) phân bổ từ Thứ 2 đến Chủ nhật — phản ánh hành vi bán sỉ & lẻ")
+            wk_df = ov_data["weekday_rev"].copy()
+            wk_df["DoanhThuM"] = (wk_df["DoanhThu"] / 1e6).round(2)
+            bar_colors = ["#38BDF8" if d != ov_data["peak_day"] else "#34D399" for d in wk_df["Thu"]]
+            fig_wk = go.Figure(
+                go.Bar(
+                    x=wk_df["Thu"],
+                    y=wk_df["DoanhThu"],
+                    marker=dict(color=bar_colors, line=dict(width=0)),
+                    text=wk_df["DoanhThuM"].map(lambda v: f"£{v:.2f}M" if v >= 0.1 else f"£{v*1000:.0f}K"),
+                    textposition="outside",
+                    textfont=dict(color="#E2E8F0", size=11, family="Lexend, sans-serif"),
+                    customdata=wk_df["SoHD"],
+                    hovertemplate="<b>%{x}</b><br>Doanh thu: £%{y:,.0f}<br>Số hóa đơn: %{customdata:,}<extra></extra>",
+                )
             )
-            fig_donut.update_layout(
-                showlegend=True,
-                legend=dict(orientation="h", y=-0.16, x=0.5, xanchor="center", font=dict(size=10.5)),
-                annotations=[dict(
-                    text=f"<b>{int(rfm_5_cnt['Số KH'].sum()):,}</b><br><span style='font-size:11px;color:#94A3B8'>khách hàng</span>",
-                    x=0.5, y=0.5, font_size=17, showarrow=False, font_color="#F8FAFC",
-                )],
-            )
-            st.plotly_chart(style_dark_chart(fig_donut, height=345, show_ygrid=False), use_container_width=True)
+            max_wk = float(wk_df["DoanhThu"].max()) if not wk_df.empty else 1.0
+            fig_wk.update_layout(showlegend=False, xaxis_title="", yaxis_title="", yaxis_range=[0, max(max_wk * 1.18, 1)])
+            st.plotly_chart(style_dark_chart(fig_wk, height=345), use_container_width=True)
 
     st.write("")
     with st.container(border=True):
@@ -2715,6 +3022,23 @@ if selected_page == "Tổng quan":
         )
         fig_rev_m.update_layout(xaxis_title="", yaxis_title="")
         st.plotly_chart(style_dark_chart(fig_rev_m, height=265), use_container_width=True)
+
+    st.write("")
+    with st.container(border=True):
+        card_header("Khám phá nhanh các phân hệ chuyên sâu", "Chuyển nhanh sang từng phân hệ phân tích RFM, kiểm chứng Năm 2, tra cứu hồ sơ 360° hoặc quản lý tập dữ liệu")
+        ql1, ql2, ql3, ql4 = st.columns(4)
+        if ql1.button("📊 Mở Phân khúc RFM ›", key="ov_ql_rfm", use_container_width=True, type="secondary"):
+            st.session_state["selected_page"] = "Phân khúc RFM"
+            st.rerun()
+        if ql2.button("🎯 Mở Kiểm chứng & Chiến lược ›", key="ov_ql_val", use_container_width=True, type="secondary"):
+            st.session_state["selected_page"] = "Kiểm chứng & Chiến lược"
+            st.rerun()
+        if ql3.button("🔍 Mở Tra cứu Khách hàng ›", key="ov_ql_crm", use_container_width=True, type="secondary"):
+            st.session_state["selected_page"] = "Tra cứu khách hàng"
+            st.rerun()
+        if ql4.button("🗄️ Mở Quản lý Dữ liệu ›", key="ov_ql_data", use_container_width=True, type="secondary"):
+            st.session_state["selected_page"] = "Quản lý dữ liệu"
+            st.rerun()
 
     st.write("")
     with st.container(border=True):
@@ -2898,7 +3222,7 @@ elif selected_page == "Phân khúc RFM":
 
         st.write("")
         with st.container(border=True):
-            t_tbl, t_cmp = st.tabs(["📊 Bảng tổng hợp 5 phân khúc", "⚖️ Hai khung đối chiếu nhóm A vs B"])
+            t_tbl, t_grp, t_cmp = st.tabs(["📊 Bảng tổng hợp 5 phân khúc", "🗂️ 2 Khung Tăng trưởng & Rủi ro", "⚖️ Hai khung đối chiếu nhóm A vs B"])
             with t_tbl:
                 display_sum = summary.rename(columns={
                     "Segment": "Phân khúc", "So_KH": "Số KH", "Ty_Trong_KH": "% KH",
@@ -2916,6 +3240,8 @@ elif selected_page == "Phân khúc RFM":
                         "Tổng DT (£)": st.column_config.NumberColumn(format="£%,.0f"),
                     },
                 )
+            with t_grp:
+                render_dual_customer_group_frames(rfm_df, val_df, df_clean, state_key="tab2_active_seg", key_prefix="t2_dual", show_inline_explorer=False)
             with t_cmp:
                 sp_col1, sp_col2 = st.columns(2)
                 with sp_col1:
