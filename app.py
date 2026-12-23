@@ -960,32 +960,6 @@ h2.intro-title { text-wrap: balance; }
 .stack-bar { display: flex; gap: 2px; height: 26px; }
 .stack-bar i { border-radius: 4px; box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.24); min-width: 3px; }
 
-/* ---------- 14b. Hiệu ứng chuyển động mượt (hover, xuất hiện, phản hồi) ---------- */
-@keyframes card-rise {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-.crm-kpi, .persona-card, .group-frame, .web-intro-box, .strat-card, .rail-list-item, .gf-seg-row, .seg-mini-box {
-    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease !important;
-}
-.crm-kpi, .persona-card, .group-frame {
-    animation: card-rise 0.35s ease both;
-}
-.crm-kpi:hover, .persona-card:hover, .group-frame:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 0 var(--edge) !important;
-    border-color: var(--gold) !important;
-}
-.strat-card:hover, .gf-seg-row:hover, .rail-list-item:hover, .seg-mini-box:hover {
-    transform: translateY(-2px);
-    border-color: rgba(255, 201, 60, 0.65);
-}
-.persona-card:hover .bd-avatar, .strat-card:hover .bd-avatar, .gf-seg-row:hover .bd-avatar {
-    transform: scale(1.08) rotate(-3deg);
-    transition: transform 0.18s ease;
-}
-.bd-avatar { transition: transform 0.18s ease; }
-
 /* ---------- 15. Màn hình nhỏ & người dùng tắt chuyển động ---------- */
 @media (max-width: 1100px) {
     .world-hero, .world-hero.is-section, .intro-top-grid, .intro-feat-grid { grid-template-columns: 1fr; }
@@ -1530,66 +1504,9 @@ def kpi_card_html(label, value, meta, icon_key, fg_color, bg_color):
     )
 
 
-def _inject_kpi_countup(seed_key: str = ""):
-    """Chạy hiệu ứng đếm số mượt cho các thẻ .kpi-val khi đổi dữ liệu hoặc mở tab."""
-    try:
-        import streamlit.components.v1 as components
-        safe_seed = str(seed_key).replace('"', "").replace("'", "")
-        components.html(
-            f"""
-            <script>
-            (function() {{
-                const doc = window.parent.document;
-                if (!doc) return;
-                const seed = "{safe_seed}";
-                const els = doc.querySelectorAll('.kpi-val');
-                els.forEach((el) => {{
-                    if (el.dataset.countedSeed === seed) return;
-                    const raw = (el.textContent || '').trim();
-                    const m = raw.match(/^([^0-9\-]*)([0-9][0-9,\.]*)(.*)$/);
-                    if (!m) {{ el.dataset.countedSeed = seed; return; }}
-                    const prefix = m[1] || '';
-                    const numStr = m[2];
-                    const suffix = m[3] || '';
-                    const hasComma = numStr.includes(',');
-                    const decPart = numStr.split('.')[1];
-                    const decimals = decPart ? decPart.length : 0;
-                    const target = parseFloat(numStr.replace(/,/g, ''));
-                    if (isNaN(target) || target === 0) {{ el.dataset.countedSeed = seed; return; }}
-                    el.dataset.countedSeed = seed;
-                    const dur = 680;
-                    const start = performance.now();
-                    function step(now) {{
-                        const p = Math.min((now - start) / dur, 1);
-                        const eased = 1 - Math.pow(1 - p, 3);
-                        let val = target * eased;
-                        let out = decimals > 0 ? val.toFixed(decimals) : Math.round(val).toString();
-                        if (hasComma) {{
-                            const parts = out.split('.');
-                            parts[0] = parts[0].replace(/\B(?=(\d{{3}})+(?!\d))/g, ',');
-                            out = parts.join('.');
-                        }}
-                        el.textContent = prefix + out + suffix;
-                        if (p < 1) requestAnimationFrame(step);
-                        else el.textContent = raw;
-                    }}
-                    requestAnimationFrame(step);
-                }});
-            }})();
-            </script>
-            """,
-            height=0,
-        )
-    except Exception:
-        pass
-
-
-def render_kpi_grid(cards_html: list, cols: int = 4, animate: bool = True):
+def render_kpi_grid(cards_html: list, cols: int = 4):
     cls = "kpi-grid-3" if cols == 3 else "kpi-grid-4"
     st.markdown(f'<div class="{cls}">{"".join(cards_html)}</div>', unsafe_allow_html=True)
-    if animate:
-        seed = f"{st.session_state.get('selected_page', '')}|{st.session_state.get('custom_file_name', '')}|{len(cards_html)}|{st.session_state.get('added_tx_memory_only', False)}"
-        _inject_kpi_countup(seed)
 
 
 def card_header(title, subtitle):
@@ -1757,79 +1674,6 @@ def _top_customers_in_segment(rfm_df: pd.DataFrame, seg_name: str, n: int = 3):
     return [(str(r.CustomerID), float(r.Monetary), int(r.Frequency)) for r in sub.itertuples()]
 
 
-@_fragment
-def _render_segment_filter_table_fragment(seg_df, seg_name, seg_kh, fg, df_clean, key_prefix):
-    fc1, fc2, fc3 = st.columns([1.4, 1.1, 1.3])
-    with fc1:
-        q_txt = st.text_input("Tìm theo Mã KH hoặc Quốc gia:", placeholder="VD: 18102, United Kingdom...", key=f"{key_prefix}_search_{seg_name}")
-    with fc2:
-        y2_filter = st.selectbox("Trạng thái Năm 2:", ["Tất cả", "Đã quay lại Năm 2", "Chưa quay lại Năm 2"], key=f"{key_prefix}_y2f_{seg_name}")
-    with fc3:
-        sort_opt = st.selectbox(
-            "Sắp xếp theo:",
-            ["Chi tiêu Năm 1 (cao → thấp)", "Tần suất mua (cao → thấp)", "Mua gần nhất (R nhỏ → lớn)", "Doanh thu Năm 2 (cao → thấp)"],
-            key=f"{key_prefix}_sort_{seg_name}",
-        )
-    view_df = seg_df.copy()
-    if q_txt.strip():
-        q_low = q_txt.strip().lower()
-        mask_q = (
-            view_df["CustomerID"].astype(str).str.lower().str.contains(q_low, na=False)
-            | view_df["QuocGia"].astype(str).str.lower().str.contains(q_low, na=False)
-        )
-        view_df = view_df[mask_q]
-    if y2_filter == "Đã quay lại Năm 2":
-        view_df = view_df[view_df["Returned_Y2"] == 1]
-    elif y2_filter == "Chưa quay lại Năm 2":
-        view_df = view_df[view_df["Returned_Y2"] == 0]
-    sort_map = {
-        "Chi tiêu Năm 1 (cao → thấp)": ("Monetary", False),
-        "Tần suất mua (cao → thấp)": ("Frequency", False),
-        "Mua gần nhất (R nhỏ → lớn)": ("Recency", True),
-        "Doanh thu Năm 2 (cao → thấp)": ("Y2_Monetary", False),
-    }
-    s_col, s_asc = sort_map[sort_opt]
-    view_df = view_df.sort_values(s_col, ascending=s_asc).reset_index(drop=True)
-    tb_l, tb_r = st.columns([2.1, 1])
-    with tb_l:
-        st.caption(f"Đang hiển thị **{len(view_df):,} / {seg_kh:,}** khách hàng thuộc phân khúc **{seg_name}**")
-    with tb_r:
-        csv_seg = view_df[
-            ["CustomerID", "QuocGia", "LanMuaCuoi", "Recency", "Frequency", "Monetary", "RFM_Score", "Returned_Y2", "Y2_Monetary", "SoMatHang"]
-        ].to_csv(index=False, encoding="utf-8-sig").encode("utf-8-sig")
-        st.download_button(
-            f"Tải CSV ({len(view_df):,} KH)",
-            data=csv_seg,
-            file_name=f"khach_hang_{seg_name.lower().replace(' ', '_')}.csv",
-            mime="text/csv",
-            use_container_width=True,
-            key=f"{key_prefix}_dl_{seg_name}",
-        )
-    if view_df.empty:
-        st.warning("Không tìm thấy khách hàng nào khớp với bộ lọc hiện tại.")
-        return
-    display_tbl = view_df.assign(
-        TrangThaiY2=np.where(view_df["Returned_Y2"] == 1, "✅ Quay lại", "⭕ Chưa"),
-        DiemRFM=view_df["R_Score"].astype(str) + "-" + view_df["F_Score"].astype(str) + "-" + view_df["M_Score"].astype(str),
-    )[
-        ["CustomerID", "QuocGia", "LanMuaCuoi", "Recency", "Frequency", "Monetary", "DiemRFM", "TrangThaiY2", "Y2_Monetary", "SoMatHang"]
-    ].rename(columns={
-        "CustomerID": "Mã KH", "QuocGia": "Quốc gia", "LanMuaCuoi": "Mua cuối",
-        "Recency": "Recency (ngày)", "Frequency": "Frequency (đơn)", "Monetary": "Chi tiêu Y1 (£)",
-        "DiemRFM": "R-F-M", "TrangThaiY2": "Năm 2", "Y2_Monetary": "DT Y2 (£)", "SoMatHang": "Mã SP",
-    })
-    st.dataframe(
-        display_tbl, use_container_width=True, hide_index=True, height=320,
-        column_config={
-            "Recency (ngày)": st.column_config.NumberColumn(format="%d"),
-            "Frequency (đơn)": st.column_config.NumberColumn(format="%d"),
-            "Chi tiêu Y1 (£)": st.column_config.NumberColumn(format="£%,.2f"),
-            "DT Y2 (£)": st.column_config.NumberColumn(format="£%,.2f"),
-            "Mã SP": st.column_config.NumberColumn(format="%d"),
-        },
-    )
-
-
 def render_segment_customer_explorer(
     seg_name: str,
     rfm_df: pd.DataFrame,
@@ -1916,8 +1760,82 @@ def render_segment_customer_explorer(
         if "Y2_Monetary" not in seg_df.columns:
             seg_df["Y2_Monetary"] = 0.0
 
-        _render_segment_filter_table_fragment(seg_df, seg_name, seg_kh, fg, df_clean, key_prefix)
-        view_df = seg_df.sort_values('Monetary', ascending=False).reset_index(drop=True)
+        fc1, fc2, fc3 = st.columns([1.4, 1.1, 1.3])
+        with fc1:
+            q_txt = st.text_input("Tìm theo Mã KH hoặc Quốc gia:", placeholder="VD: 18102, United Kingdom...", key=f"{key_prefix}_search_{seg_name}")
+        with fc2:
+            y2_filter = st.selectbox("Trạng thái Năm 2:", ["Tất cả", "Đã quay lại Năm 2", "Chưa quay lại Năm 2"], key=f"{key_prefix}_y2f_{seg_name}")
+        with fc3:
+            sort_opt = st.selectbox(
+                "Sắp xếp theo:",
+                ["Chi tiêu Năm 1 (cao → thấp)", "Tần suất mua (cao → thấp)", "Mua gần nhất (R nhỏ → lớn)", "Doanh thu Năm 2 (cao → thấp)"],
+                key=f"{key_prefix}_sort_{seg_name}",
+            )
+
+        view_df = seg_df.copy()
+        if q_txt.strip():
+            q_low = q_txt.strip().lower()
+            mask_q = (
+                view_df["CustomerID"].astype(str).str.lower().str.contains(q_low, na=False)
+                | view_df["QuocGia"].astype(str).str.lower().str.contains(q_low, na=False)
+            )
+            view_df = view_df[mask_q]
+
+        if y2_filter == "Đã quay lại Năm 2":
+            view_df = view_df[view_df["Returned_Y2"] == 1]
+        elif y2_filter == "Chưa quay lại Năm 2":
+            view_df = view_df[view_df["Returned_Y2"] == 0]
+
+        sort_map = {
+            "Chi tiêu Năm 1 (cao → thấp)": ("Monetary", False),
+            "Tần suất mua (cao → thấp)": ("Frequency", False),
+            "Mua gần nhất (R nhỏ → lớn)": ("Recency", True),
+            "Doanh thu Năm 2 (cao → thấp)": ("Y2_Monetary", False),
+        }
+        s_col, s_asc = sort_map[sort_opt]
+        view_df = view_df.sort_values(s_col, ascending=s_asc).reset_index(drop=True)
+
+        tb_l, tb_r = st.columns([2.1, 1])
+        with tb_l:
+            st.caption(f"Đang hiển thị **{len(view_df):,} / {seg_kh:,}** khách hàng thuộc phân khúc **{seg_name}**")
+        with tb_r:
+            csv_seg = view_df[
+                ["CustomerID", "QuocGia", "LanMuaCuoi", "Recency", "Frequency", "Monetary", "RFM_Score", "Returned_Y2", "Y2_Monetary", "SoMatHang"]
+            ].to_csv(index=False, encoding="utf-8-sig").encode("utf-8-sig")
+            st.download_button(
+                f"Tải CSV ({len(view_df):,} KH)",
+                data=csv_seg,
+                file_name=f"khach_hang_{seg_name.lower().replace(' ', '_')}.csv",
+                mime="text/csv",
+                use_container_width=True,
+                key=f"{key_prefix}_dl_{seg_name}",
+            )
+
+        if view_df.empty:
+            st.warning("Không tìm thấy khách hàng nào khớp với bộ lọc hiện tại.")
+            return
+
+        display_tbl = view_df.assign(
+            TrangThaiY2=np.where(view_df["Returned_Y2"] == 1, "✅ Quay lại", "⭕ Chưa"),
+            DiemRFM=view_df["R_Score"].astype(str) + "-" + view_df["F_Score"].astype(str) + "-" + view_df["M_Score"].astype(str),
+        )[
+            ["CustomerID", "QuocGia", "LanMuaCuoi", "Recency", "Frequency", "Monetary", "DiemRFM", "TrangThaiY2", "Y2_Monetary", "SoMatHang"]
+        ].rename(columns={
+            "CustomerID": "Mã KH", "QuocGia": "Quốc gia", "LanMuaCuoi": "Mua cuối",
+            "Recency": "Recency (ngày)", "Frequency": "Frequency (đơn)", "Monetary": "Chi tiêu Y1 (£)",
+            "DiemRFM": "R-F-M", "TrangThaiY2": "Năm 2", "Y2_Monetary": "DT Y2 (£)", "SoMatHang": "Mã SP",
+        })
+
+        st.dataframe(
+            display_tbl, use_container_width=True, hide_index=True, height=320,
+            column_config={
+                "Recency (ngày)": st.column_config.NumberColumn(format="%d"),
+                "Frequency (đơn)": st.column_config.NumberColumn(format="%d"),
+                "Chi tiêu Y1 (£)": st.column_config.NumberColumn(format="£%,.2f"),
+                "DT Y2 (£)": st.column_config.NumberColumn(format="£%,.2f"),
+                "Mã SP": st.column_config.NumberColumn(format="%d"),
+            },
+        )
 
         st.write("")
         cid_choices = view_df["CustomerID"].astype(str).tolist()
@@ -3558,34 +3476,31 @@ elif selected_page == "Kiểm chứng & Chiến lược":
         with glass_card():
             tb_bud, tb_str = st.tabs(["Mô phỏng ngân sách", "Chiến lược cho 5 phân khúc"])
             with tb_bud:
-                @_fragment
-                def _budget_sim_fragment():
-                    card_header_with_svg(BUDGET_SIM_SVG, "Bộ mô phỏng phân bổ ngân sách Marketing", "Tự động tính ngân sách và chi phí tối ưu trên từng khách hàng theo mục tiêu chiến dịch")
-                    b1, b2 = st.columns(2)
-                    with b1:
-                        budget = st.number_input("Tổng ngân sách (£):", min_value=1000, max_value=500000, value=10000, step=1000, key="frag_budget_val")
-                    with b2:
-                        focus = st.selectbox("Mục tiêu ưu tiên:", ["Cân bằng", "Giữ chân VIP (Champions/Loyal)", "Cứu khách rời bỏ (At Risk)"], key="frag_budget_focus")
-                    weights_map = {
-                        "Cân bằng": {"Champions": 0.30, "Loyal Customers": 0.25, "Potential Loyalists": 0.20, "At Risk": 0.20, "Lost Customers": 0.05},
-                        "Giữ chân VIP (Champions/Loyal)": {"Champions": 0.45, "Loyal Customers": 0.30, "Potential Loyalists": 0.15, "At Risk": 0.08, "Lost Customers": 0.02},
-                        "Cứu khách rời bỏ (At Risk)": {"Champions": 0.20, "Loyal Customers": 0.15, "Potential Loyalists": 0.15, "At Risk": 0.40, "Lost Customers": 0.10},
-                    }
-                    w = weights_map[focus]
-                    sim_df = val_sum[["Segment", "So_KH_Y1"]].copy()
-                    sim_df.columns = ["Phân khúc", "Số KH"]
-                    sim_df["Tỷ trọng"] = sim_df["Phân khúc"].map(lambda s: round(w[s] * 100))
-                    sim_df["Ngân sách (£)"] = sim_df["Phân khúc"].map(lambda s: round(budget * w[s], 0))
-                    sim_df["Chi phí / KH (£)"] = np.where(sim_df["Số KH"] > 0, (sim_df["Ngân sách (£)"] / sim_df["Số KH"].replace(0, np.nan)).fillna(0.0), 0.0).round(2)
-                    st.dataframe(
-                        sim_df, use_container_width=True, hide_index=True,
-                        column_config={
-                            "Tỷ trọng": st.column_config.ProgressColumn("Tỷ trọng", format="%d%%", min_value=0, max_value=50),
-                            "Ngân sách (£)": st.column_config.NumberColumn(format="£%,.0f"),
-                            "Chi phí / KH (£)": st.column_config.NumberColumn(format="£%.2f"),
-                        },
-                    )
-                _budget_sim_fragment()
+                card_header_with_svg(BUDGET_SIM_SVG, "Bộ mô phỏng phân bổ ngân sách Marketing", "Tự động tính ngân sách và chi phí tối ưu trên từng khách hàng theo mục tiêu chiến dịch")
+                b1, b2 = st.columns(2)
+                with b1:
+                    budget = st.number_input("Tổng ngân sách (£):", min_value=1000, max_value=500000, value=10000, step=1000)
+                with b2:
+                    focus = st.selectbox("Mục tiêu ưu tiên:", ["Cân bằng", "Giữ chân VIP (Champions/Loyal)", "Cứu khách rời bỏ (At Risk)"])
+                weights_map = {
+                    "Cân bằng": {"Champions": 0.30, "Loyal Customers": 0.25, "Potential Loyalists": 0.20, "At Risk": 0.20, "Lost Customers": 0.05},
+                    "Giữ chân VIP (Champions/Loyal)": {"Champions": 0.45, "Loyal Customers": 0.30, "Potential Loyalists": 0.15, "At Risk": 0.08, "Lost Customers": 0.02},
+                    "Cứu khách rời bỏ (At Risk)": {"Champions": 0.20, "Loyal Customers": 0.15, "Potential Loyalists": 0.15, "At Risk": 0.40, "Lost Customers": 0.10},
+                }
+                w = weights_map[focus]
+                sim_df = val_sum[["Segment", "So_KH_Y1"]].copy()
+                sim_df.columns = ["Phân khúc", "Số KH"]
+                sim_df["Tỷ trọng"] = sim_df["Phân khúc"].map(lambda s: round(w[s] * 100))
+                sim_df["Ngân sách (£)"] = sim_df["Phân khúc"].map(lambda s: round(budget * w[s], 0))
+                sim_df["Chi phí / KH (£)"] = np.where(sim_df["Số KH"] > 0, (sim_df["Ngân sách (£)"] / sim_df["Số KH"].replace(0, np.nan)).fillna(0.0), 0.0).round(2)
+                st.dataframe(
+                    sim_df, use_container_width=True, hide_index=True,
+                    column_config={
+                        "Tỷ trọng": st.column_config.ProgressColumn("Tỷ trọng", format="%d%%", min_value=0, max_value=50),
+                        "Ngân sách (£)": st.column_config.NumberColumn(format="£%,.0f"),
+                        "Chi phí / KH (£)": st.column_config.NumberColumn(format="£%.2f"),
+                    },
+                )
             with tb_str:
                 for row in val_sum.itertuples():
                     fg = SEG_COLORS.get(row.Segment, "#3B82F6")
