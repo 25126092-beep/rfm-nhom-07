@@ -834,6 +834,12 @@ div[data-testid="stVerticalBlock"]:has(> div[data-testid="stElementContainer"] .
 .bt-lbl { font-family: var(--font-display); font-size: 17px; font-weight: 700; }
 .stApp p.art-note { display: inline-block; font-size: 0.92rem; font-weight: 700; color: #262B70; background: #fff; border-radius: 999px; padding: 4px 16px; margin: 6px 0 0; }
 
+/* Bậc thang số đơn -> phân khúc */
+.ladder { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 10px; }
+.ladder-step { display: inline-flex; align-items: center; gap: 7px; font-size: 0.88rem; color: var(--muted); padding: 2px 10px; border-radius: 9px; border: 2px solid transparent; }
+.ladder-step i { width: 12px; height: 10px; border-radius: 3px; }
+.ladder-step.is-on { color: var(--text); background: #343B8E; border-color: var(--gold); }
+
 /* Biệt đội 5 phân khúc: nhún nhẹ */
 .buddy-legend { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-top: 10px; font-size: 0.9rem; color: var(--muted); }
 .brand-logo { width: 62px; height: 62px; object-fit: contain; border-radius: 12px; }
@@ -2368,13 +2374,14 @@ ADDED_TX_COLS = ["InvoiceNo", "StockCode", "Description", "Quantity", "InvoiceDa
 
 
 def _load_added_transactions() -> pd.DataFrame:
-    if isinstance(st.session_state.get("added_transactions"), pd.DataFrame):
-        df_t = st.session_state["added_transactions"].copy()
-    elif os.path.exists(ADDED_TX_FILE):
+    # Ưu tiên đọc file, để người này lưu không ghi đè mất đơn hàng người khác vừa thêm
+    if os.path.exists(ADDED_TX_FILE):
         try:
-            df_t = pd.read_csv(ADDED_TX_FILE, encoding="utf-8-sig")
+            df_t = pd.read_csv(ADDED_TX_FILE, encoding="utf-8-sig", dtype={"CustomerID": str, "InvoiceNo": str, "StockCode": str})
         except Exception:
             df_t = pd.DataFrame(columns=ADDED_TX_COLS)
+    elif st.session_state.get("added_tx_memory_only") and isinstance(st.session_state.get("added_transactions"), pd.DataFrame):
+        df_t = st.session_state["added_transactions"].copy()
     else:
         df_t = pd.DataFrame(columns=ADDED_TX_COLS)
 
@@ -2401,13 +2408,15 @@ def _save_added_transactions(df_tx: pd.DataFrame):
     st.session_state["added_transactions"] = out
     try:
         out.to_csv(ADDED_TX_FILE, index=False, encoding="utf-8-sig")
+        st.session_state["added_tx_memory_only"] = False
     except Exception:
-        pass
+        st.session_state["added_tx_memory_only"] = True  # máy chủ không cho ghi file: giữ tạm trong phiên
 
 
 def _clear_added_transactions():
     empty = pd.DataFrame(columns=ADDED_TX_COLS)
     st.session_state["added_transactions"] = empty
+    st.session_state["added_tx_memory_only"] = False
     try:
         if os.path.exists(ADDED_TX_FILE):
             os.remove(ADDED_TX_FILE)
@@ -2450,6 +2459,22 @@ def _pick_y1_anchor_date(df_clean: pd.DataFrame) -> pd.Timestamp:
     return pd.Timestamp(sorted_dates.iloc[min(cut_idx, len(sorted_dates) - 1)])
 
 
+def _order_window(df_clean: pd.DataFrame):
+    """Khoảng ngày (đầu, cuối) của giai đoạn tính RFM (Năm 1)."""
+    end = _pick_y1_anchor_date(df_clean)
+    dates = df_clean["InvoiceDate"]
+    y1 = dates[(dates >= "2009-12-01") & (dates <= end)]
+    return pd.Timestamp(y1.min() if not y1.empty else dates.min()), end
+
+
+def _order_dates(df_clean: pd.DataFrame, n_orders: int, days_ago: int = 0) -> list:
+    """Rải n đơn hàng lùi dần từ lần mua cuối, luôn nằm trong giai đoạn tính RFM."""
+    start, end = _order_window(df_clean)
+    last = max(start, end - pd.Timedelta(days=int(days_ago)))
+    gap = min(pd.Timedelta(days=5), (last - start) / max(n_orders - 1, 1))
+    return [last - gap * i for i in range(n_orders)]
+
+
 def _build_new_tx_rows(
     df_clean: pd.DataFrame,
     customer_id: str,
@@ -2458,8 +2483,8 @@ def _build_new_tx_rows(
     n_orders: int,
     qty_per_order: int,
     unit_price: float,
+    days_ago: int = 0,
 ) -> pd.DataFrame:
-    anchor_dt = _pick_y1_anchor_date(df_clean)
     inv_start = _next_invoice_no(df_clean)
     desc_clean = (description or "Đơn hàng khách hàng mới").strip()
     ctry_clean = (country or "Vietnam").strip()
@@ -2467,8 +2492,7 @@ def _build_new_tx_rows(
     qty = max(1, int(qty_per_order))
     price = max(0.01, float(unit_price))
     rows = []
-    for i in range(n_ord):
-        dt = anchor_dt - pd.Timedelta(days=i * 5)
+    for i, dt in enumerate(_order_dates(df_clean, n_ord, days_ago)):
         rows.append({
             "InvoiceNo": str(inv_start + i),
             "StockCode": "99001",
@@ -2547,17 +2571,215 @@ def _check_customer_input(phone: str, name: str, email: str, phone_df: pd.DataFr
     return errors
 
 
-def render_customer_edit_card(searched_phone: str = ""):
-    """Khung sửa thông tin khách hàng đã lưu trong danh bạ."""
+# ==============================================================================
+# TỰ XẾP NHÓM KHÁCH HÀNG THEO SỐ ĐƠN MUA
+#   F = thứ hạng của số đơn so với toàn bộ khách Năm 1 (chia 5 bậc như bảng RFM)
+#   R = thứ hạng của lần mua gần nhất. Nhóm suy ra từ cặp (R, F) theo ma trận 5×5
+# ==============================================================================
+
+MAX_ORDERS_INPUT = 200
+# Khung chạy độc lập: gõ số đơn chỉ tính lại khung này, không tải lại cả trang (Streamlit từ 1.37)
+_fragment = getattr(st, "fragment", lambda func: func)
+
+
+def _cid_key(value) -> str:
+    text = "" if value is None else str(value).strip()
+    return "" if text.lower() == "nan" else text.removesuffix(".0")
+
+
+def _rfm_row(rfm_df: pd.DataFrame, cid: str):
+    """Dòng RFM hiện tại của khách, hoặc None nếu khách chưa có đơn nào trong Năm 1."""
+    key = _cid_key(cid)
+    if not key or rfm_df is None or rfm_df.empty:
+        return None
+    hit = rfm_df[rfm_df["CustomerID"].map(_cid_key) == key]
+    return None if hit.empty else hit.iloc[0]
+
+
+def _frame_with_customer(rfm_df: pd.DataFrame, cid: str) -> pd.DataFrame:
+    """Bảng R/F/M có sẵn một dòng cho khách `cid`, xếp theo mã khách như compute_rfm_and_validation."""
+    key = _cid_key(cid) or "0"
+    frame = rfm_df[["CustomerID", "Recency", "Frequency", "Monetary"]].copy()
+    frame["_me"] = frame["CustomerID"].map(_cid_key) == key
+    if not frame["_me"].any():
+        number = pd.to_numeric(key, errors="coerce")
+        if pd.api.types.is_numeric_dtype(frame["CustomerID"]) and pd.notna(number):
+            new_id = number
+        else:
+            frame["CustomerID"] = frame["CustomerID"].map(_cid_key)
+            new_id = key
+        row = pd.DataFrame([{"CustomerID": new_id, "Recency": 1, "Frequency": 1, "Monetary": 0.0, "_me": True}])
+        frame = pd.concat([frame, row], ignore_index=True)
+    return frame.sort_values("CustomerID", kind="stable").reset_index(drop=True)
+
+
+def classify_by_orders(rfm_df: pd.DataFrame, cid: str, orders: int, days_ago: int, money: float) -> dict:
+    """Xếp nhóm một khách theo số đơn, dùng đúng cách chấm điểm của bảng RFM."""
+    frame = _frame_with_customer(rfm_df, cid)
+    me = frame["_me"]
+    frame["Recency"] = frame["Recency"].astype(float).mask(me, float(days_ago) + 1)
+    frame["Frequency"] = frame["Frequency"].astype(float).mask(me, float(orders))
+    frame["Monetary"] = frame["Monetary"].astype(float).mask(me, float(money))
+    r = int(_score_quintile(frame["Recency"], ascending=False)[me].iloc[0])
+    f = int(_score_quintile(frame["Frequency"], ascending=True)[me].iloc[0])
+    m = int(_score_quintile(frame["Monetary"], ascending=True)[me].iloc[0])
+    return {"segment": _segment_of_cell(r, f), "R": r, "F": f, "M": m}
+
+
+def order_ladder(rfm_df: pd.DataFrame, cid: str, r_score: int) -> list:
+    """Bậc thang số đơn -> nhóm khi giữ nguyên điểm R. Trả về [(từ, đến hoặc None, nhóm)]."""
+    frame = _frame_with_customer(rfm_df, cid)
+    me = frame["_me"]
+    steps = []
+    for n in range(1, MAX_ORDERS_INPUT + 1):
+        f = int(_score_quintile(frame["Frequency"].astype(float).mask(me, float(n)), ascending=True)[me].iloc[0])
+        seg = _segment_of_cell(r_score, f)
+        if not steps or steps[-1][2] != seg:
+            steps.append([n, n, seg])
+        steps[-1][1] = n
+        if f == 5:
+            break
+    steps[-1][1] = None
+    return [tuple(x) for x in steps]
+
+
+def render_segment_preview(rfm_df: pd.DataFrame, cid: str, orders: int, days_ago: int, money: float) -> str:
+    """Thẻ xem trước: linh vật, tên nhóm, điểm và bậc thang số đơn. Trả về tên nhóm."""
+    res = classify_by_orders(rfm_df, cid, orders, days_ago, money)
+    seg = res["segment"]
+    steps = []
+    for lo, hi, name in order_ladder(rfm_df, cid, res["R"]):
+        label = f"từ {lo} đơn" if hi is None else (f"{lo} đơn" if lo == hi else f"{lo}–{hi} đơn")
+        on = " is-on" if orders >= lo and (hi is None or orders <= hi) else ""
+        steps.append(f'<span class="ladder-step{on}"><i style="background:{ALL_SEG_COLORS[name]};"></i>{label}: <b>{name}</b></span>')
+    when = "vừa mua gần đây" if days_ago == 0 else f"mua lần cuối {days_ago} ngày trước"
+    st.markdown(
+        f'<div class="profile-box has-mascot">{buddy_avatar_svg(seg, 84)}<div class="profile-main">'
+        f'<div class="profile-top"><span class="profile-id">Tự xếp nhóm: {seg}</span>'
+        f'<span class="seg-badge" style="background:{ALL_SEG_COLORS[seg]};">R{res["R"]} F{res["F"]} M{res["M"]}</span></div>'
+        f'<div class="strat-desc"><b>{orders} đơn</b>, {when}. {ALL_SEG_STRATEGIES.get(seg, "")}</div>'
+        f'<div class="ladder">{"".join(steps)}</div>'
+        f'</div></div>',
+        unsafe_allow_html=True,
+    )
+    return seg
+
+
+def _with_live_segment(phone_df: pd.DataFrame, rfm_df: pd.DataFrame) -> pd.DataFrame:
+    """Danh bạ kèm số đơn và phân khúc đang có trong bảng RFM (điểm là xếp hạng nên có thể dịch chuyển)."""
+    out = phone_df.copy()
+    live = rfm_df.assign(_k=rfm_df["CustomerID"].map(_cid_key)).drop_duplicates("_k").set_index("_k")
+    keys = out["CustomerID"].map(_cid_key)
+    out["PhanKhuc"] = keys.map(live["Segment"]).fillna(out["PhanKhuc"])
+    out.insert(out.columns.get_loc("PhanKhuc"), "SoDon", keys.map(live["Frequency"]).fillna(0).astype(int))
+    return out
+
+
+def _check_customer_id(cid: str, phone_df: pd.DataFrame, skip_idx=None) -> list:
+    key = _cid_key(cid)
+    others = phone_df if skip_idx is None else phone_df.drop(index=skip_idx)
+    same = others[others["CustomerID"].map(_cid_key) == key] if key else others.iloc[0:0]
+    return [f"Mã CustomerID {key} đang thuộc về khách hàng khác: {same.iloc[0]['HoTen']}."] if not same.empty else []
+
+
+@_fragment
+def render_new_customer_form(norm_phone: str, df_clean: pd.DataFrame, rfm_df: pd.DataFrame):
+    """Form thêm khách mới; phân khúc tự tính theo số đơn đã mua."""
+    phone_df = st.session_state["phone_directory"]
+    auto_cid = _next_customer_id(df_clean, phone_df)
+    country_opts = df_clean["Country"].value_counts().head(12).index.astype(str).tolist() if "Country" in df_clean.columns else []
+    country_opts += [c for c in ("Vietnam", "United Kingdom", "Singapore") if c not in country_opts]
+    start, end = _order_window(df_clean)
+    k = f"new_{norm_phone}"
+
+    f1, f2 = st.columns(2)
+    with f1:
+        name = st.text_input("Họ và tên khách hàng *:", placeholder="Nguyễn Văn A", key=f"{k}_name")
+        email = st.text_input("Email:", placeholder="nguyenvana@gmail.com", key=f"{k}_email")
+        country = st.selectbox("Quốc gia:", country_opts, key=f"{k}_country")
+    with f2:
+        cid_in = st.text_input("Mã CustomerID (tự sinh, có thể sửa):", value=auto_cid, key=f"{k}_cid")
+        desc = st.text_input("Sản phẩm đơn đầu tiên:", value="Đơn hàng khách hàng mới", key=f"{k}_desc")
+        note = st.text_input("Ghi chú:", placeholder="Nguồn khách / Nhu cầu quan tâm...", key=f"{k}_note")
+
+    o1, o2 = st.columns(2)
+    with o1:
+        orders = int(st.number_input("Số đơn đã mua:", min_value=1, max_value=MAX_ORDERS_INPUT, value=1, step=1, key=f"{k}_orders"))
+        qty = int(st.number_input("Số lượng / đơn:", min_value=1, max_value=500, value=2, step=1, key=f"{k}_qty"))
+    with o2:
+        days = int(st.number_input(
+            "Lần mua gần nhất cách đây (ngày):", min_value=0, max_value=max((end - start).days, 1), value=0, step=10, key=f"{k}_days",
+            help=f"Đếm lùi từ ngày cuối của kỳ phân tích ({end:%d/%m/%Y}). Khách vừa mua thì để 0.",
+        ))
+        price = float(st.number_input("Đơn giá (£):", min_value=0.5, max_value=100000.0, value=25.0, step=5.0, key=f"{k}_price"))
+
+    cid = _cid_key(cid_in) or auto_cid
+    known = _rfm_row(rfm_df, cid)  # mã đã có sẵn trong dữ liệu gốc thì cộng dồn đơn
+    total_orders = orders + (int(known["Frequency"]) if known is not None else 0)
+    total_money = orders * qty * price + (float(known["Monetary"]) if known is not None else 0.0)
+    total_days = min(days, int(known["Recency"]) - 1) if known is not None else days
+    if known is not None:
+        st.info(f"Mã {cid} đã có {int(known['Frequency'])} đơn trong dữ liệu, số đơn mới sẽ được cộng thêm.")
+    seg = render_segment_preview(rfm_df, cid, total_orders, total_days, total_money)
+    sync = st.checkbox("Ghi đơn hàng vào dữ liệu RFM (cập nhật luôn KPI, biểu đồ và phân khúc)", value=True, key=f"{k}_sync")
+
+    if st.button("Lưu khách hàng mới", key=f"{k}_save", type="primary", use_container_width=True):
+        _init_phone_directory(rfm_df)
+        phone_df = st.session_state["phone_directory"]
+        errors = _check_customer_input(norm_phone, name, email, phone_df) + _check_customer_id(cid, phone_df)
+        if errors:
+            for msg in errors:
+                st.error(msg)
+            return
+        if sync:
+            new_tx = _build_new_tx_rows(df_clean, cid, country, desc, orders, qty, price, days)
+            _save_added_transactions(pd.concat([_load_added_transactions(), new_tx], ignore_index=True))
+        new_row = pd.DataFrame([{
+            "SDT": norm_phone, "HoTen": name.strip(), "Email": email.strip(),
+            "CustomerID": cid, "PhanKhuc": seg, "GhiChu": note.strip(),
+            "NgayTao": pd.Timestamp.now(tz="Asia/Ho_Chi_Minh").strftime("%Y-%m-%d %H:%M"),
+        }])
+        _save_phone_directory(pd.concat([phone_df, new_row], ignore_index=True))
+        st.session_state["phone_flash"] = f"Đã thêm **{name.strip()}** (mã `{cid}`) với **{total_orders} đơn**, xếp nhóm **{seg}**."
+        st.rerun()
+
+
+def _apply_order_edit(df_clean: pd.DataFrame, old_cid: str, new_cid: str, n_added: int, days: int, value: float, redate: bool, revalue: bool):
+    """Cập nhật các đơn thêm tay của một khách: đổi mã, thêm/bớt số đơn, ngày mua và giá trị đơn."""
+    tx = _load_added_transactions()
+    mine = tx["CustomerID"].map(_cid_key) == _cid_key(old_cid) if _cid_key(old_cid) else pd.Series(False, index=tx.index)
+    rows = tx[mine].sort_values("InvoiceDate", ascending=False)
+    rest = tx[~mine]
+    changed_count = n_added != len(rows)
+    if n_added < len(rows):
+        rows = rows.head(n_added)
+    elif n_added > len(rows):
+        same = df_clean[df_clean["CustomerID"].map(_cid_key).isin({_cid_key(old_cid), _cid_key(new_cid)} - {""})]
+        country = str(same.iloc[0]["Country"]) if not same.empty else "Vietnam"
+        extra = _build_new_tx_rows(df_clean, new_cid, country, "Đơn hàng bổ sung", n_added - len(rows), 1, value)
+        rows = pd.concat([rows, extra], ignore_index=True) if len(rows) else extra
+    rows = rows.copy()
+    if len(rows):
+        rows["CustomerID"] = _cid_key(new_cid)
+        if redate or changed_count:
+            rows["InvoiceDate"] = _order_dates(df_clean, len(rows), days)
+        if revalue:
+            rows["UnitPrice"] = (value / rows["Quantity"]).round(4)
+            rows["TotalPrice"] = round(value, 2)
+    _save_added_transactions(pd.concat([rest, rows], ignore_index=True) if len(rows) else rest)
+
+
+@_fragment
+def render_customer_edit_card(searched_phone: str, df_clean: pd.DataFrame, rfm_df: pd.DataFrame):
+    """Khung sửa thông tin khách hàng đã lưu; phân khúc tự tính lại theo số đơn."""
     phone_df = st.session_state["phone_directory"]
     if phone_df.empty:
         return
     found = phone_df.index[phone_df["SDT"].astype(str) == searched_phone].tolist() if searched_phone else []
     options = phone_df.index.tolist()
-    seg_options = SEG_ORDER + ["Others"]
 
     with glass_card():
-        card_header("Sửa thông tin khách hàng", "Chọn khách hàng bị nhập sai, sửa lại rồi bấm lưu")
+        card_header("Sửa thông tin khách hàng", "Sửa thông tin hoặc số đơn, phân khúc sẽ tự xếp lại theo số đơn mua")
         idx = st.selectbox(
             "Chọn khách hàng cần sửa:", options,
             index=options.index(found[-1]) if found else 0,
@@ -2565,43 +2787,101 @@ def render_customer_edit_card(searched_phone: str = ""):
             key=f"edit_pick_{searched_phone}_{found[-1] if found else 'none'}",
         )
         cur = phone_df.loc[idx]
-        cur_seg = cur["PhanKhuc"] if cur["PhanKhuc"] in seg_options else "Others"
-        # Khóa gắn với nội dung hiện tại, nên form tự nạp lại khi đổi khách hoặc sau khi lưu
-        key = f"edit_{idx}_{abs(hash(tuple(cur.astype(str))))}"
+        old_cid = _cid_key(cur["CustomerID"])
+        start, end = _order_window(df_clean)
 
-        with st.form(f"{key}_form"):
-            e1, e2 = st.columns(2)
-            with e1:
-                name = st.text_input("Họ và tên *:", value=cur["HoTen"], key=f"{key}_name")
-                phone_raw = st.text_input("Số điện thoại *:", value=cur["SDT"], key=f"{key}_phone")
-                email = st.text_input("Email:", value=cur["Email"], key=f"{key}_email")
-            with e2:
-                cid = st.text_input("Mã CustomerID:", value=cur["CustomerID"], key=f"{key}_cid")
-                seg = st.selectbox("Phân khúc:", seg_options, index=seg_options.index(cur_seg), key=f"{key}_seg")
-                note = st.text_input("Ghi chú:", value=cur["GhiChu"], key=f"{key}_note")
-            saved = st.form_submit_button("Lưu thay đổi", use_container_width=True)
+        # Đơn của khách = đơn có sẵn trong dữ liệu gốc (không sửa được) + đơn thêm tay (sửa được)
+        tx = _load_added_transactions()
+        mine = tx[tx["CustomerID"].map(_cid_key) == old_cid] if old_cid else tx.iloc[0:0]
+        live = _rfm_row(rfm_df, old_cid)
+        cur_orders = int(live["Frequency"]) if live is not None else 0
+        base_orders = max(0, cur_orders - len(mine))
+        cur_days = max(0, int(live["Recency"]) - 1) if live is not None else 0
+        cur_value = round(float(mine["TotalPrice"].mean()), 2) if len(mine) else 50.0
+        base_money = (float(live["Monetary"]) if live is not None else 0.0) - float(mine["TotalPrice"].sum())
 
-        if saved:
+        # Khóa gắn với nội dung hiện tại, nên khung tự nạp lại khi đổi khách hoặc sau khi lưu
+        key = f"edit_{idx}_{abs(hash((*cur.astype(str), cur_orders, cur_days, cur_value)))}"
+        e1, e2 = st.columns(2)
+        with e1:
+            name = st.text_input("Họ và tên *:", value=cur["HoTen"], key=f"{key}_name")
+            phone_raw = st.text_input("Số điện thoại *:", value=cur["SDT"], key=f"{key}_phone")
+            email = st.text_input("Email:", value=cur["Email"], key=f"{key}_email")
+        with e2:
+            cid_in = st.text_input("Mã CustomerID:", value=cur["CustomerID"], key=f"{key}_cid")
+            note = st.text_input("Ghi chú:", value=cur["GhiChu"], key=f"{key}_note")
+            orders = int(st.number_input(
+                "Số đơn đã mua:", min_value=base_orders, max_value=max(MAX_ORDERS_INPUT, cur_orders + MAX_ORDERS_INPUT),
+                value=cur_orders, step=1, key=f"{key}_orders",
+                help=f"{base_orders} đơn nằm trong dữ liệu gốc nên không giảm được, {len(mine)} đơn được thêm trên web.",
+            ))
+        days, value = cur_days, cur_value
+        if base_orders == 0 and orders > 0:
+            d1, d2 = st.columns(2)
+            with d1:
+                days = int(st.number_input(
+                    "Lần mua gần nhất cách đây (ngày):", min_value=0, max_value=max((end - start).days, cur_days, 1), value=cur_days, step=10,
+                    key=f"{key}_days", help=f"Đếm lùi từ ngày cuối của kỳ phân tích ({end:%d/%m/%Y}). Khách vừa mua thì để 0.",
+                ))
+            with d2:
+                value = float(st.number_input("Giá trị trung bình mỗi đơn (£):", min_value=0.5, max_value=1000000.0, value=max(cur_value, 0.5), step=5.0, key=f"{key}_value"))
+        elif orders > base_orders:
+            value = float(st.number_input("Giá trị trung bình mỗi đơn thêm (£):", min_value=0.5, max_value=1000000.0, value=max(cur_value, 0.5), step=5.0, key=f"{key}_value"))
+            days = 0 if orders != cur_orders else cur_days
+
+        new_cid = _cid_key(cid_in)
+        n_added = orders - base_orders
+        cid_changed = new_cid != old_cid
+        if orders == 0:
+            seg = str(cur["PhanKhuc"]).strip() or "Others"
+            st.info(f"Khách này chưa có đơn hàng nào nên tạm giữ nhóm cũ ({seg}). Nhập số đơn đã mua để hệ thống tự xếp nhóm.")
+        elif cid_changed:
+            target = _rfm_row(rfm_df, new_cid)  # chuyển sang mã khác: đơn thêm tay đi theo mã mới
+            t_orders = n_added + (int(target["Frequency"]) if target is not None else 0)
+            t_money = n_added * value + (float(target["Monetary"]) if target is not None else 0.0)
+            t_days = min(days, int(target["Recency"]) - 1) if target is not None else days
+            if t_orders > 0:
+                seg = render_segment_preview(rfm_df, new_cid, t_orders, t_days, t_money)
+            else:
+                seg = str(cur["PhanKhuc"]).strip() or "Others"
+                st.info("Mã mới chưa có đơn hàng nào, phân khúc tạm giữ như cũ.")
+        else:
+            seg = render_segment_preview(rfm_df, old_cid or "0", orders, days, base_money + n_added * value)
+
+        if st.button("Lưu thay đổi", key=f"{key}_save", type="primary", use_container_width=True):
+            _init_phone_directory(rfm_df)
+            fresh = st.session_state["phone_directory"]
+            if idx not in fresh.index or tuple(fresh.loc[idx].astype(str)) != tuple(cur.astype(str)):
+                st.warning("Khách hàng này vừa được người khác sửa. Hãy tải lại trang để xem thông tin mới nhất.")
+                return
+            if n_added > 0 and not new_cid:
+                new_cid = _next_customer_id(df_clean, fresh)
             phone = _normalize_phone(phone_raw)
-            new_vals = {
-                "SDT": phone, "HoTen": name.strip(), "Email": email.strip(),
-                "CustomerID": cid.strip(), "PhanKhuc": seg, "GhiChu": note.strip(),
-            }
-            errors = _check_customer_input(phone, name, email, phone_df, skip_idx=idx)
+            errors = _check_customer_input(phone, name, email, fresh, skip_idx=idx) + _check_customer_id(new_cid, fresh, skip_idx=idx)
             if errors:
                 for msg in errors:
                     st.error(msg)
-            elif all(str(cur[c]) == v for c, v in new_vals.items()):
+                return
+            new_vals = {
+                "SDT": phone, "HoTen": name.strip(), "Email": email.strip(),
+                "CustomerID": new_cid, "PhanKhuc": seg, "GhiChu": note.strip(),
+            }
+            count_changed, redate, revalue = n_added != len(mine), days != cur_days, abs(value - cur_value) > 0.004
+            tx_changed = count_changed or (n_added > 0 and (redate or revalue or cid_changed))
+            same_info = all(str(cur[c]).strip() == v for c, v in new_vals.items() if c != "PhanKhuc")
+            if same_info and not tx_changed and str(cur["PhanKhuc"]) == seg:
                 st.info("Chưa có thông tin nào thay đổi.")
-            else:
-                updated = phone_df.copy()
-                for col, val in new_vals.items():
-                    updated.at[idx, col] = val
-                _save_phone_directory(updated)
-                st.session_state["phone_flash"] = f"Đã cập nhật thông tin khách hàng **{new_vals['HoTen']}**."
-                if searched_phone and searched_phone == str(cur["SDT"]):
-                    st.session_state["phone_search_next"] = phone  # ô tra cứu đi theo số mới
-                st.rerun()
+                return
+            if tx_changed:
+                _apply_order_edit(df_clean, old_cid, new_cid, n_added, days, value, redate, revalue)
+            updated = fresh.copy()
+            for col, val in new_vals.items():
+                updated.at[idx, col] = val
+            _save_phone_directory(updated)
+            st.session_state["phone_flash"] = f"Đã cập nhật **{new_vals['HoTen']}**: {orders} đơn, nhóm **{seg}**."
+            if searched_phone and searched_phone == str(cur["SDT"]):
+                st.session_state["phone_search_next"] = phone  # ô tra cứu đi theo số mới
+            st.rerun()
 
 
 # ==============================================================================
@@ -3403,87 +3683,28 @@ elif selected_page == "Tra cứu khách hàng":
                                     )
                                     st.rerun()
                     else:
-                        st.warning(f"🆕 **Chưa có khách hàng** với SĐT `{norm_phone}`. Nhập thông tin bên dưới để thêm thẳng vào dữ liệu hệ thống:")
-                        auto_cid = _next_customer_id(df_clean, phone_df)
-                        country_opts = []
-                        if df_clean is not None and not df_clean.empty and "Country" in df_clean.columns:
-                            country_opts = df_clean["Country"].value_counts().head(12).index.astype(str).tolist()
-                        for default_c in ("Vietnam", "United Kingdom", "Singapore"):
-                            if default_c not in country_opts:
-                                country_opts.append(default_c)
-                        with st.form("add_customer_phone_form", clear_on_submit=False):
-                            f1, f2 = st.columns(2)
-                            with f1:
-                                new_name = st.text_input("Họ và tên khách hàng *:", placeholder="Nguyễn Văn A")
-                                new_email = st.text_input("Email:", placeholder="nguyenvana@gmail.com")
-                                new_country = st.selectbox("Quốc gia:", country_opts, index=0)
-                            with f2:
-                                new_cid = st.text_input("Mã CustomerID:", value=auto_cid)
-                                new_desc = st.text_input("Sản phẩm đơn đầu tiên:", value="Đơn hàng khách hàng mới")
-                                new_note = st.text_input("Ghi chú:", placeholder="Nguồn khách / Nhu cầu quan tâm...")
-                            st.caption("Thông tin đơn hàng khởi tạo (ghi thẳng vào tập giao dịch để tự động tính điểm RFM):")
-                            o1, o2, o3 = st.columns(3)
-                            with o1:
-                                new_orders = st.number_input("Số đơn hàng:", min_value=1, max_value=50, value=1, step=1)
-                            with o2:
-                                new_qty = st.number_input("Số lượng / đơn:", min_value=1, max_value=500, value=2, step=1)
-                            with o3:
-                                new_price = st.number_input("Đơn giá (£):", min_value=0.5, max_value=100000.0, value=25.0, step=5.0)
-                            sync_to_rfm = st.checkbox("Ghi thẳng vào dữ liệu giao dịch RFM (tự động cập nhật toàn bộ KPI, biểu đồ & phân khúc)", value=True)
-                            submitted = st.form_submit_button("Lưu & thêm vào dữ liệu hệ thống", use_container_width=True)
-                            if submitted:
-                                add_errors = _check_customer_input(norm_phone, new_name, new_email, phone_df)
-                                final_cid = new_cid.strip() or auto_cid
-                                if add_errors:
-                                    for msg in add_errors:
-                                        st.error(msg)
-                                else:
-                                    assigned_seg = "Potential Loyalists"
-                                    extra_msg = ""
-                                    if sync_to_rfm and df_clean is not None:
-                                        new_tx = _build_new_tx_rows(df_clean, final_cid, new_country, new_desc, new_orders, new_qty, new_price)
-                                        cur_added = _load_added_transactions()
-                                        all_added = pd.concat([cur_added, new_tx], ignore_index=True)
-                                        _save_added_transactions(all_added)
-                                        # Tính nhanh phân khúc thực tế vừa đạt được
-                                        try:
-                                            tmp_merged, _, _, _ = _merge_added_transactions(df_clean, raw_rows, log_df, new_tx)
-                                            tmp_rfm, _ = compute_rfm_and_validation(tmp_merged)
-                                            m_seg = tmp_rfm[tmp_rfm["CustomerID"].astype(str).str.replace(r"\.0$", "", regex=True) == str(final_cid).removesuffix(".0")]
-                                            if not m_seg.empty:
-                                                assigned_seg = str(m_seg.iloc[0]["Segment"])
-                                        except Exception:
-                                            pass
-                                        total_val = float(new_tx["TotalPrice"].sum())
-                                        extra_msg = f" kèm **{int(new_orders)} đơn (£{total_val:,.2f})** vào thẳng dữ liệu RFM — xếp nhóm **{assigned_seg}**"
-
-                                    new_row = pd.DataFrame([{
-                                        "SDT": norm_phone, "HoTen": new_name.strip(), "Email": new_email.strip(),
-                                        "CustomerID": final_cid, "PhanKhuc": assigned_seg, "GhiChu": new_note.strip(),
-                                        "NgayTao": pd.Timestamp.now(tz="Asia/Ho_Chi_Minh").strftime("%Y-%m-%d %H:%M"),
-                                    }])
-                                    _save_phone_directory(pd.concat([phone_df, new_row], ignore_index=True))
-                                    st.session_state["phone_flash"] = f"Đã thêm khách hàng **{new_name.strip()}** (Mã KH `{final_cid}`, SĐT `{norm_phone}`){extra_msg}!"
-                                    st.rerun()
+                        st.warning(f"🆕 **Chưa có khách hàng** với SĐT `{norm_phone}`. Nhập thông tin và số đơn đã mua, hệ thống tự xếp nhóm:")
+                        render_new_customer_form(norm_phone, df_clean, rfm_df)
 
             st.write("")
+            directory_view = _with_live_segment(st.session_state["phone_directory"], rfm_df)
             with glass_card():
                 h_l, h_r = st.columns([2, 1])
                 with h_l:
                     card_header("Danh bạ khách hàng đã lưu", f"Tổng cộng {len(st.session_state['phone_directory']):,} khách hàng trong hệ thống")
                 with h_r:
-                    csv_phone = st.session_state["phone_directory"].to_csv(index=False, encoding="utf-8-sig").encode("utf-8-sig")
+                    csv_phone = directory_view.to_csv(index=False, encoding="utf-8-sig").encode("utf-8-sig")
                     st.download_button("Tải danh bạ SĐT (.csv)", data=csv_phone, file_name="danh_ba_khach_hang_sdt.csv", mime="text/csv", use_container_width=True)
                 st.dataframe(
-                    st.session_state["phone_directory"].rename(columns={
+                    directory_view.rename(columns={
                         "SDT": "Số điện thoại", "HoTen": "Họ và tên", "Email": "Email",
-                        "CustomerID": "Mã CustomerID", "PhanKhuc": "Phân khúc", "GhiChu": "Ghi chú", "NgayTao": "Ngày tạo",
+                        "CustomerID": "Mã CustomerID", "SoDon": "Số đơn", "PhanKhuc": "Phân khúc", "GhiChu": "Ghi chú", "NgayTao": "Ngày tạo",
                     }),
                     use_container_width=True, hide_index=True,
                 )
 
             st.write("")
-            render_customer_edit_card(norm_phone)
+            render_customer_edit_card(norm_phone, df_clean, rfm_df)
 
         with sub_tab_rfm:
             with glass_card():
