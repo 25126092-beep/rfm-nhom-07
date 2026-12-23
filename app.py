@@ -7,6 +7,7 @@ import pandas as pd
 import numpy as np
 import plotly.express as px
 import plotly.graph_objects as go
+from PIL import Image
 from data_cleaning import clean
 
 def find_logo_file():
@@ -21,9 +22,16 @@ def find_logo_file():
 
 LOGO_FILE = find_logo_file()
 
+# Logo mặc định của nhóm (bánh burger), dùng khi không có file logo riêng cạnh app
+BRAND_LOGO_B64 = (
+    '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'
+)
+
 st.set_page_config(
     page_title="RFM Enterprise CRM • Nhóm 07",
-    page_icon=LOGO_FILE or "📊",
+    page_icon=LOGO_FILE or Image.open(io.BytesIO(base64.b64decode(BRAND_LOGO_B64))),
     layout="wide",
     initial_sidebar_state="collapsed",
 )
@@ -550,16 +558,13 @@ def buddy_avatar_svg(seg: str, size: int = 54) -> str:
 
 
 def brand_logo_html() -> str:
-    """Logo góc trái: dùng file logo.png (hoặc .jpg, .webp) đặt cạnh app nếu có, nếu không thì vẽ viên gạch."""
+    """Logo góc trái: dùng file logo.png (hoặc .jpg, .webp) đặt cạnh app nếu có, nếu không thì dùng bánh burger."""
     if LOGO_FILE:
         with open(LOGO_FILE, "rb") as fp:
             data = base64.b64encode(fp.read()).decode("ascii")
         kind = "jpeg" if LOGO_FILE.endswith(("jpg", "jpeg")) else LOGO_FILE.rsplit(".", 1)[-1]
         return f'<img class="brand-logo" src="data:image/{kind};base64,{data}" alt="Logo"/>'
-    return (
-        '<svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'
-        f'{_iso_block(32, 26, 28, 18, "#FFC93C", 2)}</svg>'
-    )
+    return f'<img class="brand-logo" src="data:image/webp;base64,{BRAND_LOGO_B64}" alt="Logo"/>'
 
 
 def buddy_scene_svg(cast: list, width: int = 260, sky: str = "#BFE6FF", names: bool = False) -> str:
@@ -831,7 +836,7 @@ div[data-testid="stVerticalBlock"]:has(> div[data-testid="stElementContainer"] .
 
 /* Biệt đội 5 phân khúc: nhún nhẹ */
 .buddy-legend { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-top: 10px; font-size: 0.9rem; color: var(--muted); }
-.brand-logo { width: 54px; height: 54px; object-fit: contain; border-radius: 12px; }
+.brand-logo { width: 62px; height: 62px; object-fit: contain; border-radius: 12px; }
 .bd { animation: bd-hop 2.8s ease-in-out infinite; }
 @keyframes bd-hop { 0%, 60%, 100% { transform: translateY(0); } 75% { transform: translateY(-7px); } 88% { transform: translateY(1px); } }
 .bd-sign { font-family: var(--font-display); font-weight: 800; fill: #262B70; }
@@ -2314,8 +2319,7 @@ def _normalize_phone(raw_phone: str) -> str:
 
 
 def _init_phone_directory(rfm_df: pd.DataFrame):
-    if "phone_directory" in st.session_state and isinstance(st.session_state["phone_directory"], pd.DataFrame):
-        return
+    # Luôn đọc bản mới nhất từ file, để người này lưu không ghi đè mất thay đổi của người khác
     if os.path.exists(PHONE_DB_FILE):
         try:
             df_p = pd.read_csv(PHONE_DB_FILE, dtype=str).fillna("")
@@ -2326,6 +2330,8 @@ def _init_phone_directory(rfm_df: pd.DataFrame):
             return
         except Exception:
             pass
+    if isinstance(st.session_state.get("phone_directory"), pd.DataFrame):
+        return
 
     sample_rows = []
     demo_phones = ["0901234567", "0912345678", "0987654321"]
@@ -2351,6 +2357,82 @@ def _save_phone_directory(df_p: pd.DataFrame):
         df_p[PHONE_COLS].to_csv(PHONE_DB_FILE, index=False, encoding="utf-8-sig")
     except Exception:
         pass
+
+
+def _check_customer_input(phone: str, name: str, email: str, phone_df: pd.DataFrame, skip_idx=None) -> list:
+    """Kiểm tra thông tin nhập tay, trả về danh sách lỗi (rỗng nếu hợp lệ). skip_idx là dòng đang sửa."""
+    errors = []
+    if not name.strip():
+        errors.append("Vui lòng nhập họ và tên khách hàng.")
+    if not 9 <= len(phone) <= 11:
+        errors.append("Số điện thoại cần có từ 9 đến 11 chữ số.")
+    else:
+        others = phone_df if skip_idx is None else phone_df.drop(index=skip_idx)
+        same = others[others["SDT"].astype(str) == phone]
+        if not same.empty:
+            errors.append(f"Số {phone} đang thuộc về khách hàng khác: {same.iloc[0]['HoTen']}.")
+    mail = email.strip()
+    if mail and ("@" not in mail or "." not in mail.split("@")[-1] or " " in mail):
+        errors.append("Email chưa đúng dạng, ví dụ: ten@gmail.com.")
+    return errors
+
+
+def render_customer_edit_card(searched_phone: str = ""):
+    """Khung sửa thông tin khách hàng đã lưu trong danh bạ."""
+    phone_df = st.session_state["phone_directory"]
+    if phone_df.empty:
+        return
+    found = phone_df.index[phone_df["SDT"].astype(str) == searched_phone].tolist() if searched_phone else []
+    options = phone_df.index.tolist()
+    seg_options = SEG_ORDER + ["Others"]
+
+    with glass_card():
+        card_header("Sửa thông tin khách hàng", "Chọn khách hàng bị nhập sai, sửa lại rồi bấm lưu")
+        idx = st.selectbox(
+            "Chọn khách hàng cần sửa:", options,
+            index=options.index(found[-1]) if found else 0,
+            format_func=lambda i: f"{phone_df.at[i, 'HoTen']} ({phone_df.at[i, 'SDT']})",
+            key=f"edit_pick_{searched_phone}_{found[-1] if found else 'none'}",
+        )
+        cur = phone_df.loc[idx]
+        cur_seg = cur["PhanKhuc"] if cur["PhanKhuc"] in seg_options else "Others"
+        # Khóa gắn với nội dung hiện tại, nên form tự nạp lại khi đổi khách hoặc sau khi lưu
+        key = f"edit_{idx}_{abs(hash(tuple(cur.astype(str))))}"
+
+        with st.form(f"{key}_form"):
+            e1, e2 = st.columns(2)
+            with e1:
+                name = st.text_input("Họ và tên *:", value=cur["HoTen"], key=f"{key}_name")
+                phone_raw = st.text_input("Số điện thoại *:", value=cur["SDT"], key=f"{key}_phone")
+                email = st.text_input("Email:", value=cur["Email"], key=f"{key}_email")
+            with e2:
+                cid = st.text_input("Mã CustomerID:", value=cur["CustomerID"], key=f"{key}_cid")
+                seg = st.selectbox("Phân khúc:", seg_options, index=seg_options.index(cur_seg), key=f"{key}_seg")
+                note = st.text_input("Ghi chú:", value=cur["GhiChu"], key=f"{key}_note")
+            saved = st.form_submit_button("Lưu thay đổi", use_container_width=True)
+
+        if saved:
+            phone = _normalize_phone(phone_raw)
+            new_vals = {
+                "SDT": phone, "HoTen": name.strip(), "Email": email.strip(),
+                "CustomerID": cid.strip(), "PhanKhuc": seg, "GhiChu": note.strip(),
+            }
+            errors = _check_customer_input(phone, name, email, phone_df, skip_idx=idx)
+            if errors:
+                for msg in errors:
+                    st.error(msg)
+            elif all(str(cur[c]) == v for c, v in new_vals.items()):
+                st.info("Chưa có thông tin nào thay đổi.")
+            else:
+                updated = phone_df.copy()
+                for col, val in new_vals.items():
+                    updated.at[idx, col] = val
+                _save_phone_directory(updated)
+                st.session_state["phone_flash"] = f"Đã cập nhật thông tin khách hàng **{new_vals['HoTen']}**."
+                if searched_phone and searched_phone == str(cur["SDT"]):
+                    st.session_state["phone_search_next"] = phone  # ô tra cứu đi theo số mới
+                st.rerun()
+
 
 # ==============================================================================
 # QUẢN LÝ NGUỒN DỮ LIỆU & TRẠNG THÁI ĐIỀU HƯỚNG
@@ -3061,6 +3143,8 @@ elif selected_page == "Tra cứu khách hàng":
         with sub_tab_phone:
             with glass_card():
                 card_header("Kiểm tra Số điện thoại & Đăng ký khách hàng mới", "Nhập SĐT khách hàng: nếu đã có hệ thống sẽ hiển thị thẻ hồ sơ ngay; nếu chưa có sẽ mở form đăng ký mới")
+                if "phone_search_next" in st.session_state:
+                    st.session_state["phone_search_input"] = st.session_state.pop("phone_search_next")
                 raw_phone_in = st.text_input(
                     "Nhập số điện thoại khách hàng:", placeholder="Ví dụ: 0901234567 hoặc 0988 111 222",
                     key="phone_search_input", help="Tự động bỏ khoảng trắng và dấu gạch ngang",
@@ -3068,6 +3152,8 @@ elif selected_page == "Tra cứu khách hàng":
 
                 norm_phone = _normalize_phone(raw_phone_in)
                 phone_df = st.session_state["phone_directory"]
+                if st.session_state.get("phone_flash"):
+                    st.success(st.session_state.pop("phone_flash"))
 
                 if not raw_phone_in.strip():
                     st.markdown(
@@ -3101,7 +3187,7 @@ elif selected_page == "Tra cứu khách hàng":
                         )
                     else:
                         st.warning(f"🆕 **Chưa có khách hàng** với SĐT `{norm_phone}`. Mời nhập thông tin bên dưới để thêm mới:")
-                        with st.form("add_customer_phone_form", clear_on_submit=True):
+                        with st.form("add_customer_phone_form", clear_on_submit=False):
                             f1, f2 = st.columns(2)
                             with f1:
                                 new_name = st.text_input("Họ và tên khách hàng *:", placeholder="Nguyễn Văn A")
@@ -3112,8 +3198,10 @@ elif selected_page == "Tra cứu khách hàng":
                             new_note = st.text_input("Ghi chú:", placeholder="Nguồn khách / Nhu cầu quan tâm...")
                             submitted = st.form_submit_button("Lưu thông tin khách hàng mới", use_container_width=True)
                             if submitted:
-                                if not new_name.strip():
-                                    st.error("Vui lòng nhập Họ và tên khách hàng trước khi lưu.")
+                                add_errors = _check_customer_input(norm_phone, new_name, new_email, phone_df)
+                                if add_errors:
+                                    for msg in add_errors:
+                                        st.error(msg)
                                 else:
                                     new_row = pd.DataFrame([{
                                         "SDT": norm_phone, "HoTen": new_name.strip(), "Email": new_email.strip(),
@@ -3121,7 +3209,7 @@ elif selected_page == "Tra cứu khách hàng":
                                         "NgayTao": pd.Timestamp.now(tz="Asia/Ho_Chi_Minh").strftime("%Y-%m-%d %H:%M"),
                                     }])
                                     _save_phone_directory(pd.concat([phone_df, new_row], ignore_index=True))
-                                    st.success(f"Đã thêm thành công khách hàng **{new_name.strip()}** (SĐT: `{norm_phone}`)!")
+                                    st.session_state["phone_flash"] = f"Đã thêm khách hàng **{new_name.strip()}** (SĐT: `{norm_phone}`)."
                                     st.rerun()
 
             st.write("")
@@ -3139,6 +3227,9 @@ elif selected_page == "Tra cứu khách hàng":
                     }),
                     use_container_width=True, hide_index=True,
                 )
+
+            st.write("")
+            render_customer_edit_card(norm_phone)
 
         with sub_tab_rfm:
             with glass_card():
