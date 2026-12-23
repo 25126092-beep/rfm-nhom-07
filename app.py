@@ -3418,7 +3418,7 @@ elif selected_page == "Tra cứu khách hàng":
                                 new_email = st.text_input("Email:", placeholder="nguyenvana@gmail.com")
                                 new_country = st.selectbox("Quốc gia:", country_opts, index=0)
                             with f2:
-                                new_cid = st.text_input("Mã CustomerID (tự sinh, có thể sửa):", value=auto_cid)
+                                new_cid = st.text_input("Mã CustomerID:", value=auto_cid)
                                 new_desc = st.text_input("Sản phẩm đơn đầu tiên:", value="Đơn hàng khách hàng mới")
                                 new_note = st.text_input("Ghi chú:", placeholder="Nguồn khách / Nhu cầu quan tâm...")
                             st.caption("Thông tin đơn hàng khởi tạo (ghi thẳng vào tập giao dịch để tự động tính điểm RFM):")
