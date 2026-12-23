@@ -22,8 +22,8 @@ if st.get_option("theme.base") != "dark":
         for _opt, _val in {
             "theme.base": "dark",
             "theme.primaryColor": "#FFC93C",
-            "theme.backgroundColor": "#10183A",
-            "theme.secondaryBackgroundColor": "#18214A",
+            "theme.backgroundColor": "#1B1F56",
+            "theme.secondaryBackgroundColor": "#262B70",
             "theme.textColor": "#F5F7FF",
         }.items():
             st._config.set_option(_opt, _val)
@@ -38,25 +38,6 @@ if st.get_option("theme.base") != "dark":
 # ==============================================================================
 
 
-BRAND_LOGO_SVG = (
-    '<svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">'
-    '<defs>'
-    '<linearGradient id="rbxLogoBg" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#3B82F6"/><stop offset="55%" stop-color="#6366F1"/><stop offset="100%" stop-color="#06B6D4"/>'
-    '</linearGradient>'
-    '<linearGradient id="rbxTiltSq" x1="10" y1="8" x2="34" y2="36" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#BAE6FD"/>'
-    '</linearGradient>'
-    '</defs>'
-    '<rect width="44" height="44" rx="13" fill="url(#rbxLogoBg)"/>'
-    '<rect x="1" y="1" width="42" height="42" rx="12" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1"/>'
-    '<g transform="rotate(14 22 22)">'
-    '<rect x="9.5" y="9.5" width="25" height="25" rx="5.5" fill="url(#rbxTiltSq)"/>'
-    '<rect x="17.5" y="17.5" width="9" height="9" rx="2" fill="#1E3A8A"/>'
-    '</g>'
-    '<circle cx="35.5" cy="9.5" r="3" fill="#FDE047" stroke="#0F172A" stroke-width="1.2"/>'
-    '</svg>'
-)
 GROUP_GROWTH_SVG = (
     '<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">'
     '<defs>'
@@ -196,338 +177,6 @@ CHART_TREND_SVG = (
     '</svg>'
 )
 
-# ==============================================================================
-# BỘ HÌNH MINH HỌA PHONG CÁCH ROBLOX (BLOCKY AVATARS, STUDS, VIP CROWN, ROBUX)
-# ==============================================================================
-
-ROBLOX_SQUAD_BANNER_SVG = (
-    '<svg viewBox="0 0 430 148" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:430px;height:auto;display:block;">'
-    '<defs>'
-    '<linearGradient id="rbxSqBg" x1="0" y1="0" x2="430" y2="148" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#131F36"/><stop offset="100%" stop-color="#0B1222"/>'
-    '</linearGradient>'
-    '</defs>'
-    '<rect x="2" y="2" width="426" height="144" rx="18" fill="url(#rbxSqBg)" stroke="#334155" stroke-opacity="0.7"/>'
-    '<text x="18" y="22" fill="#BAE6FD" font-size="8.8" font-family="Nunito,sans-serif" font-weight="600">BIỆT ĐỘI 5 PHÂN KHÚC KHÁCH HÀNG · RFM SQUAD</text>'
-    # Stud baseplate
-    '<rect x="16" y="114" width="398" height="12" rx="4" fill="#1E293B" stroke="#334155"/>'
-    # 1. Champions (Blue + Crown)
-    '<g transform="translate(26,32)">'
-    '<rect x="14" y="54" width="12" height="26" rx="3" fill="#1E3A8A"/><rect x="28" y="54" width="12" height="26" rx="3" fill="#1E3A8A"/>'
-    '<rect x="11" y="30" width="32" height="26" rx="5" fill="#3B82F6"/>'
-    '<rect x="2" y="32" width="8" height="22" rx="3" fill="#60A5FA"/><rect x="44" y="32" width="8" height="22" rx="3" fill="#60A5FA"/>'
-    '<rect x="15" y="10" width="24" height="20" rx="6" fill="#FDE047"/>'
-    '<circle cx="22" cy="18" r="1.8" fill="#0F172A"/><circle cx="32" cy="18" r="1.8" fill="#0F172A"/>'
-    '<path d="M23 24 Q27 27 31 24" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/>'
-    '<path d="M16 11 L19 2 L24 7 L27 0 L30 7 L35 2 L38 11 Z" fill="#FBBF24"/>'
-    '<text x="27" y="106" text-anchor="middle" fill="#93C5FD" font-size="8.2" font-family="Nunito,sans-serif" font-weight="600">Champions</text>'
-    '</g>'
-    # 2. Loyal Customers (Cyan + Star)
-    '<g transform="translate(106,32)">'
-    '<rect x="14" y="54" width="12" height="26" rx="3" fill="#0C4A6E"/><rect x="28" y="54" width="12" height="26" rx="3" fill="#0C4A6E"/>'
-    '<rect x="11" y="30" width="32" height="26" rx="5" fill="#38BDF8"/>'
-    '<rect x="2" y="32" width="8" height="22" rx="3" fill="#7DD3FC"/><rect x="44" y="32" width="8" height="22" rx="3" fill="#7DD3FC"/>'
-    '<rect x="15" y="10" width="24" height="20" rx="6" fill="#FDE68A"/>'
-    '<circle cx="22" cy="18" r="1.8" fill="#0F172A"/><circle cx="32" cy="18" r="1.8" fill="#0F172A"/>'
-    '<path d="M23 24 Q27 27 31 24" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/>'
-    '<polygon points="27,36 29,41 34,41.5 30,45 31,50 27,47.5 23,50 24,45 20,41.5 25,41" fill="#FFFFFF"/>'
-    '<text x="27" y="106" text-anchor="middle" fill="#7DD3FC" font-size="8.2" font-family="Nunito,sans-serif" font-weight="600">Loyal</text>'
-    '</g>'
-    # 3. Potential Loyalists (Emerald + Cap)
-    '<g transform="translate(186,32)">'
-    '<rect x="14" y="54" width="12" height="26" rx="3" fill="#065F46"/><rect x="28" y="54" width="12" height="26" rx="3" fill="#065F46"/>'
-    '<rect x="11" y="30" width="32" height="26" rx="5" fill="#10B981"/>'
-    '<rect x="2" y="32" width="8" height="22" rx="3" fill="#34D399"/><rect x="44" y="24" width="8" height="22" rx="3" fill="#34D399"/>'
-    '<rect x="15" y="10" width="24" height="20" rx="6" fill="#FDE047"/>'
-    '<rect x="14" y="6" width="26" height="6" rx="3" fill="#059669"/><rect x="30" y="9" width="13" height="3.5" rx="1.5" fill="#34D399"/>'
-    '<circle cx="22" cy="19" r="1.8" fill="#0F172A"/><circle cx="32" cy="19" r="1.8" fill="#0F172A"/>'
-    '<path d="M23 25 Q27 28 31 25" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/>'
-    '<text x="27" y="106" text-anchor="middle" fill="#6EE7B7" font-size="8.2" font-family="Nunito,sans-serif" font-weight="600">Potential</text>'
-    '</g>'
-    # 4. At Risk (Amber + Warning)
-    '<g transform="translate(266,32)">'
-    '<rect x="14" y="54" width="12" height="26" rx="3" fill="#78350F"/><rect x="28" y="54" width="12" height="26" rx="3" fill="#78350F"/>'
-    '<rect x="11" y="30" width="32" height="26" rx="5" fill="#F59E0B"/>'
-    '<rect x="2" y="32" width="8" height="22" rx="3" fill="#FBBF24"/><rect x="44" y="32" width="8" height="22" rx="3" fill="#FBBF24"/>'
-    '<rect x="15" y="10" width="24" height="20" rx="6" fill="#FDE68A"/>'
-    '<circle cx="22" cy="18" r="1.8" fill="#0F172A"/><circle cx="32" cy="18" r="1.8" fill="#0F172A"/>'
-    '<line x1="23" y1="25" x2="31" y2="25" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round"/>'
-    '<circle cx="43" cy="10" r="6.5" fill="#F59E0B"/><text x="41.2" y="13" fill="#0F172A" font-size="9" font-family="Nunito,sans-serif" font-weight="800">!</text>'
-    '<text x="27" y="106" text-anchor="middle" fill="#FCD34D" font-size="8.2" font-family="Nunito,sans-serif" font-weight="600">At Risk</text>'
-    '</g>'
-    # 5. Lost Customers (Rose + Zzz)
-    '<g transform="translate(346,32)">'
-    '<rect x="14" y="54" width="12" height="26" rx="3" fill="#881337"/><rect x="28" y="54" width="12" height="26" rx="3" fill="#881337"/>'
-    '<rect x="11" y="30" width="32" height="26" rx="5" fill="#F43F5E" fill-opacity="0.85"/>'
-    '<rect x="2" y="32" width="8" height="22" rx="3" fill="#FB7185"/><rect x="44" y="32" width="8" height="22" rx="3" fill="#FB7185"/>'
-    '<rect x="15" y="10" width="24" height="20" rx="6" fill="#E2E8F0"/>'
-    '<line x1="20" y1="18" x2="24" y2="18" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>'
-    '<line x1="30" y1="18" x2="34" y2="18" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>'
-    '<circle cx="27" cy="24.5" r="2" fill="#0F172A"/>'
-    '<text x="38" y="10" fill="#FDA4AF" font-size="8" font-family="Nunito,sans-serif" font-weight="700">Zzz</text>'
-    '<text x="27" y="106" text-anchor="middle" fill="#FDA4AF" font-size="8.2" font-family="Nunito,sans-serif" font-weight="600">Lost</text>'
-    '</g>'
-    '</svg>'
-)
-
-ROBLOX_SEG_AVATARS = {
-    "Champions": (
-        '<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">'
-        '<rect x="1" y="1" width="38" height="38" rx="11" fill="#1E3A8A" fill-opacity="0.45" stroke="#3B82F6" stroke-opacity="0.6"/>'
-        '<rect x="11" y="28" width="18" height="9" rx="3" fill="#3B82F6"/>'
-        '<rect x="12" y="12" width="16" height="15" rx="4.5" fill="#FDE047" stroke="#0F172A" stroke-width="1.2"/>'
-        '<path d="M12 13 L14.5 5.5 L18 9.5 L20 4.5 L22 9.5 L25.5 5.5 L28 13 Z" fill="#FBBF24" stroke="#0F172A" stroke-width="1"/>'
-        '<circle cx="17" cy="18.5" r="1.5" fill="#0F172A"/><circle cx="23" cy="18.5" r="1.5" fill="#0F172A"/>'
-        '<path d="M17.5 23 Q20 25 22.5 23" stroke="#0F172A" stroke-width="1.4" stroke-linecap="round"/>'
-        '</svg>'
-    ),
-    "Loyal Customers": (
-        '<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">'
-        '<rect x="1" y="1" width="38" height="38" rx="11" fill="#0C4A6E" fill-opacity="0.45" stroke="#38BDF8" stroke-opacity="0.6"/>'
-        '<rect x="11" y="28" width="18" height="9" rx="3" fill="#38BDF8"/>'
-        '<rect x="12" y="11" width="16" height="16" rx="4.5" fill="#FDE68A" stroke="#0F172A" stroke-width="1.2"/>'
-        '<rect x="13.5" y="14.5" width="13" height="5" rx="2" fill="#0F172A" stroke="#38BDF8" stroke-width="0.9"/>'
-        '<path d="M17.5 23 Q20 25.2 22.5 23" stroke="#0F172A" stroke-width="1.4" stroke-linecap="round"/>'
-        '<circle cx="31" cy="9" r="3.5" fill="#38BDF8"/>'
-        '</svg>'
-    ),
-    "Potential Loyalists": (
-        '<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">'
-        '<rect x="1" y="1" width="38" height="38" rx="11" fill="#064E3B" fill-opacity="0.45" stroke="#10B981" stroke-opacity="0.6"/>'
-        '<rect x="11" y="28" width="18" height="9" rx="3" fill="#10B981"/>'
-        '<rect x="12" y="12" width="16" height="15" rx="4.5" fill="#FDE047" stroke="#0F172A" stroke-width="1.2"/>'
-        '<rect x="11" y="8" width="18" height="5.5" rx="2.5" fill="#059669"/><rect x="22" y="10.5" width="9" height="2.8" rx="1.2" fill="#34D399"/>'
-        '<circle cx="17" cy="18.5" r="1.5" fill="#0F172A"/><circle cx="23" cy="18.5" r="1.5" fill="#0F172A"/>'
-        '<path d="M17.5 23 Q20 25 22.5 23" stroke="#0F172A" stroke-width="1.4" stroke-linecap="round"/>'
-        '</svg>'
-    ),
-    "At Risk": (
-        '<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">'
-        '<rect x="1" y="1" width="38" height="38" rx="11" fill="#78350F" fill-opacity="0.42" stroke="#F59E0B" stroke-opacity="0.6"/>'
-        '<rect x="11" y="28" width="18" height="9" rx="3" fill="#F59E0B"/>'
-        '<rect x="12" y="12" width="16" height="15" rx="4.5" fill="#FDE68A" stroke="#0F172A" stroke-width="1.2"/>'
-        '<circle cx="17" cy="18" r="1.5" fill="#0F172A"/><circle cx="23" cy="18" r="1.5" fill="#0F172A"/>'
-        '<line x1="17" y1="23" x2="23" y2="23" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/>'
-        '<circle cx="31" cy="10" r="5" fill="#F59E0B"/><text x="29.6" y="12.8" fill="#0F172A" font-size="7.5" font-family="Nunito,sans-serif" font-weight="800">!</text>'
-        '</svg>'
-    ),
-    "Lost Customers": (
-        '<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">'
-        '<rect x="1" y="1" width="38" height="38" rx="11" fill="#881337" fill-opacity="0.42" stroke="#F43F5E" stroke-opacity="0.6"/>'
-        '<rect x="11" y="28" width="18" height="9" rx="3" fill="#F43F5E"/>'
-        '<rect x="12" y="12" width="16" height="15" rx="4.5" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.2"/>'
-        '<line x1="15.5" y1="18" x2="18.5" y2="18" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/>'
-        '<line x1="21.5" y1="18" x2="24.5" y2="18" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/>'
-        '<circle cx="20" cy="22.8" r="1.6" fill="#0F172A"/>'
-        '<text x="26" y="11" fill="#FDA4AF" font-size="7" font-family="Nunito,sans-serif" font-weight="700">Zzz</text>'
-        '</svg>'
-    ),
-    "Others": (
-        '<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">'
-        '<rect x="1" y="1" width="38" height="38" rx="11" fill="#1E293B" stroke="#94A3B8" stroke-opacity="0.5"/>'
-        '<rect x="11" y="28" width="18" height="9" rx="3" fill="#64748B"/>'
-        '<rect x="12" y="12" width="16" height="15" rx="4.5" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.2"/>'
-        '<circle cx="17" cy="18.5" r="1.4" fill="#0F172A"/><circle cx="23" cy="18.5" r="1.4" fill="#0F172A"/>'
-        '<line x1="17.5" y1="23" x2="22.5" y2="23" stroke="#0F172A" stroke-width="1.4" stroke-linecap="round"/>'
-        '</svg>'
-    ),
-}
-
-ROBLOX_MARKET_SVG = (
-    '<svg width="68" height="68" viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">'
-    '<defs><linearGradient id="rbxMkBg" x1="0" y1="0" x2="68" y2="68" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/><stop offset="100%" stop-color="#6366F1" stop-opacity="0.2"/>'
-    '</linearGradient></defs>'
-    '<rect x="2" y="2" width="64" height="64" rx="18" fill="url(#rbxMkBg)" stroke="#7DD3FC" stroke-opacity="0.48" stroke-width="1.3"/>'
-    # Blocky Builder Avatar + Globe
-    '<circle cx="48" cy="22" r="10" fill="#0F172A" stroke="#5EEAD4" stroke-width="1.6"/>'
-    '<ellipse cx="48" cy="22" rx="4.5" ry="10" stroke="#5EEAD4" stroke-width="1.2"/>'
-    '<line x1="38" y1="22" x2="58" y2="22" stroke="#5EEAD4" stroke-width="1.2"/>'
-    '<rect x="14" y="42" width="22" height="18" rx="4" fill="#3B82F6" stroke="#0F172A" stroke-width="1.4"/>'
-    '<rect x="16" y="24" width="18" height="17" rx="5" fill="#FDE047" stroke="#0F172A" stroke-width="1.4"/>'
-    '<path d="M13 25 C13 17 37 17 37 25 Z" fill="#F59E0B" stroke="#0F172A" stroke-width="1.3"/>'
-    '<rect x="11" y="24" width="28" height="3.5" rx="1.7" fill="#FBBF24"/>'
-    '<circle cx="22" cy="31" r="1.6" fill="#0F172A"/><circle cx="28" cy="31" r="1.6" fill="#0F172A"/>'
-    '<path d="M22 36 Q25 38.5 28 36" stroke="#0F172A" stroke-width="1.4" stroke-linecap="round"/>'
-    '</svg>'
-)
-
-ROBLOX_SHOP_SVG = (
-    '<svg width="68" height="68" viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">'
-    '<defs><linearGradient id="rbxShBg" x1="0" y1="0" x2="68" y2="68" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#818CF8" stop-opacity="0.28"/><stop offset="100%" stop-color="#34D399" stop-opacity="0.2"/>'
-    '</linearGradient></defs>'
-    '<rect x="2" y="2" width="64" height="64" rx="18" fill="url(#rbxShBg)" stroke="#A5B4FC" stroke-opacity="0.48" stroke-width="1.3"/>'
-    # Blocky Roblox Gift Crate + Avatar
-    '<rect x="35" y="34" width="22" height="22" rx="5" fill="#F59E0B" stroke="#0F172A" stroke-width="1.4"/>'
-    '<line x1="46" y1="34" x2="46" y2="56" stroke="#FEF08A" stroke-width="3"/>'
-    '<line x1="35" y1="45" x2="57" y2="45" stroke="#FEF08A" stroke-width="3"/>'
-    '<rect x="11" y="40" width="22" height="19" rx="4" fill="#10B981" stroke="#0F172A" stroke-width="1.4"/>'
-    '<rect x="13" y="21" width="18" height="18" rx="5" fill="#FDE68A" stroke="#0F172A" stroke-width="1.4"/>'
-    '<circle cx="19" cy="29" r="1.6" fill="#0F172A"/><circle cx="25" cy="29" r="1.6" fill="#0F172A"/>'
-    '<path d="M19 34 Q22 36.5 25 34" stroke="#0F172A" stroke-width="1.4" stroke-linecap="round"/>'
-    '<polygon points="48,12 54,16 54,23 48,27 42,23 42,16" fill="#FDE047" stroke="#0F172A" stroke-width="1.2"/>'
-    '</svg>'
-)
-
-ROBLOX_RFM_BASEPLATE_SVG = (
-    '<svg viewBox="0 0 240 138" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">'
-    '<defs><linearGradient id="rbxBpBg" x1="0" y1="0" x2="240" y2="138" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#172554" stop-opacity="0.72"/><stop offset="100%" stop-color="#0B1222"/>'
-    '</linearGradient></defs>'
-    '<rect x="2" y="2" width="236" height="134" rx="16" fill="url(#rbxBpBg)" stroke="#60A5FA" stroke-opacity="0.38"/>'
-    '<text x="16" y="22" fill="#BAE6FD" font-size="8.4" font-family="Nunito,sans-serif" font-weight="600">MÔ HÌNH PHÂN KHÚC RFM</text>'
-    # Studded tile floor
-    '<rect x="16" y="102" width="208" height="16" rx="5" fill="#1E293B" stroke="#3B82F6" stroke-opacity="0.45"/>'
-    '<rect x="26" y="98" width="12" height="4" rx="1.5" fill="#3B82F6"/><rect x="52" y="98" width="12" height="4" rx="1.5" fill="#38BDF8"/>'
-    '<rect x="78" y="98" width="12" height="4" rx="1.5" fill="#10B981"/><rect x="104" y="98" width="12" height="4" rx="1.5" fill="#3B82F6"/>'
-    '<rect x="130" y="98" width="12" height="4" rx="1.5" fill="#F59E0B"/><rect x="156" y="98" width="12" height="4" rx="1.5" fill="#F43F5E"/>'
-    '<rect x="182" y="98" width="12" height="4" rx="1.5" fill="#818CF8"/><rect x="206" y="98" width="10" height="4" rx="1.5" fill="#5EEAD4"/>'
-    # 3 Mini Blocky Characters on studs
-    # Left (Green Potential)
-    '<rect x="34" y="76" width="8" height="22" rx="2" fill="#065F46"/><rect x="44" y="76" width="8" height="22" rx="2" fill="#065F46"/>'
-    '<rect x="32" y="56" width="22" height="22" rx="4" fill="#10B981"/>'
-    '<rect x="35" y="40" width="16" height="15" rx="4" fill="#FDE047"/>'
-    '<circle cx="40" cy="46" r="1.4" fill="#0F172A"/><circle cx="46" cy="46" r="1.4" fill="#0F172A"/>'
-    # Center (Blue Crowned Champion)
-    '<rect x="106" y="72" width="10" height="26" rx="2.5" fill="#1E3A8A"/><rect x="118" y="72" width="10" height="26" rx="2.5" fill="#1E3A8A"/>'
-    '<rect x="103" y="48" width="28" height="26" rx="5" fill="#3B82F6"/>'
-    '<rect x="107" y="31" width="20" height="17" rx="5" fill="#FDE047"/>'
-    '<path d="M107 32 L110 24 L114 28 L117 22 L120 28 L124 24 L127 32 Z" fill="#FBBF24"/>'
-    '<circle cx="113" cy="38" r="1.6" fill="#0F172A"/><circle cx="121" cy="38" r="1.6" fill="#0F172A"/>'
-    # Right (Amber At Risk)
-    '<rect x="176" y="76" width="8" height="22" rx="2" fill="#78350F"/><rect x="186" y="76" width="8" height="22" rx="2" fill="#78350F"/>'
-    '<rect x="174" y="56" width="22" height="22" rx="4" fill="#F59E0B"/>'
-    '<rect x="177" y="40" width="16" height="15" rx="4" fill="#FDE68A"/>'
-    '<circle cx="182" cy="46" r="1.4" fill="#0F172A"/><circle cx="188" cy="46" r="1.4" fill="#0F172A"/>'
-    '</svg>'
-)
-
-ROBLOX_VALIDATION_SVG = (
-    '<svg viewBox="0 0 240 144" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">'
-    '<defs><linearGradient id="rbxValBg" x1="0" y1="0" x2="240" y2="144" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#064E3B" stop-opacity="0.5"/><stop offset="100%" stop-color="#0B1222"/>'
-    '</linearGradient></defs>'
-    '<rect x="2" y="2" width="236" height="140" rx="16" fill="url(#rbxValBg)" stroke="#34D399" stroke-opacity="0.4"/>'
-    '<text x="16" y="22" fill="#A7F3D0" font-size="8.2" font-family="Nunito,sans-serif" font-weight="600">KIỂM CHỨNG THỰC NGHIỆM NĂM 2</text>'
-    # Mini ROC board on right
-    '<rect x="114" y="34" width="110" height="86" rx="12" fill="#090F1E" stroke="#34D399" stroke-opacity="0.45"/>'
-    '<line x1="126" y1="106" x2="212" y2="106" stroke="#334155"/><line x1="126" y1="48" x2="126" y2="106" stroke="#334155"/>'
-    '<line x1="126" y1="106" x2="212" y2="48" stroke="#64748B" stroke-dasharray="3 3"/>'
-    '<path d="M126 106 C138 64 170 52 212 48" stroke="#34D399" stroke-width="2.5" stroke-linecap="round"/>'
-    '<circle cx="158" cy="64" r="4" fill="#34D399"/>'
-    '<text x="150" y="96" fill="#6EE7B7" font-size="9" font-family="Nunito,sans-serif" font-weight="700">AUC 0.78</text>'
-    # Roblox Scientist Avatar (white coat + glasses) pointing right
-    '<rect x="44" y="96" width="12" height="28" rx="3" fill="#1E293B"/><rect x="58" y="96" width="12" height="28" rx="3" fill="#1E293B"/>'
-    '<rect x="40" y="66" width="34" height="32" rx="5" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.4"/>'
-    '<rect x="53" y="68" width="8" height="26" rx="2" fill="#38BDF8"/>'
-    '<rect x="29" y="68" width="10" height="26" rx="3" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.2"/>'
-    '<g transform="rotate(-40 82 76)"><rect x="74" y="68" width="10" height="28" rx="3" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.2"/></g>'
-    '<rect x="45" y="42" width="24" height="22" rx="6" fill="#FDE047" stroke="#0F172A" stroke-width="1.5"/>'
-    '<rect x="48" y="49" width="7" height="5" rx="1.5" fill="#0F172A" stroke="#38BDF8" stroke-width="0.9"/>'
-    '<rect x="59" y="49" width="7" height="5" rx="1.5" fill="#0F172A" stroke="#38BDF8" stroke-width="0.9"/>'
-    '<line x1="55" y1="51.5" x2="59" y2="51.5" stroke="#38BDF8" stroke-width="1"/>'
-    '<path d="M53 59 Q57 62 61 59" stroke="#0F172A" stroke-width="1.4" stroke-linecap="round"/>'
-    '</svg>'
-)
-
-ROBLOX_CRM_AGENT_SVG = (
-    '<svg viewBox="0 0 240 144" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">'
-    '<defs><linearGradient id="rbxCrmBg" x1="0" y1="0" x2="240" y2="144" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#312E81" stop-opacity="0.58"/><stop offset="100%" stop-color="#0B1222"/>'
-    '</linearGradient></defs>'
-    '<rect x="2" y="2" width="236" height="140" rx="16" fill="url(#rbxCrmBg)" stroke="#818CF8" stroke-opacity="0.4"/>'
-    '<text x="16" y="22" fill="#E0E7FF" font-size="8.2" font-family="Nunito,sans-serif" font-weight="600">HỖ TRỢ CSKH · CUSTOMER 360°</text>'
-    # Roblox Agent with Headset
-    '<rect x="34" y="84" width="38" height="36" rx="6" fill="#6366F1" stroke="#0F172A" stroke-width="1.5"/>'
-    '<rect x="40" y="54" width="26" height="27" rx="7" fill="#FDE68A" stroke="#0F172A" stroke-width="1.5"/>'
-    '<path d="M38 66 C38 46 68 46 68 66" stroke="#38BDF8" stroke-width="3" fill="none"/>'
-    '<rect x="34" y="61" width="6" height="11" rx="3" fill="#38BDF8"/><rect x="66" y="61" width="6" height="11" rx="3" fill="#38BDF8"/>'
-    '<path d="M68 70 Q64 76 56 76" stroke="#7DD3FC" stroke-width="1.6" fill="none"/>'
-    '<circle cx="48" cy="65" r="1.8" fill="#0F172A"/><circle cx="58" cy="65" r="1.8" fill="#0F172A"/>'
-    '<path d="M49 73 Q53 76 57 73" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/>'
-    # Customer 360 card on right
-    '<rect x="92" y="40" width="132" height="82" rx="13" fill="#090F1E" stroke="#60A5FA" stroke-opacity="0.5"/>'
-    '<rect x="104" y="52" width="24" height="24" rx="7" fill="#1E3A8A"/>'
-    '<rect x="110" y="57" width="12" height="11" rx="3" fill="#FDE047"/>'
-    '<text x="136" y="62" fill="#F8FAFC" font-size="9" font-family="Nunito,sans-serif" font-weight="600">KH #18102</text>'
-    '<text x="136" y="74" fill="#5EEAD4" font-size="7.6" font-family="Nunito,sans-serif">VIP • 5-5-5</text>'
-    '<rect x="104" y="86" width="108" height="8" rx="4" fill="#1E293B"/><rect x="104" y="86" width="88" height="8" rx="4" fill="#38BDF8"/>'
-    '<rect x="104" y="102" width="108" height="8" rx="4" fill="#1E293B"/><rect x="104" y="102" width="96" height="8" rx="4" fill="#34D399"/>'
-    '</svg>'
-)
-
-ROBLOX_VIP_PODIUM_SVG = (
-    '<svg viewBox="0 0 240 138" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">'
-    '<defs><linearGradient id="rbxPodBg" x1="0" y1="0" x2="240" y2="138" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#78350F" stop-opacity="0.46"/><stop offset="100%" stop-color="#0B1222"/>'
-    '</linearGradient></defs>'
-    '<rect x="2" y="2" width="236" height="134" rx="16" fill="url(#rbxPodBg)" stroke="#F59E0B" stroke-opacity="0.42"/>'
-    '<text x="16" y="22" fill="#FDE68A" font-size="8.4" font-family="Nunito,sans-serif" font-weight="600">BỤC VINH DANH TOP KHÁCH VIP</text>'
-    # Podium blocks (#2 Silver, #1 Gold, #3 Bronze)
-    '<rect x="26" y="88" width="56" height="36" rx="6" fill="#475569" stroke="#94A3B8"/>'
-    '<text x="48" y="112" fill="#E2E8F0" font-size="13" font-family="Nunito,sans-serif" font-weight="700">#2</text>'
-    '<rect x="90" y="70" width="60" height="54" rx="6" fill="#D97706" stroke="#FCD34D"/>'
-    '<text x="112" y="104" fill="#FEF08A" font-size="15" font-family="Nunito,sans-serif" font-weight="700">#1</text>'
-    '<rect x="158" y="96" width="56" height="28" rx="6" fill="#7C2D12" stroke="#FB923C"/>'
-    '<text x="180" y="115" fill="#FED7AA" font-size="12" font-family="Nunito,sans-serif" font-weight="700">#3</text>'
-    # Crowned Roblox Avatar standing on #1 Podium
-    '<rect x="108" y="50" width="24" height="20" rx="4" fill="#3B82F6" stroke="#0F172A" stroke-width="1.2"/>'
-    '<rect x="111" y="33" width="18" height="16" rx="4.5" fill="#FDE047" stroke="#0F172A" stroke-width="1.2"/>'
-    '<path d="M111 34 L114 26 L118 30 L120 24 L122 30 L126 26 L129 34 Z" fill="#FBBF24"/>'
-    '<circle cx="117" cy="40" r="1.4" fill="#0F172A"/><circle cx="123" cy="40" r="1.4" fill="#0F172A"/>'
-    # Mini avatar on #2
-    '<rect x="44" y="71" width="20" height="17" rx="3.5" fill="#38BDF8"/>'
-    '<rect x="47" y="57" width="14" height="13" rx="3.5" fill="#FDE68A"/>'
-    # Mini avatar on #3
-    '<rect x="176" y="79" width="20" height="17" rx="3.5" fill="#10B981"/>'
-    '<rect x="179" y="65" width="14" height="13" rx="3.5" fill="#FDE047"/>'
-    '</svg>'
-)
-
-ROBLOX_VAULT_KNIGHT_SVG = (
-    '<svg viewBox="0 0 240 144" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">'
-    '<defs><linearGradient id="rbxKnBg" x1="0" y1="0" x2="240" y2="144" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#0C4A6E" stop-opacity="0.56"/><stop offset="100%" stop-color="#0B1222"/>'
-    '</linearGradient></defs>'
-    '<rect x="2" y="2" width="236" height="140" rx="16" fill="url(#rbxKnBg)" stroke="#38BDF8" stroke-opacity="0.4"/>'
-    '<text x="16" y="22" fill="#BAE6FD" font-size="8.2" font-family="Nunito,sans-serif" font-weight="600">BẢO VỆ &amp; KIỂM ĐỊNH DỮ LIỆU</text>'
-    # Roblox Knight Avatar (Left)
-    '<rect x="40" y="96" width="12" height="24" rx="3" fill="#1E293B"/><rect x="54" y="96" width="12" height="24" rx="3" fill="#1E293B"/>'
-    '<rect x="36" y="64" width="34" height="34" rx="5" fill="#2563EB" stroke="#0F172A" stroke-width="1.4"/>'
-    '<rect x="41" y="40" width="24" height="23" rx="6" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.5"/>'
-    '<rect x="44" y="48" width="18" height="6" rx="2" fill="#0F172A"/><line x1="48" y1="51" x2="58" y2="51" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>'
-    '<path d="M53 30 L58 40 H48 Z" fill="#38BDF8"/>'
-    # Cyber Shield held by knight
-    '<path d="M98 44 L126 54 V78 C126 96 114 108 98 114 C82 108 70 96 70 78 V54 L98 44 Z" fill="#0F172A" stroke="#38BDF8" stroke-width="2.2"/>'
-    '<path d="M88 78 L95 85 L109 69" stroke="#5EEAD4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
-    # Stacked File Stud Blocks on right
-    '<rect x="148" y="44" width="70" height="22" rx="7" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.6"/><text x="168" y="58.5" fill="#7DD3FC" font-size="9" font-family="Nunito,sans-serif" font-weight="600">.CSV</text>'
-    '<rect x="148" y="72" width="70" height="22" rx="7" fill="#0F172A" stroke="#34D399" stroke-opacity="0.6"/><text x="164" y="86.5" fill="#6EE7B7" font-size="9" font-family="Nunito,sans-serif" font-weight="600">.XLSX</text>'
-    '<rect x="148" y="100" width="70" height="22" rx="7" fill="#0F172A" stroke="#A5B4FC" stroke-opacity="0.6"/><text x="169" y="114.5" fill="#C4B5FD" font-size="9" font-family="Nunito,sans-serif" font-weight="600">.ZIP</text>'
-    '</svg>'
-)
-
-ROBLOX_PHONE_GUY_SVG = (
-    '<svg width="166" height="114" viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">'
-    '<circle cx="90" cy="60" r="50" fill="#1E3A8A" fill-opacity="0.22" stroke="#38BDF8" stroke-opacity="0.26" stroke-dasharray="4 4"/>'
-    # Blocky Roblox character waving
-    '<rect x="40" y="64" width="32" height="36" rx="5" fill="#38BDF8" stroke="#0F172A" stroke-width="1.5"/>'
-    '<rect x="44" y="38" width="24" height="24" rx="6" fill="#FDE047" stroke="#0F172A" stroke-width="1.5"/>'
-    '<circle cx="51" cy="48" r="1.8" fill="#0F172A"/><circle cx="61" cy="48" r="1.8" fill="#0F172A"/>'
-    '<path d="M52 55 Q56 58 60 55" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/>'
-    '<g transform="rotate(-28 36 68)"><rect x="26" y="54" width="11" height="28" rx="3.5" fill="#FDE047" stroke="#0F172A" stroke-width="1.4"/></g>'
-    # Smartphone on right
-    '<rect x="92" y="22" width="46" height="76" rx="11" fill="#0F172A" stroke="#60A5FA" stroke-width="1.8"/>'
-    '<rect x="107" y="28" width="16" height="3" rx="1.5" fill="#334155"/>'
-    '<rect x="104" y="42" width="22" height="18" rx="5" fill="#FDE047"/>'
-    '<circle cx="111" cy="49" r="1.5" fill="#0F172A"/><circle cx="119" cy="49" r="1.5" fill="#0F172A"/>'
-    '<rect x="100" y="68" width="30" height="5" rx="2.5" fill="#38BDF8"/>'
-    '<rect x="104" y="78" width="22" height="4" rx="2" fill="#475569"/>'
-    '<circle cx="144" cy="34" r="12" fill="#064E3B" stroke="#34D399" stroke-width="1.8"/>'
-    '<path d="M139 34 L142.5 37.5 L149 30.5" stroke="#6EE7B7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
-    '</svg>'
-)
 
 NEXT_TAB_ICON_B64 = (
     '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'
@@ -678,11 +327,13 @@ def _iso_tower(x: float, base_y: float, w: float, n: int, brick_h: float, color:
     )
 
 
-def brick_towers_svg(items: list, unit: float, max_bricks: int = 16, alt: str = "") -> str:
-    """items = [(nhãn, giá trị, chữ hiển thị, màu)]. Mỗi viên gạch tương ứng `unit` đơn vị giá trị."""
+def brick_towers_svg(items: list, unit: float, max_bricks: int = 16, alt: str = "", buddies: list = None) -> str:
+    """items = [(nhãn, giá trị, chữ hiển thị, màu)]. Mỗi viên gạch tương ứng `unit` đơn vị giá trị.
+    `buddies` (nếu có) là danh sách phân khúc của nhân vật đứng trên từng tháp."""
+    head = 84 if buddies else 0
     step, w, bh = 104, 33, 15
     counts = [min(max_bricks, max(1, int(round(float(v) / unit)))) for _, v, _, _ in items]
-    base_y = max(counts) * bh + 62
+    base_y = max(counts) * bh + 62 + head
     width, height = step * len(items), base_y + 74
     body = ""
     for i, ((label, _, shown, color), n) in enumerate(zip(items, counts)):
@@ -690,6 +341,9 @@ def brick_towers_svg(items: list, unit: float, max_bricks: int = 16, alt: str = 
         body += _iso_block(cx, base_y, 47, 9, "#3FA34D", studs=0)
         body += _iso_tower(cx, base_y, w, n, bh, color)
         top = base_y - n * bh - w / 2 - 14
+        if buddies:
+            body += buddy_svg_group(buddies[i], cx, base_y - n * bh + 3, 0.66, delay=i * 0.4)
+            top -= head - 16
         body += (
             f'<text x="{cx}" y="{top:.0f}" text-anchor="middle" class="bt-val">{shown}</text>'
             f'<text x="{cx}" y="{base_y+58}" text-anchor="middle" class="bt-lbl">{label}</text>'
@@ -736,9 +390,146 @@ def brick_city_svg(rfm_data: pd.DataFrame) -> str:
     )
 
 
+# ==============================================================================
+# BIỆT ĐỘI THÚ KHỐI VUÔNG — MỖI PHÂN KHÚC MỘT BẠN (TỰ VẼ BẰNG SVG)
+# Champions: sư tử · Loyal: cún · Potential: gà con · At Risk: thỏ · Lost: gấu · Others: mèo
+# ==============================================================================
+BUDDY_FUR = {
+    "Champions": ("#FFD27A", "#F0883E"),
+    "Loyal Customers": ("#FFE8CC", "#B9784A"),
+    "Potential Loyalists": ("#FFE45C", "#FF9F43"),
+    "At Risk": ("#FFF6FA", "#FFB3CC"),
+    "Lost Customers": ("#C99A78", "#9B6E50"),
+    "Others": ("#D5DAEE", "#9AA3C7"),
+}
+
+
+def _rect(x, y, w, h, r, color, extra=""):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{color}"{extra}/>'
+
+
+def _buddy_head(seg: str) -> str:
+    """Đầu nhân vật; cằm nằm ở y = -36, tâm ngang x = 0."""
+    fur, accent = BUDDY_FUR[seg]
+    dark = "#33264D"
+    back = front = ""
+    if seg == "Champions":
+        back = _rect(-45, -100, 90, 70, 22, accent) + _rect(-45, -44, 90, 14, 7, _shade(accent, 0.84))
+        front = (
+            '<path d="M-23 -92V-116L-11 -105L0 -121L11 -105L23 -116V-92Z" fill="#FFD23F" stroke="#D99A00" stroke-width="2.5" stroke-linejoin="round"/>'
+            '<circle cx="0" cy="-100" r="4" fill="#FF6B8B"/>'
+        )
+    elif seg == "Loyal Customers":
+        front = _rect(-47, -91, 19, 38, 9, accent) + _rect(28, -91, 19, 38, 9, accent)
+    elif seg == "Potential Loyalists":
+        front = (
+            '<path d="M0 -91V-108" stroke="#3FA34D" stroke-width="5" stroke-linecap="round"/>'
+            '<path d="M0 -106C-4 -120 -20 -121 -23 -115C-19 -104 -7 -101 0 -106ZM0 -106C4 -122 20 -125 24 -118C20 -106 8 -101 0 -106Z" fill="#5FD068"/>'
+        )
+    elif seg == "At Risk":
+        back = "".join(_rect(x, -126, 18, 46, 9, fur) + _rect(x + 5, -119, 8, 32, 4, accent) for x in (-27, 9))
+    elif seg == "Lost Customers":
+        back = "".join(_rect(x, -103, 25, 25, 10, fur) + _rect(x + 6, -97, 13, 13, 6, accent) for x in (-39, 14))
+    else:
+        back = f'<path d="M-34 -78L-31 -108L-9 -88ZM34 -78L31 -108L9 -88Z" fill="{accent}" stroke="{accent}" stroke-width="5" stroke-linejoin="round"/>'
+
+    face = _rect(-36, -92, 72, 56, 17, _shade(fur, 0.86)) + _rect(-36, -92, 72, 51, 17, fur)
+    if seg == "Lost Customers":
+        eyes = f'<path d="M-24 -65Q-17 -58 -10 -65M10 -65Q17 -58 24 -65" stroke="{dark}" stroke-width="3.6" stroke-linecap="round" fill="none"/>'
+        front += (
+            '<path d="M35 -101h11l-11 11h11M50 -121h8l-8 8h8" stroke="#6C63D9" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+        )
+    else:
+        eyes = '<g class="bd-eye">' + "".join(
+            f'<ellipse cx="{x}" cy="-65" rx="5.6" ry="7.4" fill="{dark}"/><circle cx="{x+2}" cy="-68" r="2.3" fill="#fff"/>' for x in (-17, 17)
+        ) + "</g>"
+    blush = '<ellipse cx="-26" cy="-53" rx="6" ry="3.8" fill="#FF8FA8" opacity=".75"/><ellipse cx="26" cy="-53" rx="6" ry="3.8" fill="#FF8FA8" opacity=".75"/>'
+    if seg == "Potential Loyalists":
+        mouth = '<path d="M-8 -57H8L0 -47Z" fill="#FF8A2B" stroke="#FF8A2B" stroke-width="3" stroke-linejoin="round"/>'
+    elif seg == "At Risk":
+        mouth = (
+            f'<path d="M-25 -78L-13 -82M25 -78L13 -82" stroke="{dark}" stroke-width="3" stroke-linecap="round"/>'
+            f'<path d="M-5 -49Q0 -54 5 -49" stroke="{dark}" stroke-width="3" fill="none" stroke-linecap="round"/>'
+            '<path d="M41 -90C35 -81 35 -75 41 -75C47 -75 47 -81 41 -90Z" fill="#5CC8FF"/>'
+        )
+    else:
+        mouth = (
+            f'<ellipse cx="0" cy="-57" rx="4.6" ry="3.2" fill="{dark}"/>'
+            f'<path d="M-8 -52Q-4 -47 0 -52Q4 -47 8 -52" stroke="{dark}" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+        )
+    return back + face + eyes + blush + mouth + front
+
+
+def buddy_svg_group(seg: str, x: float, y: float, scale: float = 1.0, sign: str = "", delay: float = 0) -> str:
+    """Nhân vật đứng tại (x, y) là điểm giữa hai chân; `sign` là chữ trên bảng cầm tay."""
+    fur, _ = BUDDY_FUR[seg]
+    shirt = ALL_SEG_COLORS[seg]
+    legs = _rect(-18, -14, 15, 14, 5, _shade(shirt, 0.6)) + _rect(3, -14, 15, 14, 5, _shade(shirt, 0.6))
+    body = _rect(-22, -42, 44, 33, 9, _shade(shirt, 0.82)) + _rect(-22, -42, 44, 28, 9, shirt)
+    if sign:
+        size = 20 if len(sign) <= 2 else (15 if len(sign) <= 4 else 12)
+        hold = (
+            _rect(-27, -33, 54, 27, 7, "#FFFFFF", ' stroke="#D6DAF5" stroke-width="2"')
+            + f'<text x="0" y="{-19.5 + size * 0.35:.1f}" text-anchor="middle" class="bd-sign" style="font-size:{size}px">{sign}</text>'
+            + _rect(-34, -29, 12, 15, 6, fur) + _rect(22, -29, 12, 15, 6, fur)
+        )
+    else:
+        hold = _rect(-33, -39, 12, 25, 6, fur) + f'<g transform="rotate(-38 27 -34)">{_rect(21, -58, 12, 26, 6, fur)}</g>'
+    return (
+        f'<g transform="translate({x:.1f} {y:.1f}) scale({scale})"><g class="bd" style="animation-delay:{delay:.2f}s">'
+        f'{legs}{body}{hold if not sign else ""}{_buddy_head(seg)}{hold if sign else ""}</g></g>'
+    )
+
+
+def buddy_avatar_svg(seg: str, size: int = 46) -> str:
+    return (
+        f'<svg class="bd-avatar" width="{size}" height="{size}" viewBox="-50 -128 110 98" role="img" aria-label="{seg}" '
+        f'xmlns="http://www.w3.org/2000/svg">{_buddy_head(seg)}</svg>'
+    )
+
+
+def buddy_scene_svg(cast: list, width: int = 260, sky: str = "#BFE6FF", names: bool = False) -> str:
+    """Khung cảnh nhỏ. cast = [(phân khúc, chữ trên bảng, số gạch dưới chân)]"""
+    n, step = len(cast), width / len(cast)
+    lift = max(c[2] for c in cast)
+    ground = 128 + lift * 15
+    height = ground + (44 if names else 24)
+    scale = min(1.0, step / 98)
+    ground -= int(128 * (1 - scale))
+    height -= int(128 * (1 - scale))
+    out = f'<rect width="{width}" height="{height}" rx="18" fill="{sky}"/>'
+    for cx, cy in ((width * 0.12, 24), (width * 0.86, 34)):
+        out += _rect(cx - 17, cy, 34, 10, 5, "#fff", ' opacity=".85"') + _rect(cx - 9, cy - 7, 19, 12, 6, "#fff", ' opacity=".85"')
+    out += f'<path d="M0 {ground-4}H{width}V{height-18}A18 18 0 0 1 {width-18} {height}H18A18 18 0 0 1 0 {height-18}Z" fill="#62C965"/>'
+    out += "".join(_rect(x, ground - 9, 13, 7, 2.5, "#7FDD7A") for x in range(8, width - 12, 24))
+    for i, (seg, sign, bricks) in enumerate(cast):
+        cx = step * (i + 0.5)
+        for k in range(bricks):
+            top = ground - (k + 1) * 15
+            out += _rect(cx - 33, top, 66, 14, 3, ALL_SEG_COLORS[seg]) + _rect(cx - 33, top + 10, 66, 4, 2, _shade(ALL_SEG_COLORS[seg], 0.75))
+        out += buddy_svg_group(seg, cx, ground - bricks * 15 + 2, scale, sign, delay=i * 0.35)
+        if names:
+            out += f'<text x="{cx:.0f}" y="{height-12}" text-anchor="middle" class="bd-name">{SEG_BTN_SHORT[seg].split(": ")[-1]}</text>'
+    return f'<svg class="buddy-scene" viewBox="0 0 {width} {height}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">{out}</svg>'
+
+
+SEG_BUDDIES = {seg: buddy_avatar_svg(seg) for seg in BUDDY_FUR}
+BUDDY_ART = {
+    "SQUAD_BANNER": buddy_scene_svg([(seg, "", 0) for seg in SEG_ORDER], width=510, names=True),
+    "MARKET": buddy_scene_svg([("Loyal Customers", "UK", 0)], width=110),
+    "SHOP": buddy_scene_svg([("Potential Loyalists", "£", 0)], width=110, sky="#FFE0EE"),
+    "RFM_BASEPLATE": buddy_scene_svg([("Potential Loyalists", "R", 0), ("Champions", "F", 1), ("Loyal Customers", "M", 0)]),
+    "VALIDATION": buddy_scene_svg([("Loyal Customers", "Y1", 0), ("Champions", "Y2", 1)], sky="#D9F5DC"),
+    "CRM_AGENT": buddy_scene_svg([("At Risk", "SĐT", 0), ("Loyal Customers", "360°", 0)], sky="#E6DDFF"),
+    "VIP_PODIUM": buddy_scene_svg([("Loyal Customers", "2", 1), ("Champions", "1", 2), ("Potential Loyalists", "3", 0)], sky="#FFF0BF"),
+    "VAULT_KNIGHT": buddy_scene_svg([("Loyal Customers", "CSV", 0), ("Potential Loyalists", "XLSX", 0), ("At Risk", "ZIP", 0)]),
+    "PHONE_GUY": buddy_scene_svg([("Potential Loyalists", "SĐT", 0)], width=150, sky="#FFE0EE"),
+}
+
+
 @st.cache_data(show_spinner=False)
 def build_block_world_bg() -> str:
-    """Hình nền: bầu trời hoàng hôn, mây gạch, đảo bay có núm và sàn gạch. Trả về SVG dạng base64."""
+    """Hình nền: trời ban ngày, cầu vồng, mặt trời cười, mây gạch, thành phố kẹo và sàn cỏ. Trả về SVG dạng base64."""
     def cloud(cx, cy, w, shape, color="#C9CFF5"):
         cells = sorted(shape, key=lambda c: (c[2], c[0] + c[1]))
         return "".join(
@@ -762,44 +553,59 @@ def build_block_world_bg() -> str:
 
     sky = (
         '<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1">'
-        '<stop offset="0" stop-color="#151D52"/><stop offset=".42" stop-color="#2F3C97"/>'
-        '<stop offset=".68" stop-color="#7660BE"/><stop offset=".86" stop-color="#E58BA0"/>'
-        '<stop offset="1" stop-color="#FFC48A"/></linearGradient></defs>'
+        '<stop offset="0" stop-color="#58B7FF"/><stop offset=".45" stop-color="#A6DCFF"/>'
+        '<stop offset=".78" stop-color="#FFE4F2"/><stop offset="1" stop-color="#FFD0E3"/></linearGradient></defs>'
         '<rect width="1600" height="900" fill="url(#s)"/>'
     )
-    stars = "".join(
-        f'<rect x="{(i * i * 73 + i * 211) % 1590}" y="{(i * 89) % 240}" width="{2 + i % 2}" height="{2 + i % 2}" fill="#fff" opacity="{0.25 + (i % 4) * 0.12:.2f}"/>'
-        for i in range(50)
+    # Cầu vồng 6 màu và ông mặt trời vuông biết cười
+    rainbow = '<g fill="none" stroke-width="20" opacity=".6">' + "".join(
+        f'<circle cx="800" cy="850" r="{330 - k * 20}" stroke="{color}"/>'
+        for k, color in enumerate(["#FF8FA3", "#FFB870", "#FFE27A", "#9BE59A", "#8CCBFF", "#C3A8FF"])
+    ) + "</g>"
+    sun = (
+        '<g transform="translate(792 268) rotate(8)"><rect x="-44" y="-44" width="88" height="88" rx="22" fill="#FFB93C"/>'
+        '<rect x="-36" y="-36" width="72" height="72" rx="17" fill="#FFDD55"/>'
+        '<ellipse cx="-13" cy="-4" rx="4.5" ry="6.5" fill="#5B3A00"/><ellipse cx="13" cy="-4" rx="4.5" ry="6.5" fill="#5B3A00"/>'
+        '<path d="M-9 10Q0 20 9 10" stroke="#5B3A00" stroke-width="3.6" fill="none" stroke-linecap="round"/>'
+        '<circle cx="-23" cy="9" r="5" fill="#FF9C7A"/><circle cx="23" cy="9" r="5" fill="#FF9C7A"/></g>'
     )
-    sun = '<rect x="752" y="612" width="104" height="104" rx="14" fill="#FFE3A3" opacity=".9"/>'
-    heights = [70, 120, 90, 160, 110, 60, 140, 190, 100, 80, 150, 120, 60, 100, 170, 130, 70, 110, 150, 90]
-    skyline = "".join(
-        f'<path d="M{i*82} 830V{830-h}h14v-9h16v9h20v-9h16v9h16V830Z" fill="#54408F" opacity=".72"/>'
-        for i, h in enumerate(heights)
-    )
+    heights = [70, 120, 90, 160, 110, 60, 140, 180, 100, 80, 150, 120, 60, 100, 170, 130, 70, 110, 150, 90]
+    pastel = ["#FFB3CF", "#B9C6FF", "#FFD9A0", "#B4EBCB", "#D3BEFF"]
+    skyline = ""
+    for i, h in enumerate(heights):
+        color = pastel[i % 5]
+        skyline += f'<path d="M{i*82} 830V{830-h}h12v-10h20v10h18v-10h20v10h12V830Z" fill="{color}"/>'
+        skyline += "".join(
+            f'<rect x="{i*82 + wx}" y="{wy}" width="15" height="17" rx="4" fill="#fff" opacity=".75"/>'
+            for wx in (16, 49) for wy in range(830 - h + 18, 800, 32)
+        )
     c1 = [(0, 0, 0), (1, 0, 0), (2, 0, 0), (0, 1, 0), (1, 1, 0), (1, 0, 1)]
     clouds = (
-        cloud(1530, 236, 26, c1) + cloud(800, 262, 13, c1[:5], "#7F8CD6")
+        cloud(1520, 236, 26, c1, "#FFFFFF") + cloud(60, 196, 20, c1, "#FFFFFF")
+        + cloud(560, 226, 11, c1[:5], "#FFFFFF") + cloud(1240, 226, 12, c1[:5], "#FFFFFF")
     )
     islands = (
-        island(70, 760, 4, 30, "#4DB85C", tree(30, 752, 26, "#2F9E62") + tree(112, 770, 22, "#F2A03D"))
-        + island(1530, 752, 4, 30, "#4DB85C", tree(1566, 752, 26, "#2F9E62") + _iso_tower(1490, 756, 18, 3, 15, "#FFC93C"))
+        island(70, 760, 4, 30, "#74D86E", tree(30, 752, 26, "#FF9CC2") + tree(112, 770, 22, "#4CC38A"))
+        + island(1530, 752, 4, 30, "#74D86E", tree(1566, 752, 26, "#FF9CC2") + _iso_tower(1490, 756, 18, 3, 15, "#FFC93C"))
     )
     floor = "".join(
-        f'<rect x="{x}" y="806" width="26" height="12" rx="3" fill="#62CE70"/>' for x in range(12, 1600, 50)
+        f'<rect x="{x}" y="806" width="26" height="12" rx="4" fill="#8BE685"/>' for x in range(12, 1600, 50)
     ) + (
-        '<rect y="816" width="1600" height="84" fill="#3FA34D"/><rect y="816" width="1600" height="8" fill="#62CE70"/>'
-        '<path d="M0 858H1600M200 824V858M600 824V858M1000 824V858M1400 824V858M400 858V900M800 858V900M1200 858V900" stroke="#2F823C" stroke-width="4"/>'
+        '<rect y="816" width="1600" height="84" fill="#62C965"/><rect y="816" width="1600" height="9" fill="#8BE685"/>'
+        '<path d="M0 858H1600M200 825V858M600 825V858M1000 825V858M1400 825V858M400 858V900M800 858V900M1200 858V900" stroke="#4BB053" stroke-width="4"/>'
+    ) + "".join(
+        f'<g transform="translate({x} {842 if k % 2 else 880})"><path d="M-7 0H7M0 -7V7" stroke="{pastel[k % 3 * 2]}" stroke-width="8" stroke-linecap="round"/><circle r="3.6" fill="#FFF3B0"/></g>'
+        for k, x in enumerate(range(50, 1600, 118))
     )
     svg = (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">'
-        f'{sky}{stars}{sun}{skyline}{clouds}{islands}{floor}</svg>'
+        f'{sky}{rainbow}{sun}{clouds}{skyline}{islands}{floor}</svg>'
     )
     return base64.b64encode(svg.encode("utf-8")).decode("ascii")
 
 
 # ==============================================================================
-# GIAO DIỆN (CSS) — KHỐI GẠCH ĐẶC TRÊN NỀN TRỜI HOÀNG HÔN
+# GIAO DIỆN (CSS) — KHỐI GẠCH KẸO NGỌT TRÊN NỀN TRỜI BAN NGÀY
 # ==============================================================================
 APP_CSS = """
 @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap');
@@ -809,12 +615,12 @@ APP_CSS = """
     --font-display: 'Baloo 2', 'Nunito', system-ui, sans-serif;
     --font-body: 'Nunito', system-ui, sans-serif;
     --font-num: 'Baloo 2', 'Nunito', system-ui, sans-serif;
-    --panel: #18214A;
-    --inset: #10183A;
-    --line: #34427F;
-    --edge: #0A1030;
+    --panel: #262B70;
+    --inset: #1B1F56;
+    --line: #5C67DB;
+    --edge: #14174A;
     --text: #F5F7FF;
-    --muted: #BAC4EA;
+    --muted: #CFD6FF;
     --gold: #FFC93C;
     --gold-edge: #C68A00;
     --ink: #2B1D00;
@@ -822,7 +628,7 @@ APP_CSS = """
 html, body, .stApp { font-family: var(--font-body); font-size: 16px; }
 .stApp, .stApp p, .stApp li, .stApp label { color: var(--text); font-family: var(--font-body); }
 .stApp {
-    background: #151D52 url("data:image/svg+xml;base64,__BG__") center bottom / cover no-repeat fixed !important;
+    background: #7CCBFF url("data:image/svg+xml;base64,__BG__") center bottom / cover no-repeat fixed !important;
 }
 [data-testid="stAppViewContainer"], [data-testid="stMain"] { background: transparent !important; }
 section[data-testid="stSidebar"], #MainMenu, footer, header { display: none !important; }
@@ -844,8 +650,8 @@ section[data-testid="stSidebar"], #MainMenu, footer, header { display: none !imp
 div[data-testid="stVerticalBlock"]:has(> div[data-testid="stElementContainer"] .glass-card-mark),
 .web-intro-box, .crm-kpi, .group-frame, .persona-card, .crm-topbar, .crm-footer {
     background: var(--panel) !important;
-    border: 2px solid var(--line) !important;
-    border-radius: 14px !important;
+    border: 3px solid var(--line) !important;
+    border-radius: 22px !important;
     box-shadow: 0 6px 0 var(--edge) !important;
 }
 div[data-testid="stVerticalBlock"]:has(> div[data-testid="stElementContainer"] .glass-card-mark) { padding: 20px 22px 22px !important; gap: 12px !important; }
@@ -866,12 +672,14 @@ div[data-testid="stVerticalBlock"]:has(> div[data-testid="stElementContainer"] .
 .crm-pill { color: var(--muted); }
 .crm-pill-live { color: #7CE6A0; }
 .crm-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: #4ADE80; margin-right: 8px; }
-.crm-footer { margin-top: 26px; font-size: 0.92rem; color: var(--muted); }
+.footer-parade { max-width: 520px; margin: 18px auto -6px; }
+.footer-parade svg { display: block; width: 100%; }
+.crm-footer { margin-top: 0; font-size: 0.92rem; color: var(--muted); }
 .crm-footer b { color: var(--text); }
 
 /* ---------- 4. Nút bấm: khối nổi, bấm thì lún xuống ---------- */
 .stButton button, .stDownloadButton button, .stFormSubmitButton button {
-    border-radius: 10px !important; border: 0 !important; min-height: 44px; padding: 0.45rem 0.8rem !important;
+    border-radius: 14px !important; border: 0 !important; min-height: 44px; padding: 0.45rem 0.8rem !important;
     transition: transform 0.08s ease, box-shadow 0.08s ease !important;
 }
 .stButton button p, .stDownloadButton button p, .stFormSubmitButton button p {
@@ -879,9 +687,9 @@ div[data-testid="stVerticalBlock"]:has(> div[data-testid="stElementContainer"] .
     color: inherit !important; white-space: nowrap;
 }
 .stButton button[kind="secondary"] {
-    background: #2A3670 !important; color: var(--text) !important; box-shadow: 0 4px 0 var(--edge) !important;
+    background: #4653CF !important; color: var(--text) !important; box-shadow: 0 4px 0 var(--edge) !important;
 }
-.stButton button[kind="secondary"]:hover { background: #384791 !important; }
+.stButton button[kind="secondary"]:hover { background: #5B69EC !important; }
 .stButton button[kind="primary"], .stDownloadButton button, .stFormSubmitButton button {
     background: var(--gold) !important; color: var(--ink) !important; box-shadow: 0 4px 0 var(--gold-edge) !important;
 }
@@ -902,7 +710,7 @@ div[data-testid="stVerticalBlock"]:has(> div[data-testid="stElementContainer"] .
 /* ---------- 5. Tab phụ (hỗ trợ cả Streamlit cũ và mới) ---------- */
 .stTabs [role="tablist"] { gap: 8px; border: 0 !important; background: transparent !important; padding-bottom: 6px; flex-wrap: wrap; }
 .stTabs [role="tab"] {
-    background: #2A3670 !important; border-radius: 10px !important; padding: 7px 16px !important; height: auto !important;
+    background: #4653CF !important; border-radius: 14px !important; padding: 7px 16px !important; height: auto !important;
     box-shadow: 0 4px 0 var(--edge);
 }
 .stTabs [role="tab"] p { font-family: var(--font-display); font-size: 1rem !important; font-weight: 600; color: var(--text) !important; }
@@ -914,31 +722,50 @@ div[data-testid="stVerticalBlock"]:has(> div[data-testid="stElementContainer"] .
 /* ---------- 6. Ô nhập, chọn, tải file, bảng, biểu đồ ---------- */
 [data-testid="stTextInputRootElement"], [data-testid="stNumberInputContainer"],
 .stSelectbox [role="group"], .stSelectbox [data-baseweb="select"] > div {
-    background: var(--inset) !important; border: 2px solid var(--line) !important; border-radius: 10px !important;
+    background: var(--inset) !important; border: 2px solid var(--line) !important; border-radius: 14px !important;
 }
 .stTextInput input, .stNumberInput input, .stSelectbox input { background: transparent !important; color: var(--text) !important; font-family: var(--font-body); }
 .stTextInput input::placeholder { color: #93A0D0 !important; opacity: 1; }
 [data-testid="stWidgetLabel"] p { font-size: 0.94rem !important; font-weight: 700; }
-[data-testid="stFileUploaderDropzone"] { background: var(--inset) !important; border: 2px dashed #5A6BB5 !important; border-radius: 12px !important; }
+[data-testid="stFileUploaderDropzone"] { background: var(--inset) !important; border: 2px dashed #7F8BF5 !important; border-radius: 12px !important; }
 [data-testid="stExpander"] details { background: var(--inset); border: 2px solid var(--line) !important; border-radius: 12px !important; }
-[data-testid="stDataFrame"] { border-radius: 10px; overflow: hidden; }
+[data-testid="stDataFrame"] { border-radius: 14px; overflow: hidden; }
 .stRadio [role="radiogroup"] { gap: 6px 18px; }
 
 /* ---------- 7. Phần mở đầu: chữ và tháp gạch đặt thẳng trên nền trời ---------- */
-.world-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 40px; align-items: center; padding: 26px 8px 22px; }
-.world-hero.is-section { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; padding: 4px 4px 12px; }
+.world-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 32px; align-items: center; padding: 26px 0 22px; }
+.world-hero.is-section { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; padding: 0 0 12px; }
 .stApp h1.hero-h1 { font-family: var(--font-display); font-size: clamp(2.2rem, 4vw, 3.5rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.01em; margin: 0 0 14px; padding: 0; color: #fff; text-wrap: balance; }
 .stApp h2.banner-h2, .stApp .banner-h2 { font-family: var(--font-display); font-size: 1.95rem; font-weight: 700; line-height: 1.16; margin: 0 0 10px; padding: 0; color: #fff; text-wrap: balance; }
 .stApp .hero-p { font-size: 1.06rem; line-height: 1.6; margin: 0 0 16px; color: #E8ECFF; max-width: 60ch; }
+.world-hero > div:first-child {
+    background: var(--panel); border: 2px solid var(--line); border-radius: 22px;
+    box-shadow: 0 6px 0 var(--edge); padding: 28px 30px;
+}
+.world-hero.is-section > div:first-child { padding: 20px 22px; }
+.stApp .world-hero .hero-p { color: #F5F7FF; }
 .hero-tags { display: flex; gap: 6px 20px; flex-wrap: wrap; }
 .hero-tag-item { font-weight: 700; font-size: 0.95rem; color: #fff; display: inline-flex; align-items: center; gap: 8px; }
 .hero-tag-item::before { content: ""; width: 12px; height: 9px; border-radius: 2px; background: var(--gold); box-shadow: 0 3px 0 var(--gold-edge); }
 .hero-art { text-align: center; }
-.brick-towers { width: 100%; max-height: 380px; display: block; }
-.is-section .brick-towers { max-height: 250px; }
-.bt-val { font-family: var(--font-num); font-size: 21px; font-weight: 800; fill: #fff; }
-.bt-lbl { font-family: var(--font-body); font-size: 15px; font-weight: 800; fill: #fff; }
-.stApp p.art-note { font-size: 0.92rem; color: #E8ECFF; margin: 4px 0 0; }
+.brick-towers { width: 100%; max-height: 430px; display: block; }
+.is-section .brick-towers { max-height: 270px; }
+.bt-val, .bt-lbl { fill: #262B70; stroke: #fff; stroke-width: 5px; paint-order: stroke; stroke-linejoin: round; }
+.bt-val { font-family: var(--font-num); font-size: 22px; font-weight: 800; }
+.bt-lbl { font-family: var(--font-display); font-size: 17px; font-weight: 700; }
+.stApp p.art-note { display: inline-block; font-size: 0.92rem; font-weight: 700; color: #262B70; background: #fff; border-radius: 999px; padding: 4px 16px; margin: 6px 0 0; }
+
+/* Biệt đội thú khối vuông: nhún nhẹ và chớp mắt */
+.bd { animation: bd-hop 2.8s ease-in-out infinite; }
+.bd-eye { animation: bd-blink 4.6s infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes bd-hop { 0%, 60%, 100% { transform: translateY(0); } 75% { transform: translateY(-7px); } 88% { transform: translateY(1px); } }
+@keyframes bd-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+.bd-sign { font-family: var(--font-display); font-weight: 800; fill: #262B70; }
+.bd-name { font-family: var(--font-display); font-weight: 700; font-size: 15px; fill: #123F1C; }
+.bd-avatar { flex-shrink: 0; overflow: visible; }
+.buddy-scene { display: block; width: 100%; height: auto; }
+.gf-header .buddy-scene { width: 96px; flex-shrink: 0; }
+.empty-state-box .buddy-scene { width: 170px; flex-shrink: 0; }
 
 /* ---------- 8. Giới thiệu ---------- */
 .web-intro-box { padding: 24px 26px; }
@@ -975,7 +802,7 @@ h2.intro-title { text-wrap: balance; }
 .rail-stat-grid, .spot-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 4px 0 8px; }
 .seg-mini-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .gf-stat-box, .rail-stat-box, .spot-m, .seg-mini-box, .gf-seg-row, .rail-list-item, .strat-card, .seg-quick-box, .profile-box, .seg-drawer-banner, .empty-state-box {
-    background: var(--inset); border-radius: 10px; padding: 11px 13px;
+    background: var(--inset); border-radius: 14px; padding: 11px 13px;
 }
 .rail-stat-box { padding: 9px 10px; }
 .gf-stat-lbl, .rail-stat-lbl, .spot-m-lbl, .seg-mini-lbl { font-size: 0.85rem; font-weight: 700; color: var(--muted); }
@@ -990,8 +817,8 @@ h2.intro-title { text-wrap: balance; }
 .gf-seg-name { font-family: var(--font-display); font-size: 1.06rem; font-weight: 600; }
 .gf-rule-tag { font-size: 0.82rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
 .gf-seg-nums { font-family: var(--font-num); font-size: 1rem; font-weight: 600; }
-.gf-bar-track, .persona-bar-track { height: 10px; border-radius: 3px; background: #2A3670; overflow: hidden; margin: 7px 0; }
-.gf-bar-fill, .persona-bar-fill { height: 100%; border-radius: 3px; }
+.gf-bar-track, .persona-bar-track { height: 12px; border-radius: 6px; background: #3A4198; overflow: hidden; margin: 7px 0; }
+.gf-bar-fill, .persona-bar-fill { height: 100%; border-radius: 6px; }
 .gf-seg-meta, .gf-foot-note { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 14px; font-size: 0.88rem; color: var(--muted); }
 .gf-seg-meta b, .gf-foot-note b { color: var(--text); }
 .gf-foot-note { padding-top: 4px; }
@@ -1031,7 +858,7 @@ h2.intro-title { text-wrap: balance; }
 .m-dot { width: 17px; height: 10px; border-radius: 3px; }
 .spot-top-list, .seg-prods { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 10px; }
 .spot-cust-pill, .seg-prod-chip { font-size: 0.9rem; font-weight: 600; margin-right: 12px; }
-.sample-pill { display: inline-block; font-family: var(--font-num); font-weight: 600; background: #2A3670; border-radius: 7px; padding: 2px 10px; margin: 4px 6px 0 0; }
+.sample-pill { display: inline-block; font-family: var(--font-num); font-weight: 600; background: #4653CF; border-radius: 7px; padding: 2px 10px; margin: 4px 6px 0 0; }
 .export-cta { display: flex; align-items: center; gap: 16px; }
 .spot-card { padding-top: 14px; }
 .empty-state-box { display: flex; align-items: center; gap: 20px; padding: 18px 20px; }
@@ -1567,7 +1394,7 @@ def style_dark_chart(fig, height=320, show_ygrid=True):
             title_font=dict(color="#F8FAFC", size=13, family="Nunito, sans-serif"),
         ),
         hoverlabel=dict(
-            bgcolor="#0A1030",
+            bgcolor="#14174A",
             bordercolor="#FFC93C",
             font_color="#FFFFFF",
             font_family="Nunito, sans-serif",
@@ -1684,7 +1511,7 @@ def render_web_intro_section(raw_rows: int, df_clean: pd.DataFrame):
         f'</p>'
         f'</div>'
         f'<div class="intro-art-wrap">'
-        f'{ROBLOX_SQUAD_BANNER_SVG}'
+        f'{BUDDY_ART["SQUAD_BANNER"]}'
         f'</div>'
         f'</div>'
         f'<div class="intro-feat-grid">'
@@ -1770,7 +1597,7 @@ def render_segment_customer_explorer(
 
     fg = ALL_SEG_COLORS.get(seg_name, "#38BDF8")
     bg = ALL_SEG_BG.get(seg_name, "rgba(56,189,248,0.16)")
-    ico = ROBLOX_SEG_AVATARS.get(seg_name, ROBLOX_SEG_AVATARS["Others"])
+    ico = SEG_BUDDIES.get(seg_name, SEG_BUDDIES["Others"])
     rule = ALL_SEG_RULES.get(seg_name, "")
     strat = ALL_SEG_STRATEGIES.get(seg_name, "")
 
@@ -2149,7 +1976,7 @@ def render_overview_market_product_frames(df_clean: pd.DataFrame):
         st.markdown(
             f'<div class="group-frame group-frame-growth">'
             f'<div class="gf-header">'
-            f'{ROBLOX_MARKET_SVG}'
+            f'{BUDDY_ART["MARKET"]}'
             f'<div>'
             f'<div class="gf-title">Phân bổ Doanh thu theo Thị trường</div>'
             f'<div class="gf-sub">Quy mô phủ sóng toàn cầu và Top 4 quốc gia đóng góp doanh thu lớn nhất</div>'
@@ -2173,7 +2000,7 @@ def render_overview_market_product_frames(df_clean: pd.DataFrame):
         st.markdown(
             f'<div class="group-frame group-frame-product">'
             f'<div class="gf-header">'
-            f'{ROBLOX_SHOP_SVG}'
+            f'{BUDDY_ART["SHOP"]}'
             f'<div>'
             f'<div class="gf-title">Sản phẩm Chủ lực &amp; Sức mua Hệ thống</div>'
             f'<div class="gf-sub">Top 4 mã hàng mang lại doanh thu cao nhất cùng nhịp độ giao dịch cao điểm</div>'
@@ -2228,7 +2055,7 @@ def render_dual_customer_group_frames(rfm_df: pd.DataFrame, val_df: pd.DataFrame
             vrow = val_sum.loc[seg]
             fg = SEG_COLORS.get(seg, "#3B82F6")
             bg = SEG_BG.get(seg, "rgba(59,130,246,0.16)")
-            ico = ROBLOX_SEG_AVATARS.get(seg, ROBLOX_SEG_AVATARS["Others"])
+            ico = SEG_BUDDIES.get(seg, SEG_BUDDIES["Others"])
             rule = SEG_RULES.get(seg, "")
             top1 = _top_customers_in_segment(rfm_df, seg, n=1)
             top_txt = f"Top KH: <b>#{top1[0][0]}</b> (£{top1[0][1]:,.0f})" if top1 else "Chưa có giao dịch"
@@ -2302,7 +2129,7 @@ def render_dual_customer_group_frames(rfm_df: pd.DataFrame, val_df: pd.DataFrame
             f'<div class="gf-seg-row">'
             f'<div class="gf-seg-top">'
             f'<div class="gf-seg-left">'
-            f'{ROBLOX_SEG_AVATARS["Others"]}'
+            f'{SEG_BUDDIES["Others"]}'
             f'<span class="gf-seg-name">Nhóm còn lại (Others)</span>'
             f'<span class="gf-rule-tag">Trung tính</span>'
             f'</div>'
@@ -2359,7 +2186,7 @@ def render_segment_spotlight_card(seg_name: str, summary_df: pd.DataFrame, val_s
     vrow = val_sum_df.set_index("Segment").loc[seg_name]
     fg = SEG_COLORS.get(seg_name, "#3B82F6")
     bg = SEG_BG.get(seg_name, "rgba(59,130,246,0.16)")
-    ico = ROBLOX_SEG_AVATARS.get(seg_name, ROBLOX_SEG_AVATARS["Others"])
+    ico = SEG_BUDDIES.get(seg_name, SEG_BUDDIES["Others"])
     rule = SEG_RULES.get(seg_name, "")
     top3 = _top_customers_in_segment(rfm_df, seg_name, n=3)
     top_pills = (
@@ -2476,7 +2303,7 @@ status_txt = f"{len(df_clean):,} dòng sạch" if df_clean is not None else "Ch�
 st.markdown(
     f'<div class="crm-topbar">'
     f'<div class="crm-brand">'
-    f'{BRAND_LOGO_SVG}'
+    f'{buddy_avatar_svg("Champions", 58)}'
     f'<div><div class="crm-brand-title">RFM Enterprise CRM</div>'
     f'<div class="crm-brand-sub">Phân tích và phân khúc khách hàng tự động</div></div>'
     f'</div>'
@@ -2565,6 +2392,7 @@ if selected_page == "Tổng quan":
             for r in seg_share.itertuples()
         ],
         unit=5,
+        buddies=SEG_ORDER,
         alt="Tỷ trọng doanh thu Năm 1 của 5 phân khúc",
     )
     st.markdown(
@@ -2716,7 +2544,7 @@ elif selected_page == "Phân khúc RFM":
     with col_l:
         with glass_card():
             st.markdown('<div class="rail-title">3 Trụ cột RFM</div>', unsafe_allow_html=True)
-            st.markdown(ROBLOX_RFM_BASEPLATE_SVG, unsafe_allow_html=True)
+            st.markdown(BUDDY_ART["RFM_BASEPLATE"], unsafe_allow_html=True)
             st.write("")
             st.markdown('<div class="rail-title">Chọn nhanh phân khúc</div><div class="rail-sub">Bấm vào nhóm để xem danh sách KH chi tiết ở phần giữa.</div>', unsafe_allow_html=True)
             for seg in SEG_ORDER + ["Others"]:
@@ -2778,7 +2606,7 @@ elif selected_page == "Phân khúc RFM":
         for col_box, row in zip(p_cols, summary.itertuples()):
             fg = SEG_COLORS.get(row.Segment, "#3B82F6")
             bg = SEG_BG.get(row.Segment, "rgba(59,130,246,0.16)")
-            ico = ROBLOX_SEG_AVATARS.get(row.Segment, ROBLOX_SEG_AVATARS["Others"])
+            ico = SEG_BUDDIES.get(row.Segment, SEG_BUDDIES["Others"])
             bar_w = min(100.0, max(4.0, float(row.Ty_Trong_DT)))
             is_act = st.session_state.get("tab2_active_seg") == row.Segment
             active_glow = f"box-shadow:0 0 0 2px {fg}, 0 10px 24px rgba(0,0,0,0.36);" if is_act else ""
@@ -2817,7 +2645,7 @@ elif selected_page == "Phân khúc RFM":
                 heat = rfm_df.pivot_table(index="R_Score", columns="F_Score", values="CustomerID", aggfunc="count", fill_value=0).sort_index(ascending=False)
                 fig_heat = px.imshow(
                     heat, text_auto=True, aspect="auto",
-                    color_continuous_scale=["#10183A", "#24449C", "#2563EB", "#3B82F6"],
+                    color_continuous_scale=["#1B1F56", "#24449C", "#2563EB", "#3B82F6"],
                     labels=dict(x="Điểm F", y="Điểm R", color="Số KH"),
                 )
                 fig_heat.update_traces(
@@ -2917,7 +2745,7 @@ elif selected_page == "Kiểm chứng & Chiến lược":
     with col_l:
         with glass_card():
             st.markdown('<div class="rail-title">Kiểm chứng Năm 2</div>', unsafe_allow_html=True)
-            st.markdown(ROBLOX_VALIDATION_SVG, unsafe_allow_html=True)
+            st.markdown(BUDDY_ART["VALIDATION"], unsafe_allow_html=True)
             st.write("")
             st.markdown(
                 f'<div class="rail-stat-grid">'
@@ -2975,7 +2803,7 @@ elif selected_page == "Kiểm chứng & Chiến lược":
                 "Lấy các nhóm của Năm 1 đối chiếu với hành vi mua thật ở Năm 2 để đo sức dự báo, sau đó mô phỏng cách chia ngân sách.",
                 brick_towers_svg(
                     [(SEG_BTN_SHORT[r.Segment].split(": ")[-1], r.Ty_Le_Mua_Lai, f"{r.Ty_Le_Mua_Lai:.0f}%", SEG_COLORS[r.Segment]) for r in val_sum.itertuples()],
-                    unit=10, alt="Tỷ lệ mua lại Năm 2 của 5 phân khúc",
+                    unit=10, alt="Tỷ lệ mua lại Năm 2 của 5 phân khúc", buddies=SEG_ORDER,
                 ),
                 note="Tỷ lệ mua lại ở Năm 2, mỗi viên gạch khoảng 10%",
                 tags=[f"Chỉ số AUC = {auc_score:.3f}", f"VIP mua lại {champ_row['Ty_Le_Mua_Lai']:.1f}%", f"VIP tạo {champ_row['Pct_DT_Y2']:.1f}% DT Năm 2"],
@@ -3058,7 +2886,7 @@ elif selected_page == "Kiểm chứng & Chiến lược":
                 for row in val_sum.itertuples():
                     fg = SEG_COLORS.get(row.Segment, "#3B82F6")
                     bg = SEG_BG.get(row.Segment, "rgba(59,130,246,0.16)")
-                    ico = ROBLOX_SEG_AVATARS.get(row.Segment, ROBLOX_SEG_AVATARS["Others"])
+                    ico = SEG_BUDDIES.get(row.Segment, SEG_BUDDIES["Others"])
                     st.markdown(
                         f'<div class="strat-card">'
                         f'{ico}'
@@ -3084,7 +2912,7 @@ elif selected_page == "Tra cứu khách hàng":
     with col_l:
         with glass_card():
             st.markdown('<div class="rail-title">Hồ sơ 360° &amp; SĐT</div>', unsafe_allow_html=True)
-            st.markdown(ROBLOX_CRM_AGENT_SVG, unsafe_allow_html=True)
+            st.markdown(BUDDY_ART["CRM_AGENT"], unsafe_allow_html=True)
             st.write("")
             st.markdown(
                 f'<div class="rail-stat-grid">'
@@ -3109,7 +2937,7 @@ elif selected_page == "Tra cứu khách hàng":
     with col_r:
         with glass_card():
             st.markdown('<div class="rail-title">Top 5 Khách VIP</div>', unsafe_allow_html=True)
-            st.markdown(ROBLOX_VIP_PODIUM_SVG, unsafe_allow_html=True)
+            st.markdown(BUDDY_ART["VIP_PODIUM"], unsafe_allow_html=True)
             st.write("")
             top5 = rfm_df.sort_values("Monetary", ascending=False).head(5)
             for rk, r_v in enumerate(top5.itertuples(), 1):
@@ -3129,7 +2957,7 @@ elif selected_page == "Tra cứu khách hàng":
                 "Nhập số điện thoại để biết khách cũ hay mới, hoặc mở hồ sơ theo mã khách để xem điểm R, F, M và lịch sử mua.",
                 brick_towers_svg(
                     [(f"KH {r.CustomerID}", r.Monetary, f"£{r.Monetary/1e3:,.0f}K", ALL_SEG_COLORS[r.Segment]) for r in top5.itertuples()],
-                    unit=max(float(top5["Monetary"].max()) / 9, 1), alt="Chi tiêu Năm 1 của 5 khách hàng lớn nhất",
+                    unit=max(float(top5["Monetary"].max()) / 9, 1), alt="Chi tiêu Năm 1 của 5 khách hàng lớn nhất", buddies=top5["Segment"].tolist(),
                 ),
                 note="Chi tiêu Năm 1 của 5 khách lớn nhất",
                 tags=["Kiểm tra SĐT tức thì", "Hồ sơ Customer 360°", "Biểu đồ Radar R-F-M"],
@@ -3161,7 +2989,7 @@ elif selected_page == "Tra cứu khách hàng":
 
                 if not raw_phone_in.strip():
                     st.markdown(
-                        f'<div class="empty-state-box">{ROBLOX_PHONE_GUY_SVG}'
+                        f'<div class="empty-state-box">{BUDDY_ART["PHONE_GUY"]}'
                         f'<div><p class="card-title" style="margin-bottom:4px;">Sẵn sàng tra cứu danh bạ CRM</p>'
                         f'<p class="card-sub" style="margin-bottom:6px;">Nhập bất kỳ SĐT 9–11 chữ số nào để kiểm tra trùng lặp hoặc tạo hồ sơ mới. Thử nhanh:</p>'
                         f'<div><span class="sample-pill">0901234567</span><span class="sample-pill">0912345678</span><span class="sample-pill">0987654321</span></div>'
@@ -3300,7 +3128,7 @@ elif selected_page == "Tra cứu khách hàng":
                             font=dict(family="Nunito, sans-serif", color="#FFFFFF", size=13),
                             height=315, margin=dict(l=64, r=64, t=30, b=38),
                             polar=dict(
-                                bgcolor="#10183A",
+                                bgcolor="#1B1F56",
                                 radialaxis=dict(visible=True, range=[0, 5], tickvals=[1, 2, 3, 4, 5], gridcolor="rgba(148,163,184,0.28)", tickfont=dict(color="#FFFFFF", size=11.5)),
                                 angularaxis=dict(rotation=90, gridcolor="rgba(148,163,184,0.28)", tickfont=dict(color="#FFFFFF", size=12.5)),
                             ),
@@ -3338,7 +3166,7 @@ else:
     with col_l:
         with glass_card():
             st.markdown('<div class="rail-title">Bảo vệ &amp; Kiểm định</div>', unsafe_allow_html=True)
-            st.markdown(ROBLOX_VAULT_KNIGHT_SVG, unsafe_allow_html=True)
+            st.markdown(BUDDY_ART["VAULT_KNIGHT"], unsafe_allow_html=True)
             st.write("")
             st.markdown(
                 '<div class="rail-list-item"><div class="rail-list-name">5 Cột bắt buộc</div><div class="rail-list-sub">InvoiceNo, InvoiceDate, Quantity, UnitPrice, CustomerID</div></div>'
@@ -3440,7 +3268,9 @@ with nt_btn:
         st.session_state["selected_page"] = next_page_key
         st.rerun()
 
+parade = "".join(buddy_svg_group(seg, 50 + i * 88, 126, 0.86, delay=i * 0.3) for i, seg in enumerate(SEG_ORDER + ["Others"]))
 st.markdown(
+    f'<div class="footer-parade"><svg viewBox="0 0 540 128" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">{parade}</svg></div>'
     '<div class="crm-footer">'
     '<span><b>RFM Enterprise CRM</b>, đồ án Lập trình căn bản Python</span>'
     '<span>Nhóm 07, Khoa Kinh tế, HCM-UTE</span>'
