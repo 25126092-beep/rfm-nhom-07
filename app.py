@@ -21,25 +21,24 @@ st.set_page_config(
 
 
 BRAND_LOGO_SVG = (
-    '<svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">'
+    '<svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">'
     '<defs>'
-    '<linearGradient id="logoGrad" x1="0" y1="0" x2="42" y2="42" gradientUnits="userSpaceOnUse">'
+    '<linearGradient id="rbxLogoBg" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">'
     '<stop offset="0%" stop-color="#3B82F6"/><stop offset="55%" stop-color="#6366F1"/><stop offset="100%" stop-color="#06B6D4"/>'
     '</linearGradient>'
-    '<linearGradient id="logoInner" x1="8" y1="8" x2="34" y2="34" gradientUnits="userSpaceOnUse">'
-    '<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="100%" stop-color="#DBEAFE" stop-opacity="0.8"/>'
+    '<linearGradient id="rbxTiltSq" x1="10" y1="8" x2="34" y2="36" gradientUnits="userSpaceOnUse">'
+    '<stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#BAE6FD"/>'
     '</linearGradient>'
     '</defs>'
-    '<rect width="42" height="42" rx="12" fill="url(#logoGrad)"/>'
-    '<rect x="1" y="1" width="40" height="40" rx="11" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>'
-    '<rect x="9.5" y="22.5" width="4.8" height="10" rx="2.4" fill="url(#logoInner)" fill-opacity="0.72"/>'
-    '<rect x="17.6" y="16.5" width="4.8" height="16" rx="2.4" fill="url(#logoInner)" fill-opacity="0.9"/>'
-    '<rect x="25.7" y="10.5" width="4.8" height="22" rx="2.4" fill="#FFFFFF"/>'
-    '<path d="M11.5 18.5 L19.8 12.8 L28.2 8.2" stroke="#67E8F9" stroke-width="2" stroke-linecap="round"/>'
-    '<circle cx="28.2" cy="8.2" r="2.6" fill="#67E8F9"/>'
+    '<rect width="44" height="44" rx="13" fill="url(#rbxLogoBg)"/>'
+    '<rect x="1" y="1" width="42" height="42" rx="12" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1"/>'
+    '<g transform="rotate(14 22 22)">'
+    '<rect x="9.5" y="9.5" width="25" height="25" rx="5.5" fill="url(#rbxTiltSq)"/>'
+    '<rect x="17.5" y="17.5" width="9" height="9" rx="2" fill="#1E3A8A"/>'
+    '</g>'
+    '<circle cx="35.5" cy="9.5" r="3" fill="#FDE047" stroke="#0F172A" stroke-width="1.2"/>'
     '</svg>'
 )
-
 HERO_SVG = (
     '<svg viewBox="0 0 420 240" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:410px;height:auto;display:block;">'
     '<defs>'
@@ -614,6 +613,469 @@ RFM_PILLARS_SVG = (
     '<text x="281" y="36" fill="#F1F5F9" font-size="9.5" font-family="Lexend,sans-serif" font-weight="600">Monetary</text>'
     '<text x="281" y="48" fill="#94A3B8" font-size="7.6" font-family="Nunito,sans-serif">Giá trị chi</text>'
     '<text x="253" y="76" fill="#A7F3D0" font-size="7.8" font-family="Nunito,sans-serif">Chi tiêu lớn → đóng góp cao</text>'
+    '</svg>'
+)
+
+# ==============================================================================
+# BỘ HÌNH MINH HỌA PHONG CÁCH ROBLOX (BLOCKY AVATARS, STUDS, VIP CROWN, ROBUX)
+# ==============================================================================
+
+ROBLOX_HERO_LEFT_SVG = (
+    '<svg viewBox="0 0 290 240" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:280px;height:auto;display:block;">'
+    '<defs>'
+    '<linearGradient id="rbxHlBg" x1="0" y1="0" x2="290" y2="240" gradientUnits="userSpaceOnUse">'
+    '<stop offset="0%" stop-color="#1E293B" stop-opacity="0.9"/><stop offset="100%" stop-color="#0B1224" stop-opacity="0.96"/>'
+    '</linearGradient>'
+    '<linearGradient id="rbxNoobTorso" x1="0" y1="0" x2="0" y2="1">'
+    '<stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#2563EB"/>'
+    '</linearGradient>'
+    '<linearGradient id="rbxNoobHead" x1="0" y1="0" x2="0" y2="1">'
+    '<stop offset="0%" stop-color="#FDE047"/><stop offset="100%" stop-color="#FACC15"/>'
+    '</linearGradient>'
+    '<linearGradient id="rbxNoobLeg" x1="0" y1="0" x2="0" y2="1">'
+    '<stop offset="0%" stop-color="#4ADE80"/><stop offset="100%" stop-color="#16A34A"/>'
+    '</linearGradient>'
+    '<linearGradient id="rbxBase1" x1="0" y1="0" x2="1" y2="0">'
+    '<stop offset="0%" stop-color="#1E3A8A"/><stop offset="100%" stop-color="#312E81"/>'
+    '</linearGradient>'
+    '</defs>'
+    '<rect x="6" y="6" width="278" height="228" rx="24" fill="url(#rbxHlBg)" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1.3"/>'
+    '<circle cx="70" cy="54" r="46" fill="#38BDF8" fill-opacity="0.12"/>'
+    '<circle cx="226" cy="186" r="40" fill="#818CF8" fill-opacity="0.14"/>'
+    # Classic Roblox Stud Baseplate
+    '<rect x="26" y="196" width="238" height="18" rx="6" fill="url(#rbxBase1)" stroke="#60A5FA" stroke-opacity="0.4"/>'
+    '<rect x="40" y="191" width="16" height="5" rx="2" fill="#3B82F6"/>'
+    '<rect x="72" y="191" width="16" height="5" rx="2" fill="#3B82F6"/>'
+    '<rect x="104" y="191" width="16" height="5" rx="2" fill="#3B82F6"/>'
+    '<rect x="136" y="191" width="16" height="5" rx="2" fill="#3B82F6"/>'
+    '<rect x="168" y="191" width="16" height="5" rx="2" fill="#3B82F6"/>'
+    '<rect x="200" y="191" width="16" height="5" rx="2" fill="#3B82F6"/>'
+    '<rect x="232" y="191" width="16" height="5" rx="2" fill="#3B82F6"/>'
+    # Top badge (tilted Roblox cube + text)
+    '<rect x="22" y="20" width="136" height="24" rx="12" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.45"/>'
+    '<g transform="rotate(14 36 32)"><rect x="30" y="26" width="12" height="12" rx="2.5" fill="#F8FAFC"/><rect x="34" y="30" width="4" height="4" rx="0.8" fill="#1E3A8A"/></g>'
+    '<text x="50" y="35.5" fill="#BAE6FD" font-size="8.2" font-family="Lexend,sans-serif" font-weight="600">ROBLOX DATA ANALYST</text>'
+    # Classic Blocky Roblox Noob Avatar (Left-Center)
+    # Legs (green)
+    '<rect x="76" y="148" width="21" height="44" rx="4" fill="url(#rbxNoobLeg)" stroke="#0F172A" stroke-width="1.6"/>'
+    '<rect x="100" y="148" width="21" height="44" rx="4" fill="url(#rbxNoobLeg)" stroke="#0F172A" stroke-width="1.6"/>'
+    # Left arm waving up (yellow)
+    '<g transform="rotate(-24 62 110)"><rect x="46" y="96" width="19" height="48" rx="5" fill="url(#rbxNoobHead)" stroke="#0F172A" stroke-width="1.6"/></g>'
+    # Torso (blue with mini bar chart emblem)
+    '<rect x="74" y="98" width="49" height="52" rx="6" fill="url(#rbxNoobTorso)" stroke="#0F172A" stroke-width="1.8"/>'
+    '<rect x="85" y="128" width="6" height="12" rx="2" fill="#E0F2FE"/>'
+    '<rect x="95" y="120" width="6" height="20" rx="2" fill="#BAE6FD"/>'
+    '<rect x="105" y="113" width="6" height="27" rx="2" fill="#5EEAD4"/>'
+    # Right arm holding RFM Tablet (yellow)
+    '<g transform="rotate(-18 134 114)"><rect x="124" y="98" width="19" height="46" rx="5" fill="url(#rbxNoobHead)" stroke="#0F172A" stroke-width="1.6"/></g>'
+    # Head (classic yellow Roblox head + cool cyber visor + smile)
+    '<rect x="81" y="56" width="35" height="38" rx="9" fill="url(#rbxNoobHead)" stroke="#0F172A" stroke-width="1.8"/>'
+    '<rect x="85" y="66" width="27" height="10" rx="4" fill="#0F172A" stroke="#38BDF8" stroke-width="1.2"/>'
+    '<line x1="89" y1="71" x2="96" y2="71" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>'
+    '<line x1="101" y1="71" x2="108" y2="71" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>'
+    '<path d="M92 83 Q98.5 88 105 83" stroke="#0F172A" stroke-width="2" stroke-linecap="round" fill="none"/>'
+    # Floating RFM Hologram Card held on right
+    '<rect x="150" y="72" width="118" height="84" rx="14" fill="#0F172A" stroke="#60A5FA" stroke-opacity="0.65" stroke-width="1.4"/>'
+    '<text x="162" y="91" fill="#7DD3FC" font-size="8.2" font-family="Lexend,sans-serif" font-weight="600">DATA CLEAN 6X</text>'
+    '<rect x="162" y="100" width="94" height="8" rx="4" fill="#1E293B"/><rect x="162" y="100" width="72" height="8" rx="4" fill="#34D399"/>'
+    '<text x="162" y="123" fill="#CBD5E1" font-size="8" font-family="Nunito,sans-serif">5 Nhóm RFM Ready</text>'
+    '<rect x="162" y="131" width="20" height="15" rx="4" fill="#3B82F6"/>'
+    '<rect x="186" y="131" width="20" height="15" rx="4" fill="#38BDF8"/>'
+    '<rect x="210" y="131" width="20" height="15" rx="4" fill="#10B981"/>'
+    '<rect x="234" y="131" width="22" height="15" rx="4" fill="#F59E0B"/>'
+    # Floating Robux-style Gold Hexagon Token
+    '<polygon points="244,32 257,39 257,53 244,60 231,53 231,39" fill="#F59E0B" fill-opacity="0.24" stroke="#FCD34D" stroke-width="1.8"/>'
+    '<rect x="239" y="41" width="10" height="10" rx="2" fill="#FDE047"/>'
+    '</svg>'
+)
+
+ROBLOX_HERO_RIGHT_SVG = (
+    '<svg viewBox="0 0 330 240" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:320px;height:auto;display:block;">'
+    '<defs>'
+    '<linearGradient id="rbxHrBg" x1="0" y1="0" x2="330" y2="240" gradientUnits="userSpaceOnUse">'
+    '<stop offset="0%" stop-color="#1E293B" stop-opacity="0.9"/><stop offset="100%" stop-color="#0B1224" stop-opacity="0.96"/>'
+    '</linearGradient>'
+    '<linearGradient id="rbxVipSuit" x1="0" y1="0" x2="0" y2="1">'
+    '<stop offset="0%" stop-color="#6366F1"/><stop offset="100%" stop-color="#1E3A8A"/>'
+    '</linearGradient>'
+    '<linearGradient id="rbxGoldCrown" x1="0" y1="0" x2="1" y2="1">'
+    '<stop offset="0%" stop-color="#FEF08A"/><stop offset="100%" stop-color="#F59E0B"/>'
+    '</linearGradient>'
+    '<linearGradient id="rbxBar3d" x1="0" y1="0" x2="0" y2="1">'
+    '<stop offset="0%" stop-color="#5EEAD4"/><stop offset="100%" stop-color="#0EA5E9"/>'
+    '</linearGradient>'
+    '</defs>'
+    '<rect x="6" y="6" width="318" height="228" rx="24" fill="url(#rbxHrBg)" stroke="#818CF8" stroke-opacity="0.34" stroke-width="1.3"/>'
+    '<circle cx="264" cy="52" r="50" fill="#F59E0B" fill-opacity="0.12"/>'
+    '<circle cx="72" cy="184" r="40" fill="#34D399" fill-opacity="0.1"/>'
+    # Blocky 3D Bar Chart Window (Left side)
+    '<rect x="22" y="30" width="166" height="162" rx="16" fill="#090F1E" stroke="#334155" stroke-width="1.2"/>'
+    '<circle cx="38" cy="46" r="3.6" fill="#FDA4AF"/><circle cx="50" cy="46" r="3.6" fill="#FCD34D"/><circle cx="62" cy="46" r="3.6" fill="#6EE7B7"/>'
+    '<rect x="114" y="40" width="60" height="13" rx="6.5" fill="#1E3A8A"/><text x="122" y="49" fill="#BAE6FD" font-size="7" font-family="Lexend,sans-serif" font-weight="600">VIP PARETO</text>'
+    '<line x1="34" y1="168" x2="174" y2="168" stroke="#334155" stroke-width="1.4"/>'
+    # Studded blocky bars
+    '<rect x="40" y="136" width="22" height="32" rx="5" fill="#F43F5E"/>'
+    '<rect x="70" y="120" width="22" height="48" rx="5" fill="#F59E0B"/>'
+    '<rect x="100" y="106" width="22" height="62" rx="5" fill="#38BDF8"/>'
+    '<rect x="130" y="76" width="34" height="92" rx="6" fill="url(#rbxBar3d)"/>'
+    '<rect x="136" y="71" width="9" height="5" rx="2" fill="#5EEAD4"/><rect x="150" y="71" width="9" height="5" rx="2" fill="#5EEAD4"/>'
+    '<path d="M51 124 L81 108 L111 94 L147 64" stroke="#FDE047" stroke-width="2.4" stroke-linecap="round"/>'
+    '<circle cx="147" cy="64" r="4.5" fill="#FDE047" stroke="#090F1E" stroke-width="1.8"/>'
+    # Stud baseplate right
+    '<rect x="196" y="196" width="112" height="16" rx="5" fill="#1E3A8A" stroke="#60A5FA" stroke-opacity="0.45"/>'
+    '<rect x="208" y="191" width="14" height="5" rx="2" fill="#60A5FA"/><rect x="234" y="191" width="14" height="5" rx="2" fill="#60A5FA"/>'
+    '<rect x="260" y="191" width="14" height="5" rx="2" fill="#60A5FA"/><rect x="286" y="191" width="14" height="5" rx="2" fill="#60A5FA"/>'
+    # Roblox VIP Champion Avatar (Right side)
+    # Royal Cape behind
+    '<path d="M224 104 L208 172 L292 172 L276 104 Z" fill="#4F46E5" fill-opacity="0.45" stroke="#818CF8" stroke-opacity="0.5"/>'
+    # Legs
+    '<rect x="230" y="150" width="19" height="42" rx="4" fill="#1E293B" stroke="#0F172A" stroke-width="1.6"/>'
+    '<rect x="252" y="150" width="19" height="42" rx="4" fill="#1E293B" stroke="#0F172A" stroke-width="1.6"/>'
+    # Arms
+    '<rect x="206" y="102" width="17" height="46" rx="5" fill="#6366F1" stroke="#0F172A" stroke-width="1.6"/>'
+    '<g transform="rotate(-32 286 106)"><rect x="278" y="96" width="17" height="46" rx="5" fill="#6366F1" stroke="#0F172A" stroke-width="1.6"/></g>'
+    # Torso (VIP Suit + gold tie/star)
+    '<rect x="226" y="100" width="49" height="52" rx="6" fill="url(#rbxVipSuit)" stroke="#0F172A" stroke-width="1.8"/>'
+    '<polygon points="250.5,112 254,120 262,121 256,126 257.5,134 250.5,130 243.5,134 245,126 239,121 247,120" fill="#FDE047"/>'
+    # Head
+    '<rect x="233" y="58" width="35" height="38" rx="9" fill="#FDE68A" stroke="#0F172A" stroke-width="1.8"/>'
+    '<circle cx="244" cy="73" r="2.6" fill="#0F172A"/><circle cx="257" cy="73" r="2.6" fill="#0F172A"/>'
+    '<path d="M244 83 Q250.5 88 257 83" stroke="#0F172A" stroke-width="2" stroke-linecap="round" fill="none"/>'
+    # Golden Roblox Crown on top of head!
+    '<path d="M232 60 L236 42 L244 51 L250.5 38 L257 51 L265 42 L269 60 Z" fill="url(#rbxGoldCrown)" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>'
+    '<circle cx="250.5" cy="52" r="2.5" fill="#38BDF8"/>'
+    # Floating Badge bottom-left
+    '<rect x="22" y="198" width="166" height="24" rx="10" fill="#172554" stroke="#3B82F6" stroke-opacity="0.5"/>'
+    '<text x="35" y="213.5" fill="#DBEAFE" font-size="8.4" font-family="Lexend,sans-serif" font-weight="600">★ CHAMPIONS VIP • 91% Y2</text>'
+    '</svg>'
+)
+
+ROBLOX_SQUAD_BANNER_SVG = (
+    '<svg viewBox="0 0 430 148" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:430px;height:auto;display:block;">'
+    '<defs>'
+    '<linearGradient id="rbxSqBg" x1="0" y1="0" x2="430" y2="148" gradientUnits="userSpaceOnUse">'
+    '<stop offset="0%" stop-color="#131F36"/><stop offset="100%" stop-color="#0B1222"/>'
+    '</linearGradient>'
+    '</defs>'
+    '<rect x="2" y="2" width="426" height="144" rx="18" fill="url(#rbxSqBg)" stroke="#334155" stroke-opacity="0.7"/>'
+    '<text x="18" y="22" fill="#BAE6FD" font-size="8.8" font-family="Lexend,sans-serif" font-weight="600">BIỆT ĐỘI 5 PHÂN KHÚC KHÁCH HÀNG ROBLOX · RFM SQUAD</text>'
+    # Stud baseplate
+    '<rect x="16" y="114" width="398" height="12" rx="4" fill="#1E293B" stroke="#334155"/>'
+    # 1. Champions (Blue + Crown)
+    '<g transform="translate(26,32)">'
+    '<rect x="14" y="54" width="12" height="26" rx="3" fill="#1E3A8A"/><rect x="28" y="54" width="12" height="26" rx="3" fill="#1E3A8A"/>'
+    '<rect x="11" y="30" width="32" height="26" rx="5" fill="#3B82F6"/>'
+    '<rect x="2" y="32" width="8" height="22" rx="3" fill="#60A5FA"/><rect x="44" y="32" width="8" height="22" rx="3" fill="#60A5FA"/>'
+    '<rect x="15" y="10" width="24" height="20" rx="6" fill="#FDE047"/>'
+    '<circle cx="22" cy="18" r="1.8" fill="#0F172A"/><circle cx="32" cy="18" r="1.8" fill="#0F172A"/>'
+    '<path d="M23 24 Q27 27 31 24" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/>'
+    '<path d="M16 11 L19 2 L24 7 L27 0 L30 7 L35 2 L38 11 Z" fill="#FBBF24"/>'
+    '<text x="27" y="106" text-anchor="middle" fill="#93C5FD" font-size="8.2" font-family="Lexend,sans-serif" font-weight="600">Champions</text>'
+    '</g>'
+    # 2. Loyal Customers (Cyan + Star)
+    '<g transform="translate(106,32)">'
+    '<rect x="14" y="54" width="12" height="26" rx="3" fill="#0C4A6E"/><rect x="28" y="54" width="12" height="26" rx="3" fill="#0C4A6E"/>'
+    '<rect x="11" y="30" width="32" height="26" rx="5" fill="#38BDF8"/>'
+    '<rect x="2" y="32" width="8" height="22" rx="3" fill="#7DD3FC"/><rect x="44" y="32" width="8" height="22" rx="3" fill="#7DD3FC"/>'
+    '<rect x="15" y="10" width="24" height="20" rx="6" fill="#FDE68A"/>'
+    '<circle cx="22" cy="18" r="1.8" fill="#0F172A"/><circle cx="32" cy="18" r="1.8" fill="#0F172A"/>'
+    '<path d="M23 24 Q27 27 31 24" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/>'
+    '<polygon points="27,36 29,41 34,41.5 30,45 31,50 27,47.5 23,50 24,45 20,41.5 25,41" fill="#FFFFFF"/>'
+    '<text x="27" y="106" text-anchor="middle" fill="#7DD3FC" font-size="8.2" font-family="Lexend,sans-serif" font-weight="600">Loyal</text>'
+    '</g>'
+    # 3. Potential Loyalists (Emerald + Cap)
+    '<g transform="translate(186,32)">'
+    '<rect x="14" y="54" width="12" height="26" rx="3" fill="#065F46"/><rect x="28" y="54" width="12" height="26" rx="3" fill="#065F46"/>'
+    '<rect x="11" y="30" width="32" height="26" rx="5" fill="#10B981"/>'
+    '<rect x="2" y="32" width="8" height="22" rx="3" fill="#34D399"/><rect x="44" y="24" width="8" height="22" rx="3" fill="#34D399"/>'
+    '<rect x="15" y="10" width="24" height="20" rx="6" fill="#FDE047"/>'
+    '<rect x="14" y="6" width="26" height="6" rx="3" fill="#059669"/><rect x="30" y="9" width="13" height="3.5" rx="1.5" fill="#34D399"/>'
+    '<circle cx="22" cy="19" r="1.8" fill="#0F172A"/><circle cx="32" cy="19" r="1.8" fill="#0F172A"/>'
+    '<path d="M23 25 Q27 28 31 25" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/>'
+    '<text x="27" y="106" text-anchor="middle" fill="#6EE7B7" font-size="8.2" font-family="Lexend,sans-serif" font-weight="600">Potential</text>'
+    '</g>'
+    # 4. At Risk (Amber + Warning)
+    '<g transform="translate(266,32)">'
+    '<rect x="14" y="54" width="12" height="26" rx="3" fill="#78350F"/><rect x="28" y="54" width="12" height="26" rx="3" fill="#78350F"/>'
+    '<rect x="11" y="30" width="32" height="26" rx="5" fill="#F59E0B"/>'
+    '<rect x="2" y="32" width="8" height="22" rx="3" fill="#FBBF24"/><rect x="44" y="32" width="8" height="22" rx="3" fill="#FBBF24"/>'
+    '<rect x="15" y="10" width="24" height="20" rx="6" fill="#FDE68A"/>'
+    '<circle cx="22" cy="18" r="1.8" fill="#0F172A"/><circle cx="32" cy="18" r="1.8" fill="#0F172A"/>'
+    '<line x1="23" y1="25" x2="31" y2="25" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round"/>'
+    '<circle cx="43" cy="10" r="6.5" fill="#F59E0B"/><text x="41.2" y="13" fill="#0F172A" font-size="9" font-family="Lexend,sans-serif" font-weight="800">!</text>'
+    '<text x="27" y="106" text-anchor="middle" fill="#FCD34D" font-size="8.2" font-family="Lexend,sans-serif" font-weight="600">At Risk</text>'
+    '</g>'
+    # 5. Lost Customers (Rose + Zzz)
+    '<g transform="translate(346,32)">'
+    '<rect x="14" y="54" width="12" height="26" rx="3" fill="#881337"/><rect x="28" y="54" width="12" height="26" rx="3" fill="#881337"/>'
+    '<rect x="11" y="30" width="32" height="26" rx="5" fill="#F43F5E" fill-opacity="0.85"/>'
+    '<rect x="2" y="32" width="8" height="22" rx="3" fill="#FB7185"/><rect x="44" y="32" width="8" height="22" rx="3" fill="#FB7185"/>'
+    '<rect x="15" y="10" width="24" height="20" rx="6" fill="#E2E8F0"/>'
+    '<line x1="20" y1="18" x2="24" y2="18" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>'
+    '<line x1="30" y1="18" x2="34" y2="18" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>'
+    '<circle cx="27" cy="24.5" r="2" fill="#0F172A"/>'
+    '<text x="38" y="10" fill="#FDA4AF" font-size="8" font-family="Lexend,sans-serif" font-weight="700">Zzz</text>'
+    '<text x="27" y="106" text-anchor="middle" fill="#FDA4AF" font-size="8.2" font-family="Lexend,sans-serif" font-weight="600">Lost</text>'
+    '</g>'
+    '</svg>'
+)
+
+ROBLOX_SEG_AVATARS = {
+    "Champions": (
+        '<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">'
+        '<rect x="1" y="1" width="38" height="38" rx="11" fill="#1E3A8A" fill-opacity="0.45" stroke="#3B82F6" stroke-opacity="0.6"/>'
+        '<rect x="11" y="28" width="18" height="9" rx="3" fill="#3B82F6"/>'
+        '<rect x="12" y="12" width="16" height="15" rx="4.5" fill="#FDE047" stroke="#0F172A" stroke-width="1.2"/>'
+        '<path d="M12 13 L14.5 5.5 L18 9.5 L20 4.5 L22 9.5 L25.5 5.5 L28 13 Z" fill="#FBBF24" stroke="#0F172A" stroke-width="1"/>'
+        '<circle cx="17" cy="18.5" r="1.5" fill="#0F172A"/><circle cx="23" cy="18.5" r="1.5" fill="#0F172A"/>'
+        '<path d="M17.5 23 Q20 25 22.5 23" stroke="#0F172A" stroke-width="1.4" stroke-linecap="round"/>'
+        '</svg>'
+    ),
+    "Loyal Customers": (
+        '<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">'
+        '<rect x="1" y="1" width="38" height="38" rx="11" fill="#0C4A6E" fill-opacity="0.45" stroke="#38BDF8" stroke-opacity="0.6"/>'
+        '<rect x="11" y="28" width="18" height="9" rx="3" fill="#38BDF8"/>'
+        '<rect x="12" y="11" width="16" height="16" rx="4.5" fill="#FDE68A" stroke="#0F172A" stroke-width="1.2"/>'
+        '<rect x="13.5" y="14.5" width="13" height="5" rx="2" fill="#0F172A" stroke="#38BDF8" stroke-width="0.9"/>'
+        '<path d="M17.5 23 Q20 25.2 22.5 23" stroke="#0F172A" stroke-width="1.4" stroke-linecap="round"/>'
+        '<circle cx="31" cy="9" r="3.5" fill="#38BDF8"/>'
+        '</svg>'
+    ),
+    "Potential Loyalists": (
+        '<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">'
+        '<rect x="1" y="1" width="38" height="38" rx="11" fill="#064E3B" fill-opacity="0.45" stroke="#10B981" stroke-opacity="0.6"/>'
+        '<rect x="11" y="28" width="18" height="9" rx="3" fill="#10B981"/>'
+        '<rect x="12" y="12" width="16" height="15" rx="4.5" fill="#FDE047" stroke="#0F172A" stroke-width="1.2"/>'
+        '<rect x="11" y="8" width="18" height="5.5" rx="2.5" fill="#059669"/><rect x="22" y="10.5" width="9" height="2.8" rx="1.2" fill="#34D399"/>'
+        '<circle cx="17" cy="18.5" r="1.5" fill="#0F172A"/><circle cx="23" cy="18.5" r="1.5" fill="#0F172A"/>'
+        '<path d="M17.5 23 Q20 25 22.5 23" stroke="#0F172A" stroke-width="1.4" stroke-linecap="round"/>'
+        '</svg>'
+    ),
+    "At Risk": (
+        '<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">'
+        '<rect x="1" y="1" width="38" height="38" rx="11" fill="#78350F" fill-opacity="0.42" stroke="#F59E0B" stroke-opacity="0.6"/>'
+        '<rect x="11" y="28" width="18" height="9" rx="3" fill="#F59E0B"/>'
+        '<rect x="12" y="12" width="16" height="15" rx="4.5" fill="#FDE68A" stroke="#0F172A" stroke-width="1.2"/>'
+        '<circle cx="17" cy="18" r="1.5" fill="#0F172A"/><circle cx="23" cy="18" r="1.5" fill="#0F172A"/>'
+        '<line x1="17" y1="23" x2="23" y2="23" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/>'
+        '<circle cx="31" cy="10" r="5" fill="#F59E0B"/><text x="29.6" y="12.8" fill="#0F172A" font-size="7.5" font-family="Lexend,sans-serif" font-weight="800">!</text>'
+        '</svg>'
+    ),
+    "Lost Customers": (
+        '<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">'
+        '<rect x="1" y="1" width="38" height="38" rx="11" fill="#881337" fill-opacity="0.42" stroke="#F43F5E" stroke-opacity="0.6"/>'
+        '<rect x="11" y="28" width="18" height="9" rx="3" fill="#F43F5E"/>'
+        '<rect x="12" y="12" width="16" height="15" rx="4.5" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.2"/>'
+        '<line x1="15.5" y1="18" x2="18.5" y2="18" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/>'
+        '<line x1="21.5" y1="18" x2="24.5" y2="18" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/>'
+        '<circle cx="20" cy="22.8" r="1.6" fill="#0F172A"/>'
+        '<text x="26" y="11" fill="#FDA4AF" font-size="7" font-family="Lexend,sans-serif" font-weight="700">Zzz</text>'
+        '</svg>'
+    ),
+    "Others": (
+        '<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">'
+        '<rect x="1" y="1" width="38" height="38" rx="11" fill="#1E293B" stroke="#94A3B8" stroke-opacity="0.5"/>'
+        '<rect x="11" y="28" width="18" height="9" rx="3" fill="#64748B"/>'
+        '<rect x="12" y="12" width="16" height="15" rx="4.5" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.2"/>'
+        '<circle cx="17" cy="18.5" r="1.4" fill="#0F172A"/><circle cx="23" cy="18.5" r="1.4" fill="#0F172A"/>'
+        '<line x1="17.5" y1="23" x2="22.5" y2="23" stroke="#0F172A" stroke-width="1.4" stroke-linecap="round"/>'
+        '</svg>'
+    ),
+}
+
+ROBLOX_MARKET_SVG = (
+    '<svg width="68" height="68" viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">'
+    '<defs><linearGradient id="rbxMkBg" x1="0" y1="0" x2="68" y2="68" gradientUnits="userSpaceOnUse">'
+    '<stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/><stop offset="100%" stop-color="#6366F1" stop-opacity="0.2"/>'
+    '</linearGradient></defs>'
+    '<rect x="2" y="2" width="64" height="64" rx="18" fill="url(#rbxMkBg)" stroke="#7DD3FC" stroke-opacity="0.48" stroke-width="1.3"/>'
+    # Blocky Builder Avatar + Globe
+    '<circle cx="48" cy="22" r="10" fill="#0F172A" stroke="#5EEAD4" stroke-width="1.6"/>'
+    '<ellipse cx="48" cy="22" rx="4.5" ry="10" stroke="#5EEAD4" stroke-width="1.2"/>'
+    '<line x1="38" y1="22" x2="58" y2="22" stroke="#5EEAD4" stroke-width="1.2"/>'
+    '<rect x="14" y="42" width="22" height="18" rx="4" fill="#3B82F6" stroke="#0F172A" stroke-width="1.4"/>'
+    '<rect x="16" y="24" width="18" height="17" rx="5" fill="#FDE047" stroke="#0F172A" stroke-width="1.4"/>'
+    '<path d="M13 25 C13 17 37 17 37 25 Z" fill="#F59E0B" stroke="#0F172A" stroke-width="1.3"/>'
+    '<rect x="11" y="24" width="28" height="3.5" rx="1.7" fill="#FBBF24"/>'
+    '<circle cx="22" cy="31" r="1.6" fill="#0F172A"/><circle cx="28" cy="31" r="1.6" fill="#0F172A"/>'
+    '<path d="M22 36 Q25 38.5 28 36" stroke="#0F172A" stroke-width="1.4" stroke-linecap="round"/>'
+    '</svg>'
+)
+
+ROBLOX_SHOP_SVG = (
+    '<svg width="68" height="68" viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">'
+    '<defs><linearGradient id="rbxShBg" x1="0" y1="0" x2="68" y2="68" gradientUnits="userSpaceOnUse">'
+    '<stop offset="0%" stop-color="#818CF8" stop-opacity="0.28"/><stop offset="100%" stop-color="#34D399" stop-opacity="0.2"/>'
+    '</linearGradient></defs>'
+    '<rect x="2" y="2" width="64" height="64" rx="18" fill="url(#rbxShBg)" stroke="#A5B4FC" stroke-opacity="0.48" stroke-width="1.3"/>'
+    # Blocky Roblox Gift Crate + Avatar
+    '<rect x="35" y="34" width="22" height="22" rx="5" fill="#F59E0B" stroke="#0F172A" stroke-width="1.4"/>'
+    '<line x1="46" y1="34" x2="46" y2="56" stroke="#FEF08A" stroke-width="3"/>'
+    '<line x1="35" y1="45" x2="57" y2="45" stroke="#FEF08A" stroke-width="3"/>'
+    '<rect x="11" y="40" width="22" height="19" rx="4" fill="#10B981" stroke="#0F172A" stroke-width="1.4"/>'
+    '<rect x="13" y="21" width="18" height="18" rx="5" fill="#FDE68A" stroke="#0F172A" stroke-width="1.4"/>'
+    '<circle cx="19" cy="29" r="1.6" fill="#0F172A"/><circle cx="25" cy="29" r="1.6" fill="#0F172A"/>'
+    '<path d="M19 34 Q22 36.5 25 34" stroke="#0F172A" stroke-width="1.4" stroke-linecap="round"/>'
+    '<polygon points="48,12 54,16 54,23 48,27 42,23 42,16" fill="#FDE047" stroke="#0F172A" stroke-width="1.2"/>'
+    '</svg>'
+)
+
+ROBLOX_RFM_BASEPLATE_SVG = (
+    '<svg viewBox="0 0 240 138" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">'
+    '<defs><linearGradient id="rbxBpBg" x1="0" y1="0" x2="240" y2="138" gradientUnits="userSpaceOnUse">'
+    '<stop offset="0%" stop-color="#172554" stop-opacity="0.72"/><stop offset="100%" stop-color="#0B1222"/>'
+    '</linearGradient></defs>'
+    '<rect x="2" y="2" width="236" height="134" rx="16" fill="url(#rbxBpBg)" stroke="#60A5FA" stroke-opacity="0.38"/>'
+    '<text x="16" y="22" fill="#BAE6FD" font-size="8.4" font-family="Lexend,sans-serif" font-weight="600">SÂN CHƠI PHÂN KHÚC ROBLOX</text>'
+    # Studded tile floor
+    '<rect x="16" y="102" width="208" height="16" rx="5" fill="#1E293B" stroke="#3B82F6" stroke-opacity="0.45"/>'
+    '<rect x="26" y="98" width="12" height="4" rx="1.5" fill="#3B82F6"/><rect x="52" y="98" width="12" height="4" rx="1.5" fill="#38BDF8"/>'
+    '<rect x="78" y="98" width="12" height="4" rx="1.5" fill="#10B981"/><rect x="104" y="98" width="12" height="4" rx="1.5" fill="#3B82F6"/>'
+    '<rect x="130" y="98" width="12" height="4" rx="1.5" fill="#F59E0B"/><rect x="156" y="98" width="12" height="4" rx="1.5" fill="#F43F5E"/>'
+    '<rect x="182" y="98" width="12" height="4" rx="1.5" fill="#818CF8"/><rect x="206" y="98" width="10" height="4" rx="1.5" fill="#5EEAD4"/>'
+    # 3 Mini Blocky Characters on studs
+    # Left (Green Potential)
+    '<rect x="34" y="76" width="8" height="22" rx="2" fill="#065F46"/><rect x="44" y="76" width="8" height="22" rx="2" fill="#065F46"/>'
+    '<rect x="32" y="56" width="22" height="22" rx="4" fill="#10B981"/>'
+    '<rect x="35" y="40" width="16" height="15" rx="4" fill="#FDE047"/>'
+    '<circle cx="40" cy="46" r="1.4" fill="#0F172A"/><circle cx="46" cy="46" r="1.4" fill="#0F172A"/>'
+    # Center (Blue Crowned Champion)
+    '<rect x="106" y="72" width="10" height="26" rx="2.5" fill="#1E3A8A"/><rect x="118" y="72" width="10" height="26" rx="2.5" fill="#1E3A8A"/>'
+    '<rect x="103" y="48" width="28" height="26" rx="5" fill="#3B82F6"/>'
+    '<rect x="107" y="31" width="20" height="17" rx="5" fill="#FDE047"/>'
+    '<path d="M107 32 L110 24 L114 28 L117 22 L120 28 L124 24 L127 32 Z" fill="#FBBF24"/>'
+    '<circle cx="113" cy="38" r="1.6" fill="#0F172A"/><circle cx="121" cy="38" r="1.6" fill="#0F172A"/>'
+    # Right (Amber At Risk)
+    '<rect x="176" y="76" width="8" height="22" rx="2" fill="#78350F"/><rect x="186" y="76" width="8" height="22" rx="2" fill="#78350F"/>'
+    '<rect x="174" y="56" width="22" height="22" rx="4" fill="#F59E0B"/>'
+    '<rect x="177" y="40" width="16" height="15" rx="4" fill="#FDE68A"/>'
+    '<circle cx="182" cy="46" r="1.4" fill="#0F172A"/><circle cx="188" cy="46" r="1.4" fill="#0F172A"/>'
+    '</svg>'
+)
+
+ROBLOX_VALIDATION_SVG = (
+    '<svg viewBox="0 0 240 144" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">'
+    '<defs><linearGradient id="rbxValBg" x1="0" y1="0" x2="240" y2="144" gradientUnits="userSpaceOnUse">'
+    '<stop offset="0%" stop-color="#064E3B" stop-opacity="0.5"/><stop offset="100%" stop-color="#0B1222"/>'
+    '</linearGradient></defs>'
+    '<rect x="2" y="2" width="236" height="140" rx="16" fill="url(#rbxValBg)" stroke="#34D399" stroke-opacity="0.4"/>'
+    '<text x="16" y="22" fill="#A7F3D0" font-size="8.2" font-family="Lexend,sans-serif" font-weight="600">ROBLOX KIỂM CHỨNG NĂM 2</text>'
+    # Mini ROC board on right
+    '<rect x="114" y="34" width="110" height="86" rx="12" fill="#090F1E" stroke="#34D399" stroke-opacity="0.45"/>'
+    '<line x1="126" y1="106" x2="212" y2="106" stroke="#334155"/><line x1="126" y1="48" x2="126" y2="106" stroke="#334155"/>'
+    '<line x1="126" y1="106" x2="212" y2="48" stroke="#64748B" stroke-dasharray="3 3"/>'
+    '<path d="M126 106 C138 64 170 52 212 48" stroke="#34D399" stroke-width="2.5" stroke-linecap="round"/>'
+    '<circle cx="158" cy="64" r="4" fill="#34D399"/>'
+    '<text x="150" y="96" fill="#6EE7B7" font-size="9" font-family="Lexend,sans-serif" font-weight="700">AUC 0.78</text>'
+    # Roblox Scientist Avatar (white coat + glasses) pointing right
+    '<rect x="44" y="96" width="12" height="28" rx="3" fill="#1E293B"/><rect x="58" y="96" width="12" height="28" rx="3" fill="#1E293B"/>'
+    '<rect x="40" y="66" width="34" height="32" rx="5" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.4"/>'
+    '<rect x="53" y="68" width="8" height="26" rx="2" fill="#38BDF8"/>'
+    '<rect x="29" y="68" width="10" height="26" rx="3" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.2"/>'
+    '<g transform="rotate(-40 82 76)"><rect x="74" y="68" width="10" height="28" rx="3" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.2"/></g>'
+    '<rect x="45" y="42" width="24" height="22" rx="6" fill="#FDE047" stroke="#0F172A" stroke-width="1.5"/>'
+    '<rect x="48" y="49" width="7" height="5" rx="1.5" fill="#0F172A" stroke="#38BDF8" stroke-width="0.9"/>'
+    '<rect x="59" y="49" width="7" height="5" rx="1.5" fill="#0F172A" stroke="#38BDF8" stroke-width="0.9"/>'
+    '<line x1="55" y1="51.5" x2="59" y2="51.5" stroke="#38BDF8" stroke-width="1"/>'
+    '<path d="M53 59 Q57 62 61 59" stroke="#0F172A" stroke-width="1.4" stroke-linecap="round"/>'
+    '</svg>'
+)
+
+ROBLOX_CRM_AGENT_SVG = (
+    '<svg viewBox="0 0 240 144" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">'
+    '<defs><linearGradient id="rbxCrmBg" x1="0" y1="0" x2="240" y2="144" gradientUnits="userSpaceOnUse">'
+    '<stop offset="0%" stop-color="#312E81" stop-opacity="0.58"/><stop offset="100%" stop-color="#0B1222"/>'
+    '</linearGradient></defs>'
+    '<rect x="2" y="2" width="236" height="140" rx="16" fill="url(#rbxCrmBg)" stroke="#818CF8" stroke-opacity="0.4"/>'
+    '<text x="16" y="22" fill="#E0E7FF" font-size="8.2" font-family="Lexend,sans-serif" font-weight="600">ROBLOX CSKH · CUSTOMER 360°</text>'
+    # Roblox Agent with Headset
+    '<rect x="34" y="84" width="38" height="36" rx="6" fill="#6366F1" stroke="#0F172A" stroke-width="1.5"/>'
+    '<rect x="40" y="54" width="26" height="27" rx="7" fill="#FDE68A" stroke="#0F172A" stroke-width="1.5"/>'
+    '<path d="M38 66 C38 46 68 46 68 66" stroke="#38BDF8" stroke-width="3" fill="none"/>'
+    '<rect x="34" y="61" width="6" height="11" rx="3" fill="#38BDF8"/><rect x="66" y="61" width="6" height="11" rx="3" fill="#38BDF8"/>'
+    '<path d="M68 70 Q64 76 56 76" stroke="#7DD3FC" stroke-width="1.6" fill="none"/>'
+    '<circle cx="48" cy="65" r="1.8" fill="#0F172A"/><circle cx="58" cy="65" r="1.8" fill="#0F172A"/>'
+    '<path d="M49 73 Q53 76 57 73" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/>'
+    # Customer 360 card on right
+    '<rect x="92" y="40" width="132" height="82" rx="13" fill="#090F1E" stroke="#60A5FA" stroke-opacity="0.5"/>'
+    '<rect x="104" y="52" width="24" height="24" rx="7" fill="#1E3A8A"/>'
+    '<rect x="110" y="57" width="12" height="11" rx="3" fill="#FDE047"/>'
+    '<text x="136" y="62" fill="#F8FAFC" font-size="9" font-family="Lexend,sans-serif" font-weight="600">KH #18102</text>'
+    '<text x="136" y="74" fill="#5EEAD4" font-size="7.6" font-family="Lexend,sans-serif">VIP • 5-5-5</text>'
+    '<rect x="104" y="86" width="108" height="8" rx="4" fill="#1E293B"/><rect x="104" y="86" width="88" height="8" rx="4" fill="#38BDF8"/>'
+    '<rect x="104" y="102" width="108" height="8" rx="4" fill="#1E293B"/><rect x="104" y="102" width="96" height="8" rx="4" fill="#34D399"/>'
+    '</svg>'
+)
+
+ROBLOX_VIP_PODIUM_SVG = (
+    '<svg viewBox="0 0 240 138" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">'
+    '<defs><linearGradient id="rbxPodBg" x1="0" y1="0" x2="240" y2="138" gradientUnits="userSpaceOnUse">'
+    '<stop offset="0%" stop-color="#78350F" stop-opacity="0.46"/><stop offset="100%" stop-color="#0B1222"/>'
+    '</linearGradient></defs>'
+    '<rect x="2" y="2" width="236" height="134" rx="16" fill="url(#rbxPodBg)" stroke="#F59E0B" stroke-opacity="0.42"/>'
+    '<text x="16" y="22" fill="#FDE68A" font-size="8.4" font-family="Lexend,sans-serif" font-weight="600">BỤC VINH DANH TOP VIP ROBLOX</text>'
+    # Podium blocks (#2 Silver, #1 Gold, #3 Bronze)
+    '<rect x="26" y="88" width="56" height="36" rx="6" fill="#475569" stroke="#94A3B8"/>'
+    '<text x="48" y="112" fill="#E2E8F0" font-size="13" font-family="Lexend,sans-serif" font-weight="700">#2</text>'
+    '<rect x="90" y="70" width="60" height="54" rx="6" fill="#D97706" stroke="#FCD34D"/>'
+    '<text x="112" y="104" fill="#FEF08A" font-size="15" font-family="Lexend,sans-serif" font-weight="700">#1</text>'
+    '<rect x="158" y="96" width="56" height="28" rx="6" fill="#7C2D12" stroke="#FB923C"/>'
+    '<text x="180" y="115" fill="#FED7AA" font-size="12" font-family="Lexend,sans-serif" font-weight="700">#3</text>'
+    # Crowned Roblox Avatar standing on #1 Podium
+    '<rect x="108" y="50" width="24" height="20" rx="4" fill="#3B82F6" stroke="#0F172A" stroke-width="1.2"/>'
+    '<rect x="111" y="33" width="18" height="16" rx="4.5" fill="#FDE047" stroke="#0F172A" stroke-width="1.2"/>'
+    '<path d="M111 34 L114 26 L118 30 L120 24 L122 30 L126 26 L129 34 Z" fill="#FBBF24"/>'
+    '<circle cx="117" cy="40" r="1.4" fill="#0F172A"/><circle cx="123" cy="40" r="1.4" fill="#0F172A"/>'
+    # Mini avatar on #2
+    '<rect x="44" y="71" width="20" height="17" rx="3.5" fill="#38BDF8"/>'
+    '<rect x="47" y="57" width="14" height="13" rx="3.5" fill="#FDE68A"/>'
+    # Mini avatar on #3
+    '<rect x="176" y="79" width="20" height="17" rx="3.5" fill="#10B981"/>'
+    '<rect x="179" y="65" width="14" height="13" rx="3.5" fill="#FDE047"/>'
+    '</svg>'
+)
+
+ROBLOX_VAULT_KNIGHT_SVG = (
+    '<svg viewBox="0 0 240 144" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">'
+    '<defs><linearGradient id="rbxKnBg" x1="0" y1="0" x2="240" y2="144" gradientUnits="userSpaceOnUse">'
+    '<stop offset="0%" stop-color="#0C4A6E" stop-opacity="0.56"/><stop offset="100%" stop-color="#0B1222"/>'
+    '</linearGradient></defs>'
+    '<rect x="2" y="2" width="236" height="140" rx="16" fill="url(#rbxKnBg)" stroke="#38BDF8" stroke-opacity="0.4"/>'
+    '<text x="16" y="22" fill="#BAE6FD" font-size="8.2" font-family="Lexend,sans-serif" font-weight="600">HIỆP SĨ ROBLOX BẢO VỆ DỮ LIỆU</text>'
+    # Roblox Knight Avatar (Left)
+    '<rect x="40" y="96" width="12" height="24" rx="3" fill="#1E293B"/><rect x="54" y="96" width="12" height="24" rx="3" fill="#1E293B"/>'
+    '<rect x="36" y="64" width="34" height="34" rx="5" fill="#2563EB" stroke="#0F172A" stroke-width="1.4"/>'
+    '<rect x="41" y="40" width="24" height="23" rx="6" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.5"/>'
+    '<rect x="44" y="48" width="18" height="6" rx="2" fill="#0F172A"/><line x1="48" y1="51" x2="58" y2="51" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>'
+    '<path d="M53 30 L58 40 H48 Z" fill="#38BDF8"/>'
+    # Cyber Shield held by knight
+    '<path d="M98 44 L126 54 V78 C126 96 114 108 98 114 C82 108 70 96 70 78 V54 L98 44 Z" fill="#0F172A" stroke="#38BDF8" stroke-width="2.2"/>'
+    '<path d="M88 78 L95 85 L109 69" stroke="#5EEAD4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
+    # Stacked File Stud Blocks on right
+    '<rect x="148" y="44" width="70" height="22" rx="7" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.6"/><text x="168" y="58.5" fill="#7DD3FC" font-size="9" font-family="Lexend,sans-serif" font-weight="600">.CSV</text>'
+    '<rect x="148" y="72" width="70" height="22" rx="7" fill="#0F172A" stroke="#34D399" stroke-opacity="0.6"/><text x="164" y="86.5" fill="#6EE7B7" font-size="9" font-family="Lexend,sans-serif" font-weight="600">.XLSX</text>'
+    '<rect x="148" y="100" width="70" height="22" rx="7" fill="#0F172A" stroke="#A5B4FC" stroke-opacity="0.6"/><text x="169" y="114.5" fill="#C4B5FD" font-size="9" font-family="Lexend,sans-serif" font-weight="600">.ZIP</text>'
+    '</svg>'
+)
+
+ROBLOX_PHONE_GUY_SVG = (
+    '<svg width="166" height="114" viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">'
+    '<circle cx="90" cy="60" r="50" fill="#1E3A8A" fill-opacity="0.22" stroke="#38BDF8" stroke-opacity="0.26" stroke-dasharray="4 4"/>'
+    # Blocky Roblox character waving
+    '<rect x="40" y="64" width="32" height="36" rx="5" fill="#38BDF8" stroke="#0F172A" stroke-width="1.5"/>'
+    '<rect x="44" y="38" width="24" height="24" rx="6" fill="#FDE047" stroke="#0F172A" stroke-width="1.5"/>'
+    '<circle cx="51" cy="48" r="1.8" fill="#0F172A"/><circle cx="61" cy="48" r="1.8" fill="#0F172A"/>'
+    '<path d="M52 55 Q56 58 60 55" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/>'
+    '<g transform="rotate(-28 36 68)"><rect x="26" y="54" width="11" height="28" rx="3.5" fill="#FDE047" stroke="#0F172A" stroke-width="1.4"/></g>'
+    # Smartphone on right
+    '<rect x="92" y="22" width="46" height="76" rx="11" fill="#0F172A" stroke="#60A5FA" stroke-width="1.8"/>'
+    '<rect x="107" y="28" width="16" height="3" rx="1.5" fill="#334155"/>'
+    '<rect x="104" y="42" width="22" height="18" rx="5" fill="#FDE047"/>'
+    '<circle cx="111" cy="49" r="1.5" fill="#0F172A"/><circle cx="119" cy="49" r="1.5" fill="#0F172A"/>'
+    '<rect x="100" y="68" width="30" height="5" rx="2.5" fill="#38BDF8"/>'
+    '<rect x="104" y="78" width="22" height="4" rx="2" fill="#475569"/>'
+    '<circle cx="144" cy="34" r="12" fill="#064E3B" stroke="#34D399" stroke-width="1.8"/>'
+    '<path d="M139 34 L142.5 37.5 L149 30.5" stroke="#6EE7B7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
     '</svg>'
 )
 
@@ -2065,7 +2527,7 @@ def render_web_intro_section(raw_rows: int, df_clean: pd.DataFrame):
         f'</div>'
         f'<div class="intro-art-wrap">'
         f'{INTRO_WEB_SVG}'
-        f'{RFM_PILLARS_SVG}'
+        f'{ROBLOX_SQUAD_BANNER_SVG}'
         f'</div>'
         f'</div>'
         f'<div class="intro-feat-grid">'
@@ -2151,7 +2613,7 @@ def render_segment_customer_explorer(
 
     fg = ALL_SEG_COLORS.get(seg_name, "#38BDF8")
     bg = ALL_SEG_BG.get(seg_name, "rgba(56,189,248,0.16)")
-    ico = SEG_ICONS.get(seg_name, KPI_ICONS["users"])
+    ico = ROBLOX_SEG_AVATARS.get(seg_name, ROBLOX_SEG_AVATARS["Others"])
     rule = ALL_SEG_RULES.get(seg_name, "")
     strat = ALL_SEG_STRATEGIES.get(seg_name, "")
 
@@ -2173,7 +2635,7 @@ def render_segment_customer_explorer(
             st.markdown(
                 f'<div class="seg-drawer-banner" style="border-left-color:{fg};">'
                 f'<div class="seg-drawer-left">'
-                f'<div class="seg-drawer-ico" style="background:{bg};color:{fg};">{ico}</div>'
+                f'{ico}'
                 f'<div>'
                 f'<div class="seg-drawer-title">Danh sách Khách hàng · {seg_name} '
                 f'<span class="gf-rule-tag" style="color:{fg};border-color:{fg}55;">{rule}</span></div>'
@@ -2530,9 +2992,9 @@ def render_overview_market_product_frames(df_clean: pd.DataFrame):
         st.markdown(
             f'<div class="group-frame group-frame-growth">'
             f'<div class="gf-header">'
-            f'{MARKET_GLOBE_SVG}'
+            f'{ROBLOX_MARKET_SVG}'
             f'<div>'
-            f'<div class="gf-kicker" style="color:#38BDF8;"> BỨC TRANH THỊ TRƯỜNG &amp; QUỐC GIA</div>'
+            f'<div class="gf-kicker" style="color:#38BDF8;">KHUNG 01 · BỨC TRANH THỊ TRƯỜNG &amp; QUỐC GIA</div>'
             f'<div class="gf-title">Phân bổ Doanh thu theo Thị trường</div>'
             f'<div class="gf-sub">Quy mô phủ sóng toàn cầu và Top 4 quốc gia đóng góp doanh thu lớn nhất</div>'
             f'</div>'
@@ -2555,9 +3017,9 @@ def render_overview_market_product_frames(df_clean: pd.DataFrame):
         st.markdown(
             f'<div class="group-frame group-frame-product">'
             f'<div class="gf-header">'
-            f'{PRODUCT_STAR_SVG}'
+            f'{ROBLOX_SHOP_SVG}'
             f'<div>'
-            f'<div class="gf-kicker" style="color:#A5B4FC;"> DANH MỤC SẢN PHẨM &amp; NHỊP ĐỘ BÁN LẺ</div>'
+            f'<div class="gf-kicker" style="color:#A5B4FC;">KHUNG 02 · DANH MỤC SẢN PHẨM &amp; NHỊP ĐỘ BÁN LẺ</div>'
             f'<div class="gf-title">Sản phẩm Chủ lực &amp; Sức mua Hệ thống</div>'
             f'<div class="gf-sub">Top 4 mã hàng mang lại doanh thu cao nhất cùng nhịp độ giao dịch cao điểm</div>'
             f'</div>'
@@ -2611,7 +3073,7 @@ def render_dual_customer_group_frames(rfm_df: pd.DataFrame, val_df: pd.DataFrame
             vrow = val_sum.loc[seg]
             fg = SEG_COLORS.get(seg, "#3B82F6")
             bg = SEG_BG.get(seg, "rgba(59,130,246,0.16)")
-            ico = SEG_ICONS.get(seg, "")
+            ico = ROBLOX_SEG_AVATARS.get(seg, ROBLOX_SEG_AVATARS["Others"])
             rule = SEG_RULES.get(seg, "")
             top1 = _top_customers_in_segment(rfm_df, seg, n=1)
             top_txt = f"Top KH: <b>#{top1[0][0]}</b> (£{top1[0][1]:,.0f})" if top1 else "Chưa có giao dịch"
@@ -2626,7 +3088,7 @@ def render_dual_customer_group_frames(rfm_df: pd.DataFrame, val_df: pd.DataFrame
                 f'<div class="gf-seg-row" style="border-left-color:{fg};">'
                 f'<div class="gf-seg-top">'
                 f'<div class="gf-seg-left">'
-                f'<div class="gf-seg-ico" style="background:{bg};color:{fg};">{ico}</div>'
+                f'{ico}'
                 f'<span class="gf-seg-name">{seg}</span>'
                 f'<span class="gf-rule-tag">{rule}</span>'
                 f'</div>'
@@ -2687,7 +3149,7 @@ def render_dual_customer_group_frames(rfm_df: pd.DataFrame, val_df: pd.DataFrame
             f'<div class="gf-seg-row" style="border-left-color:#64748B;">'
             f'<div class="gf-seg-top">'
             f'<div class="gf-seg-left">'
-            f'<div class="gf-seg-ico" style="background:rgba(100,116,139,0.2);color:#94A3B8;">{KPI_ICONS["users"]}</div>'
+            f'{ROBLOX_SEG_AVATARS["Others"]}'
             f'<span class="gf-seg-name">Nhóm còn lại (Others)</span>'
             f'<span class="gf-rule-tag">Trung tính</span>'
             f'</div>'
@@ -2744,7 +3206,7 @@ def render_segment_spotlight_card(seg_name: str, summary_df: pd.DataFrame, val_s
     vrow = val_sum_df.set_index("Segment").loc[seg_name]
     fg = SEG_COLORS.get(seg_name, "#3B82F6")
     bg = SEG_BG.get(seg_name, "rgba(59,130,246,0.16)")
-    ico = SEG_ICONS.get(seg_name, "")
+    ico = ROBLOX_SEG_AVATARS.get(seg_name, ROBLOX_SEG_AVATARS["Others"])
     rule = SEG_RULES.get(seg_name, "")
     top3 = _top_customers_in_segment(rfm_df, seg_name, n=3)
     top_pills = (
@@ -2756,7 +3218,7 @@ def render_segment_spotlight_card(seg_name: str, summary_df: pd.DataFrame, val_s
         f'<div class="spot-card" style="border-top:3px solid {fg};">'
         f'<div class="spot-head">'
         f'<div class="gf-seg-left">'
-        f'<div class="persona-ico" style="background:{bg};color:{fg};">{ico}</div>'
+        f'{ico}'
         f'<div><div class="gf-title" style="font-size:1.1rem;">{seg_name}</div>'
         f'<div style="font-size:0.84rem;color:#94A3B8;">{SEG_SHORT_ACTION.get(seg_name, "")}</div></div>'
         f'</div>'
@@ -2941,7 +3403,7 @@ if selected_page == "Tổng quan":
 
     st.markdown(
         f'<div class="crm-hero-dual">'
-        f'<div class="hero-side-art">{HERO_LEFT_SVG}</div>'
+        f'<div class="hero-side-art">{ROBLOX_HERO_LEFT_SVG}</div>'
         f'<div class="hero-center-col">'
         f'<div class="hero-chip">✦ Customer Intelligence Platform • Level 3</div>'
         f'<h1 class="hero-h1">Hệ thống Tự động <span class="grad-text">Phân khúc Khách hàng RFM</span></h1>'
@@ -2953,7 +3415,7 @@ if selected_page == "Tổng quan":
         f'<span class="hero-tag-item">✓ Báo cáo Excel 4 Sheet</span>'
         f'</div>'
         f'</div>'
-        f'<div class="hero-side-art">{HERO_SVG}</div>'
+        f'<div class="hero-side-art">{ROBLOX_HERO_RIGHT_SVG}</div>'
         f'</div>',
         unsafe_allow_html=True,
     )
@@ -3078,7 +3540,7 @@ elif selected_page == "Phân khúc RFM":
     with col_l:
         with st.container(border=True):
             st.markdown('<div class="rail-kicker">CƠ SỞ MÔ HÌNH</div><div class="rail-title">3 Trụ cột RFM</div>', unsafe_allow_html=True)
-            st.markdown(RFM_GUIDE_SVG, unsafe_allow_html=True)
+            st.markdown(ROBLOX_RFM_BASEPLATE_SVG, unsafe_allow_html=True)
             st.write("")
             st.markdown('<div class="rail-kicker">CHỌN NHANH PHÂN KHÚC</div><div class="rail-sub">Bấm vào nhóm để xem danh sách KH chi tiết ở khung giữa.</div>', unsafe_allow_html=True)
             for seg in SEG_ORDER + ["Others"]:
@@ -3149,14 +3611,14 @@ elif selected_page == "Phân khúc RFM":
         for col_box, row in zip(p_cols, summary.itertuples()):
             fg = SEG_COLORS.get(row.Segment, "#3B82F6")
             bg = SEG_BG.get(row.Segment, "rgba(59,130,246,0.16)")
-            ico = SEG_ICONS.get(row.Segment, "")
+            ico = ROBLOX_SEG_AVATARS.get(row.Segment, ROBLOX_SEG_AVATARS["Others"])
             bar_w = min(100.0, max(4.0, float(row.Ty_Trong_DT)))
             is_act = st.session_state.get("tab2_active_seg") == row.Segment
             active_glow = f"box-shadow:0 0 0 2px {fg}, 0 10px 24px rgba(0,0,0,0.36);" if is_act else ""
             col_box.markdown(
                 f'<div class="persona-card" style="border-top:3px solid {fg};{active_glow}">'
                 f'<div class="persona-top">'
-                f'<div class="persona-ico" style="background:{bg};color:{fg};">{ico}</div>'
+                f'{ico}'
                 f'<span class="persona-pct" style="background:{bg};color:{fg};">{row.Ty_Trong_KH:.1f}%</span>'
                 f'</div>'
                 f'<div class="persona-name">{row.Segment}</div>'
@@ -3279,7 +3741,7 @@ elif selected_page == "Kiểm chứng & Chiến lược":
     with col_l:
         with st.container(border=True):
             st.markdown('<div class="rail-kicker">ĐỘ TIN CẬY MÔ HÌNH</div><div class="rail-title">Kiểm chứng Năm 2</div>', unsafe_allow_html=True)
-            st.markdown(ROC_MINI_SVG, unsafe_allow_html=True)
+            st.markdown(ROBLOX_VALIDATION_SVG, unsafe_allow_html=True)
             st.write("")
             st.markdown(
                 f'<div class="rail-stat-grid">'
@@ -3411,10 +3873,10 @@ elif selected_page == "Kiểm chứng & Chiến lược":
                 for row in val_sum.itertuples():
                     fg = SEG_COLORS.get(row.Segment, "#3B82F6")
                     bg = SEG_BG.get(row.Segment, "rgba(59,130,246,0.16)")
-                    ico = SEG_ICONS.get(row.Segment, "")
+                    ico = ROBLOX_SEG_AVATARS.get(row.Segment, ROBLOX_SEG_AVATARS["Others"])
                     st.markdown(
                         f'<div class="strat-card" style="border-left-color:{fg};">'
-                        f'<div class="strat-icon" style="background:{bg};color:{fg};">{ico}</div>'
+                        f'{ico}'
                         f'<div class="strat-body">'
                         f'<div class="strat-head"><span class="strat-name">{row.Segment}</span>'
                         f'<span class="strat-badge">Mua lại {row.Ty_Le_Mua_Lai}% · {row.Pct_DT_Y2}% DT</span></div>'
@@ -3437,7 +3899,7 @@ elif selected_page == "Tra cứu khách hàng":
     with col_l:
         with st.container(border=True):
             st.markdown('<div class="rail-kicker">KHAI THÁC CRM</div><div class="rail-title">Hồ sơ 360° &amp; SĐT</div>', unsafe_allow_html=True)
-            st.markdown(CRM_SIDE_SVG, unsafe_allow_html=True)
+            st.markdown(ROBLOX_CRM_AGENT_SVG, unsafe_allow_html=True)
             st.write("")
             st.markdown(
                 f'<div class="rail-stat-grid">'
@@ -3462,7 +3924,7 @@ elif selected_page == "Tra cứu khách hàng":
     with col_r:
         with st.container(border=True):
             st.markdown('<div class="rail-kicker">BẢNG VINH DANH</div><div class="rail-title">Top 5 Khách VIP</div>', unsafe_allow_html=True)
-            st.markdown(VIP_TROPHY_SVG, unsafe_allow_html=True)
+            st.markdown(ROBLOX_VIP_PODIUM_SVG, unsafe_allow_html=True)
             st.write("")
             top5 = rfm_df.sort_values("Monetary", ascending=False).head(5)
             for rk, r_v in enumerate(top5.itertuples(), 1):
@@ -3513,7 +3975,7 @@ elif selected_page == "Tra cứu khách hàng":
 
                 if not raw_phone_in.strip():
                     st.markdown(
-                        f'<div class="empty-state-box">{PHONE_READY_SVG}'
+                        f'<div class="empty-state-box">{ROBLOX_PHONE_GUY_SVG}'
                         f'<div><p class="card-title" style="margin-bottom:4px;">Sẵn sàng tra cứu danh bạ CRM</p>'
                         f'<p class="card-sub" style="margin-bottom:6px;">Nhập bất kỳ SĐT 9–11 chữ số nào để kiểm tra trùng lặp hoặc tạo hồ sơ mới. Thử nhanh:</p>'
                         f'<div><span class="sample-pill">0901234567</span><span class="sample-pill">0912345678</span><span class="sample-pill">0987654321</span></div>'
@@ -3690,7 +4152,7 @@ else:
     with col_l:
         with st.container(border=True):
             st.markdown('<div class="rail-kicker">CHUẨN DỮ LIỆU ĐẦU VÀO</div><div class="rail-title">Bảo vệ &amp; Kiểm định</div>', unsafe_allow_html=True)
-            st.markdown(DATA_SHIELD_SVG, unsafe_allow_html=True)
+            st.markdown(ROBLOX_VAULT_KNIGHT_SVG, unsafe_allow_html=True)
             st.write("")
             st.markdown(
                 '<div class="rail-list-item" style="border-left-color:#38BDF8;"><div class="rail-list-name">5 Cột bắt buộc</div><div class="rail-list-sub">InvoiceNo, InvoiceDate, Quantity, UnitPrice, CustomerID</div></div>'
