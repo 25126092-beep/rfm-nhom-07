@@ -2698,7 +2698,7 @@ def render_new_customer_form(norm_phone: str, df_clean: pd.DataFrame, rfm_df: pd
         email = st.text_input("Email:", placeholder="nguyenvana@gmail.com", key=f"{k}_email")
         country = st.selectbox("Quốc gia:", country_opts, key=f"{k}_country")
     with f2:
-        cid_in = st.text_input("Mã CustomerID (tự sinh, có thể sửa):", value=auto_cid, key=f"{k}_cid")
+        cid_in = st.text_input("Mã CustomerID:", value=auto_cid, key=f"{k}_cid")
         desc = st.text_input("Sản phẩm đơn đầu tiên:", value="Đơn hàng khách hàng mới", key=f"{k}_desc")
         note = st.text_input("Ghi chú:", placeholder="Nguồn khách / Nhu cầu quan tâm...", key=f"{k}_note")
 
